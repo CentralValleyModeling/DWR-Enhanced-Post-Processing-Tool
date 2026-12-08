@@ -57,6 +57,7 @@ public class JavascriptImageExporter
 	 * is shown to the user and the download is not saved.  Otherwise the user is prompted
 	 * to choose a location to save the file.
 	 */
+	@SuppressWarnings("unused") // Called from eppt_plotly.js via the JavaFX bridge.
 	public void saveDownload(String filename, String dataUrl)
 	{
 		int comma = dataUrl == null ? -1 : dataUrl.indexOf(',');
