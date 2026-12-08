@@ -48,6 +48,14 @@ public class JavascriptImageExporter
 
 	/**
 	 * Saves a file the page tried to download, see the download hook in eppt_plotly.js.
+	 * The Plotly.downloadImage ( the modebar camera button) method creates an image
+	 * in-memory as a blob.  A data url is created (like data:image/png;base64,...).
+	 * The image bytes are already in the string so java does not make a network request.
+	 * The data url is passed to this method, which decodes it and prompts the user to
+	 * save it.  This method does some basic validation to guard against javascript bugs
+	 * or interrupted javascript execution. If the data url is invalid, an error dialog
+	 * is shown to the user and the download is not saved.  Otherwise the user is prompted
+	 * to choose a location to save the file.
 	 */
 	public void saveDownload(String filename, String dataUrl)
 	{
