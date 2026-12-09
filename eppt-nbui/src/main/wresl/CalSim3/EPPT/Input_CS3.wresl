@@ -102,39 +102,54 @@ define CLR_CRK_TGT_IMPORT_ { alias CLR_CRK_TGT_IMPORT kind 'DTS-RESOP-INPUT' uni
 
 
 !******************** Upstream Minimum Flow *********************
+! Updated for CalSim3 (9.3.1 Danube) to be consistent with the Master Control Spreadsheet
+! (CS3_MstrCntrl2Stdy, MIF sheet). The spreadsheet flags a location as "at minimum" when the
+! model's additional-instream arc C_xxx_ADD is ~0. Since C_xxx = C_xxx_MIF + C_xxx_ADD, using
+! the model's C_xxx_MIF arc as the minimum makes (FLOW - FLOW_MIN) = C_xxx_ADD in the checks in
+! Calc_nodMIF.wresl. The C_xxx_MIF arcs already include the model's lookup tables, pulse flows,
+! and Klamath/WFMITRELDV terms, so those are no longer rebuilt here.
+! Removed (not in the CalSim3 model): KESWICK_MIN, C_SAC240_MIF_DAILY, flow_adj_rb,
+! C_SAC201_MIF_DAILY, flow_adj_hc, C_SAC097_MIF_DAILY, flow_adj_wlk.
+! Previous definitions are kept below, commented out with "!OLD ", for reference.
 define TRINITY_FLOW { timeseries 'C_LWSTN' kind 'CHANNEL' units 'CFS' convert 'TAF' }
-define TRINITY_FLOW_MIN1 { timeseries 'C_LWSTN_MIF' kind 'FLOW-MIN-INSTREAM' units 'CFS' convert 'TAF' }
-define TRINITY_FLOW_MIN2_LOOKUP { select RIVER_Q from TRINITYMIN where MONTH=MONTH, WYT_TRIN=WYT_TRIN }
-define TRINITY_FLOW_MIN2 { value TRINITY_FLOW_MIN2_LOOKUP * CFS_TAF }
-define TRINITY_FLOW_MIN { value max(TRINITY_FLOW_MIN1, TRINITY_FLOW_MIN2) }
+!OLD define TRINITY_FLOW_MIN1 { timeseries 'C_LWSTN_MIF' kind 'FLOW-MIN-INSTREAM' units 'CFS' convert 'TAF' }
+!OLD define TRINITY_FLOW_MIN2_LOOKUP { select RIVER_Q from TRINITYMIN where MONTH=MONTH, WYT_TRIN=WYT_TRIN }
+!OLD define TRINITY_FLOW_MIN2 { value TRINITY_FLOW_MIN2_LOOKUP * CFS_TAF }
+!OLD define TRINITY_FLOW_MIN { value max(TRINITY_FLOW_MIN1, TRINITY_FLOW_MIN2) }
+define TRINITY_FLOW_MIN { timeseries 'C_LWSTN_MIF' kind 'FLOW-MIN-INSTREAM' units 'CFS' convert 'TAF' }
 
 define CLR_CRK_FLOW { timeseries 'C_WKYTN' kind 'CHANNEL' units 'CFS' convert 'TAF' }
-define CLR_CRK_FLOW_MIN1 { timeseries 'C_WKYTN_MIF' kind 'FLOW-MIN-INSTREAM' units 'CFS' convert 'TAF' }
-define CLR_CRK_FLOW_MIN2 { timeseries 'MINFLOW_CLEARCK' kind 'FLOW-MIN-REQUIRED' units 'CFS' convert 'TAF' }
-define CLR_CRK_FLOW_MIN3 { timeseries 'C3MIF__Z3' kind 'FLOW-MIN-INSTREAM' units 'CFS' convert 'TAF' }  !SVAR DSS
-define CLR_CRK_FLOW_MIN { value max(CLR_CRK_FLOW_MIN1, CLR_CRK_FLOW_MIN2, CLR_CRK_FLOW_MIN3) }
+!OLD define CLR_CRK_FLOW_MIN1 { timeseries 'C_WKYTN_MIF' kind 'FLOW-MIN-INSTREAM' units 'CFS' convert 'TAF' }
+!OLD define CLR_CRK_FLOW_MIN2 { timeseries 'MINFLOW_CLEARCK' kind 'FLOW-MIN-REQUIRED' units 'CFS' convert 'TAF' }
+!OLD define CLR_CRK_FLOW_MIN3 { timeseries 'C3MIF__Z3' kind 'FLOW-MIN-INSTREAM' units 'CFS' convert 'TAF' }  !SVAR DSS
+!OLD define CLR_CRK_FLOW_MIN { value max(CLR_CRK_FLOW_MIN1, CLR_CRK_FLOW_MIN2, CLR_CRK_FLOW_MIN3) }
+define CLR_CRK_FLOW_MIN { timeseries 'C_WKYTN_MIF' kind 'FLOW-MIN-INSTREAM' units 'CFS' convert 'TAF' }
 
 define SAC_KESWICK_FLOW { timeseries 'C_KSWCK' kind 'CHANNEL' units 'CFS' convert 'TAF' }
-define SAC_KESWICK_FLOW_MIN1 { timeseries 'C_KSWCK_MIF' kind 'FLOW-MIN-INSTREAM' units 'CFS' convert 'TAF' }
-define SAC_KESWICK_FLOW_MIN2 { timeseries 'KESWICK_MIN' kind 'ALIAS' units 'CFS' convert 'TAF' }
-define SAC_KESWICK_FLOW_MIN3 { value 0.}!* CFS_TAF} ! timeseries 'C5MIF__Z3' kind 'FLOW-MIN-INSTREAM' units 'CFS' convert 'TAF' }
-define SAC_KESWICK_FLOW_MIN {
-	case OctDec {
-		condition month <= DEC .and. SAC_KESWICK_FLOW_MIN3 >= 4500.0 * cfs_TAF
-			value 4000.0 * cfs_TAF }
-	case otherwise {
-		condition always
-			value max(SAC_KESWICK_FLOW_MIN1, SAC_KESWICK_FLOW_MIN2, SAC_KESWICK_FLOW_MIN3) }
-}
+!OLD define SAC_KESWICK_FLOW_MIN1 { timeseries 'C_KSWCK_MIF' kind 'FLOW-MIN-INSTREAM' units 'CFS' convert 'TAF' }
+!OLD define SAC_KESWICK_FLOW_MIN2 { timeseries 'KESWICK_MIN' kind 'ALIAS' units 'CFS' convert 'TAF' }
+!OLD define SAC_KESWICK_FLOW_MIN3 { value 0.}!* CFS_TAF} ! timeseries 'C5MIF__Z3' kind 'FLOW-MIN-INSTREAM' units 'CFS' convert 'TAF' }
+!OLD define SAC_KESWICK_FLOW_MIN {
+!OLD 	case OctDec {
+!OLD 		condition month <= DEC .and. SAC_KESWICK_FLOW_MIN3 >= 4500.0 * cfs_TAF
+!OLD 			value 4000.0 * cfs_TAF }
+!OLD 	case otherwise {
+!OLD 		condition always
+!OLD 			value max(SAC_KESWICK_FLOW_MIN1, SAC_KESWICK_FLOW_MIN2, SAC_KESWICK_FLOW_MIN3) }
+!OLD }
+define SAC_KESWICK_FLOW_MIN { timeseries 'C_KSWCK_MIF' kind 'FLOW-MIN-INSTREAM' units 'CFS' convert 'TAF' }
 
 define SAC_REDBLUFF_FLOW { timeseries 'C_SAC240' kind 'CHANNEL' units 'CFS' convert 'TAF' }
-define SAC_REDBLUFF_FLOW_MIN1 { timeseries 'C_SAC240_MIF' kind 'FLOW-MIN-INSTREAM' units 'CFS' convert 'TAF' }
-define SAC_REDBLUFF_FLOW_MIN2_LOOKUP { select REDMIN from REDBLUFF_BASE where MONTH=MONTH, SHASTAINDX=WYT_SHASTA_CVP }
-define SAC_REDBLUFF_FLOW_MIN2 { value SAC_REDBLUFF_FLOW_MIN2_LOOKUP * CFS_TAF }
-define SAC_REDBLUFF_FLOW_MIN1_DAILY { timeseries 'C_SAC240_MIF_DAILY' kind 'FLOW-MIN-INSTREAM' units 'CFS' convert 'TAF' }
-define SAC_REDBLUFF_FLOW_MIN2_DAILY { timeseries 'flow_adj_rb' kind 'FLOW' units 'CFS' convert 'TAF' }
-define SAC_REDBLUFF_FLOW_MIN { value max(SAC_REDBLUFF_FLOW_MIN1, SAC_REDBLUFF_FLOW_MIN2) + max(SAC_REDBLUFF_FLOW_MIN1_DAILY, SAC_REDBLUFF_FLOW_MIN2_DAILY) }
+!OLD define SAC_REDBLUFF_FLOW_MIN1 { timeseries 'C_SAC240_MIF' kind 'FLOW-MIN-INSTREAM' units 'CFS' convert 'TAF' }
+!OLD define SAC_REDBLUFF_FLOW_MIN2_LOOKUP { select REDMIN from REDBLUFF_BASE where MONTH=MONTH, SHASTAINDX=WYT_SHASTA_CVP }
+!OLD define SAC_REDBLUFF_FLOW_MIN2 { value SAC_REDBLUFF_FLOW_MIN2_LOOKUP * CFS_TAF }
+!OLD define SAC_REDBLUFF_FLOW_MIN1_DAILY { timeseries 'C_SAC240_MIF_DAILY' kind 'FLOW-MIN-INSTREAM' units 'CFS' convert 'TAF' }
+!OLD define SAC_REDBLUFF_FLOW_MIN2_DAILY { timeseries 'flow_adj_rb' kind 'FLOW' units 'CFS' convert 'TAF' }
+!OLD define SAC_REDBLUFF_FLOW_MIN { value max(SAC_REDBLUFF_FLOW_MIN1, SAC_REDBLUFF_FLOW_MIN2) + max(SAC_REDBLUFF_FLOW_MIN1_DAILY, SAC_REDBLUFF_FLOW_MIN2_DAILY) }
+define SAC_REDBLUFF_FLOW_MIN { timeseries 'C_SAC240_MIF' kind 'FLOW-MIN-INSTREAM' units 'CFS' convert 'TAF' }
 
+! Hamilton City is not tracked in the Master Control Spreadsheet and C_SAC201_MIF is 0 in the model.
+! Kept as before (minus the daily terms) pending DWR direction.
 define SAC_HAMILTONCITY_FLOW { timeseries 'C_SAC201' kind 'CHANNEL' units 'CFS' convert 'TAF' }
 define SAC_HAMILTONCITY_FLOW_MIN1 { timeseries 'C_SAC201_MIF' kind 'FLOW-MIN-INSTREAM' units 'CFS' convert 'TAF' }
 define GCID_DEMAND { timeseries 'CL_GCC027_08N_SA2' kind 'CONTRACT-LIMIT' units 'TAF' convert 'TAF' }
@@ -148,23 +163,31 @@ define SAC_HAMILTONCITY_FLOW_MIN2_2 {
         value 0. }
 }		
 define SAC_HAMILTONCITY_FLOW_MIN2 { value max (SAC_HAMILTONCITY_FLOW_MIN2_1 , SAC_HAMILTONCITY_FLOW_MIN2_2) }
-define SAC_HAMILTONCITY_FLOW_MIN1_DAILY { timeseries 'C_SAC201_MIF_DAILY' kind 'FLOW-MIN-INSTREAM' units 'CFS' convert 'TAF' }
-define SAC_HAMILTONCITY_FLOW_MIN2_DAILY { timeseries 'flow_adj_hc' kind 'FLOW' units 'CFS' convert 'TAF' }
-define SAC_HAMILTONCITY_FLOW_MIN { value max(SAC_HAMILTONCITY_FLOW_MIN1, SAC_HAMILTONCITY_FLOW_MIN2) + max(SAC_HAMILTONCITY_FLOW_MIN1_DAILY, SAC_HAMILTONCITY_FLOW_MIN2_DAILY) }
+!OLD define SAC_HAMILTONCITY_FLOW_MIN1_DAILY { timeseries 'C_SAC201_MIF_DAILY' kind 'FLOW-MIN-INSTREAM' units 'CFS' convert 'TAF' }
+!OLD define SAC_HAMILTONCITY_FLOW_MIN2_DAILY { timeseries 'flow_adj_hc' kind 'FLOW' units 'CFS' convert 'TAF' }
+!OLD define SAC_HAMILTONCITY_FLOW_MIN { value max(SAC_HAMILTONCITY_FLOW_MIN1, SAC_HAMILTONCITY_FLOW_MIN2) + max(SAC_HAMILTONCITY_FLOW_MIN1_DAILY, SAC_HAMILTONCITY_FLOW_MIN2_DAILY) }
+define SAC_HAMILTONCITY_FLOW_MIN { value max(SAC_HAMILTONCITY_FLOW_MIN1, SAC_HAMILTONCITY_FLOW_MIN2) }
 
-define SAC_WILKINSSLOUGH_FLOW { timeseries 'C_SAC097' kind 'CHANNEL' units 'CFS' convert 'TAF' }
-define SAC_WILKINSSLOUGH_FLOW_MIN1 { timeseries 'C_SAC097_MIF' kind 'FLOW-MIN-INSTREAM' units 'CFS' convert 'TAF' }
-define SAC_WILKINSSLOUGH_FLOW_MIN2 { timeseries 'MINFLOWC_SAC097' kind 'FLOW-MIN-REQUIRED' units 'CFS' convert 'TAF' }
-define SAC_WILKINSSLOUGH_FLOW_MIN1_DAILY { timeseries 'C_SAC097_MIF_DAILY' kind 'FLOW-MIN-INSTREAM' units 'CFS' convert 'TAF' }
-define SAC_WILKINSSLOUGH_FLOW_MIN2_DAILY { timeseries 'flow_adj_wlk' kind 'FLOW' units 'CFS' convert 'TAF' }
-define SAC_WILKINSSLOUGH_FLOW_MIN { value max(SAC_WILKINSSLOUGH_FLOW_MIN1, SAC_WILKINSSLOUGH_FLOW_MIN2) + max(SAC_WILKINSSLOUGH_FLOW_MIN1_DAILY, SAC_WILKINSSLOUGH_FLOW_MIN2_DAILY) * TAF_TAF }
+! Wilkins Slough compliance moved from C_SAC097 to C_SAC120 in CalSim3 (model change 5/6/2021).
+!OLD define SAC_WILKINSSLOUGH_FLOW { timeseries 'C_SAC097' kind 'CHANNEL' units 'CFS' convert 'TAF' }
+!OLD define SAC_WILKINSSLOUGH_FLOW_MIN1 { timeseries 'C_SAC097_MIF' kind 'FLOW-MIN-INSTREAM' units 'CFS' convert 'TAF' }
+!OLD define SAC_WILKINSSLOUGH_FLOW_MIN2 { timeseries 'MINFLOWC_SAC097' kind 'FLOW-MIN-REQUIRED' units 'CFS' convert 'TAF' }
+!OLD define SAC_WILKINSSLOUGH_FLOW_MIN1_DAILY { timeseries 'C_SAC097_MIF_DAILY' kind 'FLOW-MIN-INSTREAM' units 'CFS' convert 'TAF' }
+!OLD define SAC_WILKINSSLOUGH_FLOW_MIN2_DAILY { timeseries 'flow_adj_wlk' kind 'FLOW' units 'CFS' convert 'TAF' }
+!OLD define SAC_WILKINSSLOUGH_FLOW_MIN { value max(SAC_WILKINSSLOUGH_FLOW_MIN1, SAC_WILKINSSLOUGH_FLOW_MIN2) + max(SAC_WILKINSSLOUGH_FLOW_MIN1_DAILY, SAC_WILKINSSLOUGH_FLOW_MIN2_DAILY) * TAF_TAF }
+define SAC_WILKINSSLOUGH_FLOW { timeseries 'C_SAC120' kind 'CHANNEL' units 'CFS' convert 'TAF' }
+define SAC_WILKINSSLOUGH_FLOW_MIN { timeseries 'C_SAC120_MIF' kind 'FLOW-MIN-INSTREAM' units 'CFS' convert 'TAF' }
 
+! Freeport is not tracked in the Master Control Spreadsheet; unchanged.
 define SAC_FREEPORT_FLOW { timeseries 'C_SAC048' kind 'CHANNEL' units 'CFS' convert 'TAF' }
 define SAC_FREEPORT_FLOW_MIN { value 0.} !timeseries 'C169_MIF' kind 'FLOW-MIN-INSTREAM' units 'CFS' convert 'TAF' }  !zero value
 
 define FEATHER_LOWFLOW_THERMALITO_FLOW { timeseries 'C_FTR068' kind 'CHANNEL' units 'CFS' convert 'TAF' }
-define FEATHER_LOWFLOW_THERMALITO_FLOW_MIN_LOOKUP { select MINFLOW from MINFLOW where  C_ARC=200, MONTH=MONTH }
-define FEATHER_LOWFLOW_THERMALITO_FLOW_MIN { value FEATHER_LOWFLOW_THERMALITO_FLOW_MIN_LOOKUP * CFS_TAF }
+! Feather low-flow channel: use the model's C_FTR068_MIF arc (C_FTR068 = C_FTR068_MIF + C_FTR068_ADD)
+! instead of EPPT's minflow.table, consistent with the other locations.
+!OLD define FEATHER_LOWFLOW_THERMALITO_FLOW_MIN_LOOKUP { select MINFLOW from MINFLOW where  C_ARC=200, MONTH=MONTH }
+!OLD define FEATHER_LOWFLOW_THERMALITO_FLOW_MIN { value FEATHER_LOWFLOW_THERMALITO_FLOW_MIN_LOOKUP * CFS_TAF }
+define FEATHER_LOWFLOW_THERMALITO_FLOW_MIN { timeseries 'C_FTR068_MIF' kind 'FLOW-MIN-INSTREAM' units 'CFS' convert 'TAF' }
 
 define FEATHER_BLW_THERMALITO_FLOW { timeseries 'C_FTR059' kind 'CHANNEL' units 'CFS' convert 'TAF' }
 define FEATHER_BLW_THERMALITO_FLOW_MIN { timeseries 'C_FTR059_MIF' kind 'FLOW-MIN-INSTREAM' units 'CFS' convert 'TAF' }
@@ -173,49 +196,58 @@ define FEATHER_VERONA_FLOW { timeseries 'C_FTR003' kind 'CHANNEL' units 'CFS' co
 define FEATHER_VERONA_FLOW_MIN { timeseries 'C_FTR003_MIF' kind 'FLOW-MIN-INSTREAM' units 'CFS' convert 'TAF' }
 
 define AMERICAN_NIMBUS_FLOW { timeseries 'C_NTOMA' kind 'CHANNEL' units 'CFS' convert 'TAF' }
-define AMERICAN_NIMBUS_FLOW_MIN1 { timeseries 'C_NTOMA_MIF' kind 'FLOW-MIN-INSTREAM' units 'CFS' convert 'TAF' }
-define AMERICAN_NIMBUS_FLOW_MIN2 { timeseries 'C_NTOMA_FMP' kind 'FLOW' units 'CFS' convert 'TAF' }
-define AMERICAN_NIMBUS_FLOW_MIN3 { value 0.}!'C9MIF__Z3'
-define AMERICAN_NIMBUS_FLOW_MIN { value max(AMERICAN_NIMBUS_FLOW_MIN1, AMERICAN_NIMBUS_FLOW_MIN2, AMERICAN_NIMBUS_FLOW_MIN3) }
+!OLD define AMERICAN_NIMBUS_FLOW_MIN1 { timeseries 'C_NTOMA_MIF' kind 'FLOW-MIN-INSTREAM' units 'CFS' convert 'TAF' }
+!OLD define AMERICAN_NIMBUS_FLOW_MIN2 { timeseries 'C_NTOMA_FMP' kind 'FLOW' units 'CFS' convert 'TAF' }
+!OLD define AMERICAN_NIMBUS_FLOW_MIN3 { value 0.}!'C9MIF__Z3'
+!OLD define AMERICAN_NIMBUS_FLOW_MIN { value max(AMERICAN_NIMBUS_FLOW_MIN1, AMERICAN_NIMBUS_FLOW_MIN2, AMERICAN_NIMBUS_FLOW_MIN3) }
+! American River: in CalSim3 C_NTOMA = C_NTOMA_MIF + C_NTOMA_ADD + C_NTOMA_MIT (mitigation flow), so the
+! minimum is MIF + MIT. This makes (FLOW - FLOW_MIN) = C_NTOMA_ADD, matching the Master Control Spreadsheet.
+define AMERICAN_NIMBUS_FLOW_MIF { timeseries 'C_NTOMA_MIF' kind 'FLOW-MIN-INSTREAM' units 'CFS' convert 'TAF' }
+define AMERICAN_NIMBUS_FLOW_MIT { timeseries 'C_NTOMA_MIT' kind 'FLOW-MITIGATION-INSTREAM' units 'CFS' convert 'TAF' }
+define AMERICAN_NIMBUS_FLOW_MIN { value AMERICAN_NIMBUS_FLOW_MIF + AMERICAN_NIMBUS_FLOW_MIT }
 
 define AMERICAN_HSTREET_FLOW { timeseries 'C_AMR004' kind 'CHANNEL' units 'CFS' convert 'TAF' }
-define AMERICAN_HSTREET_FLOW_MIN1 { timeseries 'C_AMR004_MIF' kind 'FLOW-MIN-INSTREAM' units 'CFS' convert 'TAF' }
-define AMERICAN_HSTREET_FLOW_MIN2_LOOKUP { select HSTMIN from HST_BASE where MONTH=MONTH, AMERD893=WYT_AMERD893_CVP }
-define AMERICAN_HSTREET_FLOW_MIN2 { value AMERICAN_HSTREET_FLOW_MIN2_LOOKUP * CFS_TAF }
-define AMERICAN_HSTREET_FLOW_MIN { value max(AMERICAN_HSTREET_FLOW_MIN1, AMERICAN_HSTREET_FLOW_MIN2) }
+!OLD define AMERICAN_HSTREET_FLOW_MIN1 { timeseries 'C_AMR004_MIF' kind 'FLOW-MIN-INSTREAM' units 'CFS' convert 'TAF' }
+!OLD define AMERICAN_HSTREET_FLOW_MIN2_LOOKUP { select HSTMIN from HST_BASE where MONTH=MONTH, AMERD893=WYT_AMERD893_CVP }
+!OLD define AMERICAN_HSTREET_FLOW_MIN2 { value AMERICAN_HSTREET_FLOW_MIN2_LOOKUP * CFS_TAF }
+!OLD define AMERICAN_HSTREET_FLOW_MIN { value max(AMERICAN_HSTREET_FLOW_MIN1, AMERICAN_HSTREET_FLOW_MIN2) }
+! Same split at H Street: C_AMR004 = C_AMR004_MIF + C_AMR004_ADD + C_AMR004_MIT.
+define AMERICAN_HSTREET_FLOW_MIF { timeseries 'C_AMR004_MIF' kind 'FLOW-MIN-INSTREAM' units 'CFS' convert 'TAF' }
+define AMERICAN_HSTREET_FLOW_MIT { timeseries 'C_AMR004_MIT' kind 'FLOW-MITIGATION-INSTREAM' units 'CFS' convert 'TAF' }
+define AMERICAN_HSTREET_FLOW_MIN { value AMERICAN_HSTREET_FLOW_MIF + AMERICAN_HSTREET_FLOW_MIT }
 
 
 define TRINITY_FLOW_ { alias TRINITY_FLOW kind 'DTS-NODMIF-INPUT' units 'TAF' }
-define TRINITY_FLOW_MIN1_ { alias TRINITY_FLOW_MIN1 kind 'DTS-NODMIF-INPUT' units 'TAF' }
-define TRINITY_FLOW_MIN2_ { alias TRINITY_FLOW_MIN2 kind 'DTS-NODMIF-INPUT' units 'TAF' }
+!OLD define TRINITY_FLOW_MIN1_ { alias TRINITY_FLOW_MIN1 kind 'DTS-NODMIF-INPUT' units 'TAF' }
+!OLD define TRINITY_FLOW_MIN2_ { alias TRINITY_FLOW_MIN2 kind 'DTS-NODMIF-INPUT' units 'TAF' }
 define TRINITY_FLOW_MIN_ { alias TRINITY_FLOW_MIN kind 'DTS-NODMIF-INPUT' units 'TAF' }
 define CLR_CRK_FLOW_ { alias CLR_CRK_FLOW kind 'DTS-NODMIF-INPUT' units 'TAF' }
-define CLR_CRK_FLOW_MIN1_ { alias CLR_CRK_FLOW_MIN1 kind 'DTS-NODMIF-INPUT' units 'TAF' }
-define CLR_CRK_FLOW_MIN2_ { alias CLR_CRK_FLOW_MIN2 kind 'DTS-NODMIF-INPUT' units 'TAF' }
-define CLR_CRK_FLOW_MIN3_ { alias CLR_CRK_FLOW_MIN3 kind 'DTS-NODMIF-INPUT' units 'TAF' }
+!OLD define CLR_CRK_FLOW_MIN1_ { alias CLR_CRK_FLOW_MIN1 kind 'DTS-NODMIF-INPUT' units 'TAF' }
+!OLD define CLR_CRK_FLOW_MIN2_ { alias CLR_CRK_FLOW_MIN2 kind 'DTS-NODMIF-INPUT' units 'TAF' }
+!OLD define CLR_CRK_FLOW_MIN3_ { alias CLR_CRK_FLOW_MIN3 kind 'DTS-NODMIF-INPUT' units 'TAF' }
 define CLR_CRK_FLOW_MIN_ { alias CLR_CRK_FLOW_MIN kind 'DTS-NODMIF-INPUT' units 'TAF' }
 define SAC_KESWICK_FLOW_ { alias SAC_KESWICK_FLOW kind 'DTS-NODMIF-INPUT' units 'TAF' }
-define SAC_KESWICK_FLOW_MIN1_ { alias SAC_KESWICK_FLOW_MIN1 kind 'DTS-NODMIF-INPUT' units 'TAF' }
-define SAC_KESWICK_FLOW_MIN2_ { alias SAC_KESWICK_FLOW_MIN2 kind 'DTS-NODMIF-INPUT' units 'TAF' }
-define SAC_KESWICK_FLOW_MIN3_ { alias SAC_KESWICK_FLOW_MIN3 kind 'DTS-NODMIF-INPUT' units 'TAF' }
+!OLD define SAC_KESWICK_FLOW_MIN1_ { alias SAC_KESWICK_FLOW_MIN1 kind 'DTS-NODMIF-INPUT' units 'TAF' }
+!OLD define SAC_KESWICK_FLOW_MIN2_ { alias SAC_KESWICK_FLOW_MIN2 kind 'DTS-NODMIF-INPUT' units 'TAF' }
+!OLD define SAC_KESWICK_FLOW_MIN3_ { alias SAC_KESWICK_FLOW_MIN3 kind 'DTS-NODMIF-INPUT' units 'TAF' }
 define SAC_KESWICK_FLOW_MIN_ { alias SAC_KESWICK_FLOW_MIN kind 'DTS-NODMIF-INPUT' units 'TAF' }
 define SAC_REDBLUFF_FLOW_ { alias SAC_REDBLUFF_FLOW kind 'DTS-NODMIF-INPUT' units 'TAF' }
-define SAC_REDBLUFF_FLOW_MIN1_ { alias SAC_REDBLUFF_FLOW_MIN1 kind 'DTS-NODMIF-INPUT' units 'TAF' }
-define SAC_REDBLUFF_FLOW_MIN1_DAILY_ { alias SAC_REDBLUFF_FLOW_MIN1_DAILY kind 'DTS-NODMIF-INPUT' units 'TAF' }
-define SAC_REDBLUFF_FLOW_MIN2_ { alias SAC_REDBLUFF_FLOW_MIN2 kind 'DTS-NODMIF-INPUT' units 'TAF' }
-define SAC_REDBLUFF_FLOW_MIN2_DAILY_ { alias SAC_REDBLUFF_FLOW_MIN2_DAILY kind 'DTS-NODMIF-INPUT' units 'TAF' }
+!OLD define SAC_REDBLUFF_FLOW_MIN1_ { alias SAC_REDBLUFF_FLOW_MIN1 kind 'DTS-NODMIF-INPUT' units 'TAF' }
+!OLD define SAC_REDBLUFF_FLOW_MIN1_DAILY_ { alias SAC_REDBLUFF_FLOW_MIN1_DAILY kind 'DTS-NODMIF-INPUT' units 'TAF' }
+!OLD define SAC_REDBLUFF_FLOW_MIN2_ { alias SAC_REDBLUFF_FLOW_MIN2 kind 'DTS-NODMIF-INPUT' units 'TAF' }
+!OLD define SAC_REDBLUFF_FLOW_MIN2_DAILY_ { alias SAC_REDBLUFF_FLOW_MIN2_DAILY kind 'DTS-NODMIF-INPUT' units 'TAF' }
 define SAC_REDBLUFF_FLOW_MIN_ { alias SAC_REDBLUFF_FLOW_MIN kind 'DTS-NODMIF-INPUT' units 'TAF' }
 define SAC_HAMILTONCITY_FLOW_ { alias SAC_HAMILTONCITY_FLOW kind 'DTS-NODMIF-INPUT' units 'TAF' }
 define SAC_HAMILTONCITY_FLOW_MIN1_ { alias SAC_HAMILTONCITY_FLOW_MIN1 kind 'DTS-NODMIF-INPUT' units 'TAF' }
 define SAC_HAMILTONCITY_FLOW_MIN2_ { alias SAC_HAMILTONCITY_FLOW_MIN2 kind 'DTS-NODMIF-INPUT' units 'TAF' }
-define SAC_HAMILTONCITY_FLOW_MIN1_DAILY_ { alias SAC_HAMILTONCITY_FLOW_MIN1_DAILY kind 'DTS-NODMIF-INPUT' units 'TAF' }
-define SAC_HAMILTONCITY_FLOW_MIN2_DAILY_ { alias SAC_HAMILTONCITY_FLOW_MIN2_DAILY kind 'DTS-NODMIF-INPUT' units 'TAF' }
+!OLD define SAC_HAMILTONCITY_FLOW_MIN1_DAILY_ { alias SAC_HAMILTONCITY_FLOW_MIN1_DAILY kind 'DTS-NODMIF-INPUT' units 'TAF' }
+!OLD define SAC_HAMILTONCITY_FLOW_MIN2_DAILY_ { alias SAC_HAMILTONCITY_FLOW_MIN2_DAILY kind 'DTS-NODMIF-INPUT' units 'TAF' }
 define SAC_HAMILTONCITY_FLOW_MIN_ { alias SAC_HAMILTONCITY_FLOW_MIN kind 'DTS-NODMIF-INPUT' units 'TAF' }
 define SAC_WILKINSSLOUGH_FLOW_ { alias SAC_WILKINSSLOUGH_FLOW kind 'DTS-NODMIF-INPUT' units 'TAF' }
-define SAC_WILKINSSLOUGH_FLOW_MIN1_ { alias SAC_WILKINSSLOUGH_FLOW_MIN1 kind 'DTS-NODMIF-INPUT' units 'TAF' }
-define SAC_WILKINSSLOUGH_FLOW_MIN2_ { alias SAC_WILKINSSLOUGH_FLOW_MIN2 kind 'DTS-NODMIF-INPUT' units 'TAF' }
-define SAC_WILKINSSLOUGH_FLOW_MIN1_DAILY_ { alias SAC_WILKINSSLOUGH_FLOW_MIN1_DAILY kind 'DTS-NODMIF-INPUT' units 'TAF' }
-define SAC_WILKINSSLOUGH_FLOW_MIN2_DAILY_ { alias SAC_WILKINSSLOUGH_FLOW_MIN2_DAILY kind 'DTS-NODMIF-INPUT' units 'TAF' }
+!OLD define SAC_WILKINSSLOUGH_FLOW_MIN1_ { alias SAC_WILKINSSLOUGH_FLOW_MIN1 kind 'DTS-NODMIF-INPUT' units 'TAF' }
+!OLD define SAC_WILKINSSLOUGH_FLOW_MIN2_ { alias SAC_WILKINSSLOUGH_FLOW_MIN2 kind 'DTS-NODMIF-INPUT' units 'TAF' }
+!OLD define SAC_WILKINSSLOUGH_FLOW_MIN1_DAILY_ { alias SAC_WILKINSSLOUGH_FLOW_MIN1_DAILY kind 'DTS-NODMIF-INPUT' units 'TAF' }
+!OLD define SAC_WILKINSSLOUGH_FLOW_MIN2_DAILY_ { alias SAC_WILKINSSLOUGH_FLOW_MIN2_DAILY kind 'DTS-NODMIF-INPUT' units 'TAF' }
 define SAC_WILKINSSLOUGH_FLOW_MIN_ { alias SAC_WILKINSSLOUGH_FLOW_MIN kind 'DTS-NODMIF-INPUT' units 'TAF' }
 define SAC_FREEPORT_FLOW_ { alias SAC_FREEPORT_FLOW kind 'DTS-NODMIF-INPUT' units 'TAF' }
 define SAC_FREEPORT_FLOW_MIN_ { alias SAC_FREEPORT_FLOW_MIN kind 'DTS-NODMIF-INPUT' units 'TAF' }
@@ -226,13 +258,13 @@ define FEATHER_BLW_THERMALITO_FLOW_MIN_ { alias FEATHER_BLW_THERMALITO_FLOW_MIN 
 define FEATHER_VERONA_FLOW_ { alias FEATHER_VERONA_FLOW kind 'DTS-NODMIF-INPUT' units 'TAF' }
 define FEATHER_VERONA_FLOW_MIN_ { alias FEATHER_VERONA_FLOW_MIN kind 'DTS-NODMIF-INPUT' units 'TAF' }
 define AMERICAN_NIMBUS_FLOW_ { alias AMERICAN_NIMBUS_FLOW kind 'DTS-NODMIF-INPUT' units 'TAF' }
-define AMERICAN_NIMBUS_FLOW_MIN1_ { alias AMERICAN_NIMBUS_FLOW_MIN1 kind 'DTS-NODMIF-INPUT' units 'TAF' }
-define AMERICAN_NIMBUS_FLOW_MIN2_ { alias AMERICAN_NIMBUS_FLOW_MIN2 kind 'DTS-NODMIF-INPUT' units 'TAF' }
-define AMERICAN_NIMBUS_FLOW_MIN3_ { alias AMERICAN_NIMBUS_FLOW_MIN3 kind 'DTS-NODMIF-INPUT' units 'TAF' }
+!OLD define AMERICAN_NIMBUS_FLOW_MIN1_ { alias AMERICAN_NIMBUS_FLOW_MIN1 kind 'DTS-NODMIF-INPUT' units 'TAF' }
+!OLD define AMERICAN_NIMBUS_FLOW_MIN2_ { alias AMERICAN_NIMBUS_FLOW_MIN2 kind 'DTS-NODMIF-INPUT' units 'TAF' }
+!OLD define AMERICAN_NIMBUS_FLOW_MIN3_ { alias AMERICAN_NIMBUS_FLOW_MIN3 kind 'DTS-NODMIF-INPUT' units 'TAF' }
 define AMERICAN_NIMBUS_FLOW_MIN_ { alias AMERICAN_NIMBUS_FLOW_MIN kind 'DTS-NODMIF-INPUT' units 'TAF' }
 define AMERICAN_HSTREET_FLOW_ { alias AMERICAN_HSTREET_FLOW kind 'DTS-NODMIF-VALUE' units 'TAF' }
-define AMERICAN_HSTREET_FLOW_MIN1_ { alias AMERICAN_HSTREET_FLOW_MIN1 kind 'DTS-NODMIF-VALUE' units 'TAF' }
-define AMERICAN_HSTREET_FLOW_MIN2_ { alias AMERICAN_HSTREET_FLOW_MIN2 kind 'DTS-NODMIF-VALUE' units 'TAF' }
+!OLD define AMERICAN_HSTREET_FLOW_MIN1_ { alias AMERICAN_HSTREET_FLOW_MIN1 kind 'DTS-NODMIF-VALUE' units 'TAF' }
+!OLD define AMERICAN_HSTREET_FLOW_MIN2_ { alias AMERICAN_HSTREET_FLOW_MIN2 kind 'DTS-NODMIF-VALUE' units 'TAF' }
 define AMERICAN_HSTREET_FLOW_MIN_ { alias AMERICAN_HSTREET_FLOW_MIN kind 'DTS-NODMIF-VALUE' units 'TAF' }
 
 !******************** NOD Weirs Operation *********************
