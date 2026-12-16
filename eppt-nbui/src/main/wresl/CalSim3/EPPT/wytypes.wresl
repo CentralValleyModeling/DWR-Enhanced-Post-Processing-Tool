@@ -97,19 +97,7 @@ define wyt_SJR_cvp {
 }
 
 ! the Shasta index as defined by the CVP (changes in March)
-define wyt_SHASTA_cvp {
-        case OCTtoFEB {
-        condition   month >= OCT .and. month <= FEB
-        select      SHASTAindex
-        from        wytypes
-        where       wateryear=wateryear - 1.}
-
-        case rest {
-        condition   always
-        select      SHASTAindex
-        from        wytypes
-        where       wateryear=wateryear}
-}
+define wyt_SHASTA_cvp {timeseries 'wyt_SHASTA_cvp_' kind 'wateryeartype' units 'none'}
 
 ! the American River D893 index as defined by the CVP (changes in March)
 define wyt_AMERd893_cvp {
