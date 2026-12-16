@@ -154,6 +154,9 @@ public class JasperReportRunner implements ReportRunner
 					Arrays.asList(fileRepository, imageRepository, subreportRepository, dataRepository, parentRepo));
 			context.setExtensions(PersistenceServiceFactory.class,
 					Collections.singletonList(FileRepositoryPersistenceServiceFactory.getInstance()));
+			// parse each XML data file once per run instead of once per (sub)report fill
+			CachingXmlDataAdapterServiceFactory xmlDocumentCache = new CachingXmlDataAdapterServiceFactory();
+			xmlDocumentCache.register(context);
 
 			JasperFillManager manager = JasperFillManager.getInstance(context);
 
@@ -164,6 +167,8 @@ public class JasperReportRunner implements ReportRunner
 			LOGGER.log(Level.INFO, "Filling Jasper Report with EPPT XML");
 			Document document = JRXmlUtils.parse(JRLoader.getLocationInputStream(dataDir.resolve("QAQC_Datasource.xml").toString()));
 			JasperPrint jasperPrint = manager.fill(jasperReport, null, new JRXmlDataSource(context, document));
+			LOGGER.log(Level.INFO, "Fill complete: {0} pages. {1}",
+					new Object[]{jasperPrint.getPages().size(), xmlDocumentCache.describeStats()});
 
 			LOGGER.log(Level.INFO, "Exporting report to PDF: {0}", pdfOutputPath);
 			// fills compiled report with parameters and a connection
