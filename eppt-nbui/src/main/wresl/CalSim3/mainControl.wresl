@@ -1,3 +1,6 @@
+! STEP 1 of the stepwise update (milestone2/dyates): NOD minimum flows only.
+! Modules not yet updated for CalSim3 1.5.3/9.3.1 are commented out with !STEP1; they are switched back on
+! one step at a time (SOD, Delta, COA, mass balances). Do not merge into feat/milestone2 while lines start with !STEP.
 /********************** DESCRIPTION ****************************
 - defines the file location and file sequence included in the post-processing 
  
@@ -24,7 +27,7 @@ MODEL QAQC_Post {
     INCLUDE [LOCAL]'logic_mockLP.wresl'	
 
 ! Load water year type definition
-	INCLUDE [LOCAL]'EPPT\wytypes.wresl'
+!STEP1 	INCLUDE [LOCAL]'EPPT\wytypes.wresl'
 
 ! Load input variables (SV and DV needed for post-processing) based on study type 1 = CalLite	2 = CalSimII 3 = CalSim3
 	!If stdtype == 1 {
@@ -40,34 +43,34 @@ MODEL QAQC_Post {
 	INCLUDE [LOCAL]'EPPT\Calc_nodMIF.wresl'
 	
 ! Load Reservoir Operations Module
-	INCLUDE [LOCAL]'EPPT\Calc_resOP.wresl'
+!STEP1 	INCLUDE [LOCAL]'EPPT\Calc_resOP.wresl'
 
 ! Load NOD Upstream Minimum Instream Flows Module
 !	INCLUDE [LOCAL]'EPPT\Calc_nodMIF.wresl'
 
 ! Load NOD Weir Operations Module
-	INCLUDE [LOCAL]'EPPT\Calc_Weirs_Op.wresl'
+!STEP1 	INCLUDE [LOCAL]'EPPT\Calc_Weirs_Op.wresl'
 
 ! Load NOD Groundwater Pumping Module
-	INCLUDE [LOCAL]'EPPT\Calc_GW.wresl'
+!STEP1 	INCLUDE [LOCAL]'EPPT\Calc_GW.wresl'
 
 ! Load Delta Operations Module
-	INCLUDE [LOCAL]'EPPT\Calc_SOD_EXP.wresl'
-	INCLUDE [LOCAL]'EPPT\Calc_Delta_Control.wresl'
-	INCLUDE [LOCAL]'EPPT\Calc_Delta_Op.wresl'
+!STEP1 	INCLUDE [LOCAL]'EPPT\Calc_SOD_EXP.wresl'
+!STEP1 	INCLUDE [LOCAL]'EPPT\Calc_Delta_Control.wresl'
+!STEP1 	INCLUDE [LOCAL]'EPPT\Calc_Delta_Op.wresl'
 	
 ! Load Coordinated Operations Agreement Module
-	INCLUDE [LOCAL]'EPPT\Calc_COA.wresl'
-	INCLUDE [LOCAL]'EPPT\Calc_COAExhibitB2.wresl'
+!STEP1 	INCLUDE [LOCAL]'EPPT\Calc_COA.wresl'
+!STEP1 	INCLUDE [LOCAL]'EPPT\Calc_COAExhibitB2.wresl'
 
 
 ! Load Mass Balance Module
-	INCLUDE [LOCAL]'EPPT\Calc_MassBlnc_NOD.wresl'
-	INCLUDE [LOCAL]'EPPT\Calc_MassBlnc_Delta.wresl'
-	INCLUDE [LOCAL]'EPPT\Calc_MassBlnc_SOD.wresl'
+!STEP1 	INCLUDE [LOCAL]'EPPT\Calc_MassBlnc_NOD.wresl'
+!STEP1 	INCLUDE [LOCAL]'EPPT\Calc_MassBlnc_Delta.wresl'
+!STEP1 	INCLUDE [LOCAL]'EPPT\Calc_MassBlnc_SOD.wresl'
 ! Load Allocations	AAli 12312019
-	INCLUDE [LOCAL]'EPPT\Calc_Allocation.wresl'
-	INCLUDE [LOCAL]'EPPT\Calc_Shortage.wresl'	
+!STEP1 	INCLUDE [LOCAL]'EPPT\Calc_Allocation.wresl'
+!STEP1 	INCLUDE [LOCAL]'EPPT\Calc_Shortage.wresl'	
 ! Load ????????????
 	!INCLUDE [LOCAL]'EPPT\Summ_compnts_AA_CQ.wresl'
 	!INCLUDE [LOCAL]'EPPT\Calc_PhaseII.wresl'	
