@@ -75,9 +75,9 @@ define RVR_SEEP { value SG203_SJR006_31/*+SG201_SJR013_31*/+SG197_MOK014_30+SG15
 define STREAM_GAIN {value SG417_SAC000_71+SG415_SAC007_71+SG414_SAC011_71+SG413_SAC017_71+SG388_SAC022_67+SG387_SAC030_67+
 		    SG386_SAC036_67+SG418_SAC000_72+SG416_SAC003_71+SG389_SAC017_67}
 define FRENCH_CMP_SL {timeseries 'C_FCS006' kind 'CHANNEL' units 'CFS' convert 'TAF'}
-define DELTA_OUT {value C_SAC000_ADD+C_SAC000_MIN}
+define DELTA_OUT {value NDOI_ADD+NDOI_MIN}
 define CITY_STOCK { timeseries 'D_SJR028_WTPDWS' kind 'DIVERSION' units 'CFS' convert 'TAF'}
-define CCWD { timeseries 'C_CCC007' kind 'CHANNEL' units 'CFS' convert 'TAF'}
+define CCWD { timeseries 'D_CCC019_CCWD' kind 'diversion' units 'CFS' convert 'TAF'}
 define NET_DICU { timeseries 'NET_DICU' kind 'DICU_FLOW' units 'CFS' convert 'TAF'}
 define ANTIOCH { timeseries 'D_SJR006_ANTOC' kind 'DIVERSION' units 'CFS' convert 'TAF'}
 define MINFLOW_BYPASS {timeseries 'C_CSL005_MIF' kind 'FLOW-MIN-INSTREAM' units 'CFS' convert 'TAF'}  
