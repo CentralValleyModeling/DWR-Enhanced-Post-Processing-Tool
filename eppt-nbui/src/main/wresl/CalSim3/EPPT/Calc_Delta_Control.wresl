@@ -13,6 +13,9 @@ Shankar 	    | MBK	|	01/13/2020	|	Reformatted/ standardized logic statements
 
 /******************* Total Delta Outflow *******************/
 define TOT_DO_ {value C407 + REQ_DO}
+! Changed for CalSim3 (9.3.1 Danube) to match the Master Control Spreadsheet (MRDO sheet).
+! The workbook tests the Delta controls on the Delta-cycle outflow NDOI_DELTA.
+define TOT_DO_DELTA_ {value C407_DELTA + REQ_DO_DELTA}
 /******************** Zero Flow Condition **********************/
 !check if NDOI is in control
 define NDOI_ZERO_CHECK {
@@ -23,50 +26,103 @@ define NDOI_ZERO_CHECK {
 
 /******************** NDOI **********************/
 !check if NDOI is in control
+! Changed for CalSim3 (9.3.1 Danube) to match the Master Control Spreadsheet (MRDO sheet, NDOI column).
+! Tested on Delta-cycle outflow.
+!OLDdefine NDOI_CHECK {
+!OLD	case atSTANDARD		{condition abs(DO_req_flow_out - TOT_DO_) <= abs_threshold	value EQ}
+!OLD	case aboveSTANDARD	{condition TOT_DO_ - DO_req_flow_out > abs_threshold	value GT}
+!OLD	case belowSTANDARD	{condition TOT_DO_ - DO_req_flow_out < -1*abs_threshold	value LT}
+!OLD	case UNEXPECTED 	{condition always														value UE}
+!OLD}
 define NDOI_CHECK {
-	case atSTANDARD		{condition abs(DO_req_flow_out - TOT_DO_) <= abs_threshold	value EQ}
-	case aboveSTANDARD	{condition TOT_DO_ - DO_req_flow_out > abs_threshold	value GT}
-	case belowSTANDARD	{condition TOT_DO_ - DO_req_flow_out < -1*abs_threshold	value LT}
+	case atSTANDARD		{condition abs(DO_req_flow_out - TOT_DO_DELTA_) <= abs_threshold	value EQ}
+	case aboveSTANDARD	{condition TOT_DO_DELTA_ - DO_req_flow_out > abs_threshold	value GT}
+	case belowSTANDARD	{condition TOT_DO_DELTA_ - DO_req_flow_out < -1*abs_threshold	value LT}
 	case UNEXPECTED 	{condition always														value UE}
 }
 
 /******************** WQ - Salinity - ANN **********************/
 ! check if WQ (Salinity ANN) is in control 
 ! MRDO due to WQ (Salinity ANN) 
-define MRDO_WQ_ {value max(JP_MRDO,EM_MRDO,RS_MRDO_1,RS_MRDO_2,RS_MRDO_3,CO_MRDO)}
+!OLD define MRDO_WQ_ {value max(JP_MRDO,EM_MRDO,RS_MRDO_1,RS_MRDO_2,RS_MRDO_3,CO_MRDO)}
+! Changed for CalSim3 (9.3.1 Danube) to match the Master Control Spreadsheet (MRDO sheet).
+! Delta-cycle salinity MRDOs, tested against Delta-cycle outflow.
+define MRDO_WQ_ {value max(JP_MRDO_DELTA,EM_MRDO_DELTA,RS_MRDO_1_DELTA,RS_MRDO_2_DELTA,RS_MRDO_3_DELTA,CO_MRDO_DELTA)}
 
+!OLDdefine ANN_CHECK {
+!OLD	case atSTANDARD		{condition abs(MRDO_WQ_ - TOT_DO_) <= abs_threshold	value EQ}
+!OLD	case aboveSTANDARD	{condition TOT_DO_ - MRDO_WQ_ > abs_threshold	value GT}
+!OLD	case belowSTANDARD	{condition TOT_DO_ - MRDO_WQ_ < -1*abs_threshold	value LT}
+!OLD	case UNEXPECTED 	{condition always														value UE}
+!OLD}
 define ANN_CHECK {
-	case atSTANDARD		{condition abs(MRDO_WQ_ - TOT_DO_) <= abs_threshold	value EQ}
-	case aboveSTANDARD	{condition TOT_DO_ - MRDO_WQ_ > abs_threshold	value GT}
-	case belowSTANDARD	{condition TOT_DO_ - MRDO_WQ_ < -1*abs_threshold	value LT}
+	case atSTANDARD		{condition abs(MRDO_WQ_ - TOT_DO_DELTA_) <= abs_threshold	value EQ}
+	case aboveSTANDARD	{condition TOT_DO_DELTA_ - MRDO_WQ_ > abs_threshold	value GT}
+	case belowSTANDARD	{condition TOT_DO_DELTA_ - MRDO_WQ_ < -1*abs_threshold	value LT}
 	case UNEXPECTED 	{condition always														value UE}
 }
 
+! Changed for CalSim3 (9.3.1 Danube) to match the Master Control Spreadsheet (MRDO sheet, JP column).
+! Two-sided test on Delta-cycle values; not applicable when the station's ANN relationship is off.
+!OLDdefine JP_CHECK {
+!OLD	case atSTANDARD		{condition TOT_DO_ - JP_MRDO < abs_threshold .and. C407_ANN > abs_threshold	value EQ}
+!OLD	case aboveSTANDARD	{condition TOT_DO_ - JP_MRDO > abs_threshold	value GT}
+!OLD	case belowSTANDARD	{condition TOT_DO_ - JP_MRDO < -1*abs_threshold	value LT}
+!OLD	case UNEXPECTED		{condition always														value UE}
+!OLD}
 define JP_CHECK {
-	case atSTANDARD		{condition TOT_DO_ - JP_MRDO < abs_threshold .and. C407_ANN > abs_threshold	value EQ}
-	case aboveSTANDARD	{condition TOT_DO_ - JP_MRDO > abs_threshold	value GT}
-	case belowSTANDARD	{condition TOT_DO_ - JP_MRDO < -1*abs_threshold	value LT}
+	case notAPPLICABLE	{condition .not. (abs(JP_M) > 0.001 .and. abs(JP_B) > 0)	value NA}
+	case atSTANDARD		{condition abs(TOT_DO_DELTA_ - JP_MRDO_DELTA) < abs_threshold	value EQ}
+	case aboveSTANDARD	{condition TOT_DO_DELTA_ - JP_MRDO_DELTA > abs_threshold	value GT}
+	case belowSTANDARD	{condition TOT_DO_DELTA_ - JP_MRDO_DELTA < -1*abs_threshold	value LT}
 	case UNEXPECTED		{condition always														value UE}
 }
 
+! Changed for CalSim3 (9.3.1 Danube) to match the Master Control Spreadsheet (MRDO sheet, EM column).
+! Two-sided test on Delta-cycle values; not applicable when the station's ANN relationship is off.
+!OLDdefine EM_CHECK {
+!OLD	case atSTANDARD		{condition TOT_DO_ - EM_MRDO < abs_threshold .and. C407_ANN > abs_threshold	value EQ}
+!OLD	case aboveSTANDARD	{condition TOT_DO_ - EM_MRDO > abs_threshold	value GT}
+!OLD	case belowSTANDARD	{condition TOT_DO_ - EM_MRDO < -1*abs_threshold	value LT}
+!OLD	case UNEXPECTED		{condition always														value UE}
+!OLD}
 define EM_CHECK {
-	case atSTANDARD		{condition TOT_DO_ - EM_MRDO < abs_threshold .and. C407_ANN > abs_threshold	value EQ}
-	case aboveSTANDARD	{condition TOT_DO_ - EM_MRDO > abs_threshold	value GT}
-	case belowSTANDARD	{condition TOT_DO_ - EM_MRDO < -1*abs_threshold	value LT}
+	case notAPPLICABLE	{condition .not. (abs(EM_M) > 0.001 .and. abs(EM_B) > 0)	value NA}
+	case atSTANDARD		{condition abs(TOT_DO_DELTA_ - EM_MRDO_DELTA) < abs_threshold	value EQ}
+	case aboveSTANDARD	{condition TOT_DO_DELTA_ - EM_MRDO_DELTA > abs_threshold	value GT}
+	case belowSTANDARD	{condition TOT_DO_DELTA_ - EM_MRDO_DELTA < -1*abs_threshold	value LT}
 	case UNEXPECTED		{condition always														value UE}
 }
 
+! Changed for CalSim3 (9.3.1 Danube) to match the Master Control Spreadsheet (MRDO sheet, RS column).
+! Two-sided test on Delta-cycle values; not applicable when the station's ANN relationship is off.
+!OLDdefine RS_CHECK {
+!OLD	case atSTANDARD		{condition TOT_DO_ - max(RS_MRDO_1,RS_MRDO_2,RS_MRDO_3) < abs_threshold .and. C407_ANN > abs_threshold	value EQ}
+!OLD	case aboveSTANDARD	{condition TOT_DO_ - max(RS_MRDO_1,RS_MRDO_2,RS_MRDO_3) > abs_threshold	value GT}
+!OLD	case belowSTANDARD	{condition TOT_DO_ - max(RS_MRDO_1,RS_MRDO_2,RS_MRDO_3) < -1*abs_threshold	value LT}
+!OLD	case UNEXPECTED		{condition always														value UE}
+!OLD}
 define RS_CHECK {
-	case atSTANDARD		{condition TOT_DO_ - max(RS_MRDO_1,RS_MRDO_2,RS_MRDO_3) < abs_threshold .and. C407_ANN > abs_threshold	value EQ}
-	case aboveSTANDARD	{condition TOT_DO_ - max(RS_MRDO_1,RS_MRDO_2,RS_MRDO_3) > abs_threshold	value GT}
-	case belowSTANDARD	{condition TOT_DO_ - max(RS_MRDO_1,RS_MRDO_2,RS_MRDO_3) < -1*abs_threshold	value LT}
+	case notAPPLICABLE	{condition .not. ((abs(RS_M_1) > 0.001 .and. abs(RS_B_1) > 0) .or. (abs(RS_M_2) > 0.001 .and. abs(RS_B_2) > 0) .or. (abs(RS_M_3) > 0.001 .and. abs(RS_B_3) > 0))	value NA}
+	case atSTANDARD		{condition abs(TOT_DO_DELTA_ - max(RS_MRDO_1_DELTA,RS_MRDO_2_DELTA,RS_MRDO_3_DELTA)) < abs_threshold	value EQ}
+	case aboveSTANDARD	{condition TOT_DO_DELTA_ - max(RS_MRDO_1_DELTA,RS_MRDO_2_DELTA,RS_MRDO_3_DELTA) > abs_threshold	value GT}
+	case belowSTANDARD	{condition TOT_DO_DELTA_ - max(RS_MRDO_1_DELTA,RS_MRDO_2_DELTA,RS_MRDO_3_DELTA) < -1*abs_threshold	value LT}
 	case UNEXPECTED		{condition always														value UE}
 }
 
+! Changed for CalSim3 (9.3.1 Danube) to match the Master Control Spreadsheet (MRDO sheet, CO column).
+! Two-sided test on Delta-cycle values; not applicable when the station's ANN relationship is off.
+!OLDdefine CO_CHECK {
+!OLD	case atSTANDARD		{condition TOT_DO_ - CO_MRDO < abs_threshold .and. C407_ANN > abs_threshold	value EQ}
+!OLD	case aboveSTANDARD	{condition TOT_DO_ - CO_MRDO > abs_threshold	value GT}
+!OLD	case belowSTANDARD	{condition TOT_DO_ - CO_MRDO < -1*abs_threshold	value LT}
+!OLD	case UNEXPECTED		{condition always														value UE}
+!OLD}
 define CO_CHECK {
-	case atSTANDARD		{condition TOT_DO_ - CO_MRDO < abs_threshold .and. C407_ANN > abs_threshold	value EQ}
-	case aboveSTANDARD	{condition TOT_DO_ - CO_MRDO > abs_threshold	value GT}
-	case belowSTANDARD	{condition TOT_DO_ - CO_MRDO < -1*abs_threshold	value LT}
+	case notAPPLICABLE	{condition .not. (abs(CO_M) > 0.001 .and. abs(CO_B) > 0)	value NA}
+	case atSTANDARD		{condition abs(TOT_DO_DELTA_ - CO_MRDO_DELTA) < abs_threshold	value EQ}
+	case aboveSTANDARD	{condition TOT_DO_DELTA_ - CO_MRDO_DELTA > abs_threshold	value GT}
+	case belowSTANDARD	{condition TOT_DO_DELTA_ - CO_MRDO_DELTA < -1*abs_threshold	value LT}
 	case UNEXPECTED		{condition always														value UE}
 }
 
@@ -98,24 +154,48 @@ define 	CO_EC_CHECK {
 }
 
 /*************************** X2 ***************************/
+! Changed for CalSim3 (9.3.1 Danube) to match the Master Control Spreadsheet (MRDO sheet, X2 columns).
+! Delta-cycle minimum outflow.
+!OLDdefine DO_Needed_X2 {
+!OLD	case DO_needed {condition ABS(REQ_DO-DO_REQ_FLOW_out) > abs_threshold value REQ_DO}
+!OLD	case No_DO_needed {condition always value 0}
+!OLD}
 define DO_Needed_X2 {
-	case DO_needed {condition ABS(REQ_DO-DO_REQ_FLOW_out) > abs_threshold value REQ_DO}
+	case DO_needed {condition ABS(REQ_DO_DELTA-DO_REQ_FLOW_out) > abs_threshold value REQ_DO_DELTA}
 	case No_DO_needed {condition always value 0}
 }
 
 ! Check if Fall X2 is in control of DO
+! Changed for CalSim3 (9.3.1 Danube) to match the Master Control Spreadsheet (MRDO sheet, FX2 column).
+! Aug-Oct as in the workbook (was Sep-Nov; months to confirm with DWR), Delta-cycle outflow.
+! Months are water-year numbered: OCT = 1 ... SEP = 12.
+! Only in wet and above-normal years (wyt_SAC 1 or 2), as in the workbook.
+!OLDdefine FX2_Check {
+!OLD	case notAPPLICABLE      {condition (month <= AUG .AND. month >= DEC) value NA}
+!OLD	case atSTANDARD		{condition (month >= SEP .OR. month <= NOV) .and. TOT_DO_ - DO_Needed_X2 <= abs_threshold	value EQ}
+!OLD	case aboveSTANDARD	{condition (month >= SEP .OR. month <= NOV) .and. TOT_DO_ - DO_Needed_X2 > abs_threshold	value GT}
+!OLD	case UNEXPECTED		{condition always														value UE}
+!OLD}
 define FX2_Check {
-	case notAPPLICABLE      {condition (month <= AUG .AND. month >= DEC) value NA}
-	case atSTANDARD		{condition (month >= SEP .OR. month <= NOV) .and. TOT_DO_ - DO_Needed_X2 <= abs_threshold	value EQ}
-	case aboveSTANDARD	{condition (month >= SEP .OR. month <= NOV) .and. TOT_DO_ - DO_Needed_X2 > abs_threshold	value GT}
+	case notAPPLICABLE      {condition (month >= NOV .AND. month <= JUL) .OR. wyt_SAC > 2 value NA}
+	case atSTANDARD		{condition TOT_DO_DELTA_ - DO_Needed_X2 <= abs_threshold	value EQ}
+	case aboveSTANDARD	{condition TOT_DO_DELTA_ - DO_Needed_X2 > abs_threshold	value GT}
 	case UNEXPECTED		{condition always														value UE}
 }
 
 ! Check if Spring X2 is in control of DO
+! Changed for CalSim3 (9.3.1 Danube) to match the Master Control Spreadsheet (MRDO sheet, SX2 column).
+! Delta-cycle outflow.
+!OLDdefine SX2_Check {
+!OLD	case notAPPLICABLE  {condition (month <= JAN .OR. month >= JUL) value NA}
+!OLD	case atSTANDARD		{condition month >= FEB .and. month <= JUN .and. TOT_DO_ - DO_Needed_X2 <= abs_threshold	value EQ}
+!OLD	case aboveSTANDARD	{condition (month >= FEB .OR. month <= JUN) .and. TOT_DO_ - DO_Needed_X2 > abs_threshold	value GT}
+!OLD	case UNEXPECTED		{condition always														value UE}
+!OLD}
 define SX2_Check {
 	case notAPPLICABLE  {condition (month <= JAN .OR. month >= JUL) value NA}
-	case atSTANDARD		{condition month >= FEB .and. month <= JUN .and. TOT_DO_ - DO_Needed_X2 <= abs_threshold	value EQ}
-	case aboveSTANDARD	{condition (month >= FEB .OR. month <= JUN) .and. TOT_DO_ - DO_Needed_X2 > abs_threshold	value GT}
+	case atSTANDARD		{condition TOT_DO_DELTA_ - DO_Needed_X2 <= abs_threshold	value EQ}
+	case aboveSTANDARD	{condition TOT_DO_DELTA_ - DO_Needed_X2 > abs_threshold	value GT}
 	case UNEXPECTED		{condition always														value UE}
 }
 
@@ -130,10 +210,19 @@ define x2_location {
 */
 /********************** Rio Vista MIF **********************/
 !Check if Rio Vista MIF is in control
+! Changed for CalSim3 (9.3.1 Danube) to match the Master Control Spreadsheet (MIF sheet, Rio Vista).
+! Compares with the model's minimum C_SAC017_MIF. The old test compared C_SAC017 in TAF
+! with riovista.table in cfs.
+!OLDdefine RV_Check {
+!OLD	case atSTANDARD		{condition abs(Rio_req - RIOVISTA) <= abs_threshold	value EQ}
+!OLD	case aboveSTANDARD	{condition RIOVISTA - Rio_req > abs_threshold	value GT}
+!OLD	case belowSTANDARD	{condition RIOVISTA - Rio_req < -1*abs_threshold	value LT}
+!OLD	case UNEXPECTED		{condition always														value UE}
+!OLD}
 define RV_Check {
-	case atSTANDARD		{condition abs(Rio_req - RIOVISTA) <= abs_threshold	value EQ}
-	case aboveSTANDARD	{condition RIOVISTA - Rio_req > abs_threshold	value GT}
-	case belowSTANDARD	{condition RIOVISTA - Rio_req < -1*abs_threshold	value LT}
+	case atSTANDARD		{condition abs(RIOVISTA_MIF - RIOVISTA) <= abs_threshold	value EQ}
+	case aboveSTANDARD	{condition RIOVISTA - RIOVISTA_MIF > abs_threshold	value GT}
+	case belowSTANDARD	{condition RIOVISTA - RIOVISTA_MIF < -1*abs_threshold	value LT}
 	case UNEXPECTED		{condition always														value UE}
 }
 
@@ -147,7 +236,10 @@ define QWEST_Check {
 }
 
 /********************** EI **********************/
-define DO_Surplus_EI_ {value (EIEXPCTRL - JONES - BANKS)/(EXPRATIO+0.0001)} !SURPLUS WITH RESPECT TO EI RATIO
+!OLD define DO_Surplus_EI_ {value (EIEXPCTRL - JONES - BANKS)/(EXPRATIO+0.0001)} !SURPLUS WITH RESPECT TO EI RATIO
+! Changed for CalSim3 (9.3.1 Danube) to match the Master Control Spreadsheet (SODExp sheet, E/I).
+! Total exports TOTAL_EXP_A, as in Calc_SOD_EXP.wresl.
+define DO_Surplus_EI_ {value (EIEXPCTRL - TOTAL_EXP_A)/(EXPRATIO+0.0001)} !SURPLUS WITH RESPECT TO EI RATIO
 define EI_Check {
 	case atSTANDARD		{condition DO_Surplus_EI_ <= abs_threshold	value EQ}
 	case aboveSTANDARD	{condition DO_Surplus_EI_ >  abs_threshold	value GT}
@@ -157,20 +249,26 @@ define EI_Check {
 /*************************** OMR ***************************/
 ! Allowed Export Due to OMR
 define OMR_ALLOWED_ {
-	case notApplied {condition OMR_LBOUND == 99999	value Neg_Flt_Max} ! Shankar. To be checked the format. 
+! Fixed: the 'no limit' flag (-99999 cfs in the DV file) arrives as about -6,000 TAF after convert 'TAF'.
+!OLD	case notApplied {condition OMR_LBOUND == 99999	value Neg_Flt_Max} ! Shankar. To be checked the format. 
+	case notApplied {condition OMR_LBOUND < -5000	value Neg_Flt_Max}
 	case atSTANDARD {condition always	value OMR_NoEXP1 - OMR_LBOUND}
 }
 
 ! Check if OMR is in control
 define OMR_Check {
-	case notAPPLICABLE  {condition month <= NOV .or. month >=JUL value NA}
+! Fixed: the 'no limit' flag (-99999 cfs in the DV file) arrives as about -6,000 TAF after convert 'TAF'.
+!OLD	case notAPPLICABLE  {condition month <= NOV .or. month >=JUL value NA}
+	case notAPPLICABLE  {condition month <= NOV .or. month >=JUL .or. OMR_LBOUND < -5000 value NA}
 	case atSTANDARD		{condition abs(OMR - OMR_LBOUND) < abs_threshold	value EQ}
 	case aboveSTANDARD	{condition OMR - OMR_LBOUND >  abs_threshold	        value GT}
 	case belowSTANDARD	{condition OMR - OMR_LBOUND < -1 * abs_threshold      value LT}
 	case UNEXPECTED		{condition always														value UE}
 }
 define OMR_Check14D {
-    case notAPPLICABLE  {condition month <= NOV .or. month >=JUL value NA}
+! Fixed: the 'no limit' flag (-99999 cfs in the DV file) arrives as about -6,000 TAF after convert 'TAF'.
+!OLD    case notAPPLICABLE  {condition month <= NOV .or. month >=JUL value NA}
+    case notAPPLICABLE  {condition month <= NOV .or. month >=JUL .or. OMR_RPA14d < -5000 value NA}
 	case atSTANDARD		{condition abs(OMR - OMR_RPA14d) <= abs_threshold	value EQ}
 	case aboveSTANDARD	{condition OMR - OMR_RPA14d > abs_threshold	        value GT}
 	case belowSTANDARD	{condition OMR - OMR_RPA14d < -1 * abs_threshold	        value LT}
@@ -180,21 +278,43 @@ define OMR_Check14D {
 /*************************** NMFS ***************************/
 /************************* SJR I/E **************************/
 !Check if SJR I/E is in control 
+! Changed for CalSim3 (9.3.1 Danube) to match the Master Control Spreadsheet (SODExp sheet, SJR I/E).
+! NMFS_MaxExpdv is 999999 in every month of Danube; use the RPA maximum, as in Calc_SOD_EXP.wresl.
+!OLDdefine SJRIE_CHECK {
+!OLD	case notAPPLICABLE  {condition month <= MAR .or. month >= JUN value NA}
+!OLD	case atSTANDARD		{condition abs(NMFS_MaxExpdv - (D418_TD + D419_TD)) < abs_threshold	value EQ}
+!OLD	case aboveSTANDARD	{condition D418_TD + D419_TD - NMFS_MaxExpdv > abs_threshold	        value GT}
+!OLD	case belowSTANDARD	{condition D418_TD + D419_TD - NMFS_MaxExpdv < -1*abs_threshold	        value LT}
+!OLD	case UNEXPECTED		{condition always														value UE}
+!OLD}
 define SJRIE_CHECK {
-	case notAPPLICABLE  {condition month <= MAR .or. month >= JUN value NA}
-	case atSTANDARD		{condition abs(NMFS_MaxExpdv - (D418_TD + D419_TD)) < abs_threshold	value EQ}
-	case aboveSTANDARD	{condition D418_TD + D419_TD - NMFS_MaxExpdv > abs_threshold	        value GT}
-	case belowSTANDARD	{condition D418_TD + D419_TD - NMFS_MaxExpdv < -1*abs_threshold	        value LT}
+! Fixed: the 'no limit' flag (999999 cfs in the DV file) arrives as about 61,000 TAF after convert 'TAF'.
+!OLD	case notAPPLICABLE  {condition month <= MAR .or. month >= JUN value NA}
+	case notAPPLICABLE  {condition month <= MAR .or. month >= JUN .or. MAXEXP_RPA > 50000 value NA}
+	case atSTANDARD		{condition abs(MAXEXP_RPA - TOT_EXP_DELTA) < abs_threshold	value EQ}
+	case aboveSTANDARD	{condition TOT_EXP_DELTA - MAXEXP_RPA > abs_threshold	        value GT}
+	case belowSTANDARD	{condition TOT_EXP_DELTA - MAXEXP_RPA < -1*abs_threshold	        value LT}
 	case UNEXPECTED		{condition always														value UE}
 }
 
 /*************************** NMFS ***************************/
 /*************************** DCC MAX EXP ****************************/
+! Fixed: the belowSTANDARD test was missing the -1.
+!OLDdefine DCC_EXP_CHECK {
+!OLD	case notAPPLICABLE  {condition NMFS_MaxExpDCCdv == 999999 value NA}
+!OLD	case atSTANDARD		{condition abs(NMFS_MaxExpDCCdv - (D418_TD + D419_TD)) < abs_threshold	value EQ}
+!OLD	case aboveSTANDARD	{condition D418_TD + D419_TD - NMFS_MaxExpDCCdv > abs_threshold	        value GT}
+!OLD	case belowSTANDARD	{condition D418_TD + D419_TD - NMFS_MaxExpDCCdv < abs_threshold	        value LT}
+!OLD	case UNEXPECTED		{condition always														value UE}
+!OLD}
+! Fixed: NMFS_MaxExpDCCdv is read with convert 'TAF', so the 999999 cfs "no limit" flag arrives as about 61,000 TAF
+! and never equalled 999999; real limits are under about 220 TAF.
 define DCC_EXP_CHECK {
-	case notAPPLICABLE  {condition NMFS_MaxExpDCCdv == 999999 value NA}
+!OLD	case notAPPLICABLE  {condition NMFS_MaxExpDCCdv == 999999 value NA}
+	case notAPPLICABLE  {condition NMFS_MaxExpDCCdv > 50000 value NA}
 	case atSTANDARD		{condition abs(NMFS_MaxExpDCCdv - (D418_TD + D419_TD)) < abs_threshold	value EQ}
 	case aboveSTANDARD	{condition D418_TD + D419_TD - NMFS_MaxExpDCCdv > abs_threshold	        value GT}
-	case belowSTANDARD	{condition D418_TD + D419_TD - NMFS_MaxExpDCCdv < abs_threshold	        value LT}
+	case belowSTANDARD	{condition D418_TD + D419_TD - NMFS_MaxExpDCCdv < -1*abs_threshold	        value LT}
 	case UNEXPECTED		{condition always														value UE}
 }
 
@@ -225,7 +345,10 @@ define MRDO_SX2_ {
 }
 
 !Increase in MRDO due to OMR/SJRIE/DCC control 
-define MRDO_Increase_ {value min(D409_Upstream - D409_Delta, C406_Upstream - C406_Delta)}
+!OLD define MRDO_Increase_ {value min(D409_Upstream - D409_Delta, C406_Upstream - C406_Delta)}
+! Changed for CalSim3 (9.3.1 Danube) to match the Master Control Spreadsheet (TrueDeltaSurplus sheet).
+! The outflow increase is Delta-cycle minus Upstream-cycle outflow (sign was reversed).
+define MRDO_Increase_ {value min(D409_Upstream - D409_Delta, C406_Delta - C406_Upstream)}
 
 /************** SURPLUS WITH RESPECT TO EACH CONSTRAINT ***************/
 define DO_Surplus_ANN_ {value TOT_DO_ - MRDO_ANN_} ! SURPLUS WITH RESPECT TO ANN 
@@ -243,9 +366,17 @@ define DO_Surplus_TRUE_ {value DO_Surplus_MIN_ - MRDO_Increase_ /*+ D168C_EXC_NT
 /**************Delta Condition **************/
 /* 100 - Balance; 200 - Excess with restrictions; 300 - Excess*/
 ! DELTA_CONDTN
+! Changed for CalSim3 (9.3.1 Danube) to match the Master Control Spreadsheet (MRDO sheet, "Balanced? (ANN Method)").
+! Balanced when the Delta-cycle ANN outflow equals the Delta-cycle additional outflow.
+!OLDdefine Delta_Cndtn {
+!OLD	case Balanced {condition C407-C407_whlcv-C407_whljp-C407_WTS-C407_ANN < abs_threshold value 100}
+!OLD	case Excess_Restriction {condition (C407-C407_whlcv-C407_whljp-C407_WTS-C407_ANN > abs_threshold) .and. (SJRIE_CHECK == 200 .or. SOD_EXP_OMR_ctrl == 200 .or. EI_CHECK== 200 .or. SOD_EXP_Vern_ctrl == 200) value EQ}
+!OLD	case Excess {condition always value 300}
+	
+!OLD}
 define Delta_Cndtn {
-	case Balanced {condition C407-C407_whlcv-C407_whljp-C407_WTS-C407_ANN < abs_threshold value 100}
-	case Excess_Restriction {condition (C407-C407_whlcv-C407_whljp-C407_WTS-C407_ANN > abs_threshold) .and. (SJRIE_CHECK == 200 .or. SOD_EXP_OMR_ctrl == 200 .or. EI_CHECK== 200 .or. SOD_EXP_Vern_ctrl == 200) value EQ}
+	case Balanced {condition abs(C407_ANN_DELTA - C407_DELTA) < abs_threshold value 100}
+	case Excess_Restriction {condition (SJRIE_CHECK == 200 .or. SOD_EXP_OMR_ctrl == 200 .or. EI_CHECK== 200 .or. SOD_EXP_Vern_ctrl == 200) value EQ}
 	case Excess {condition always value 300}
 	
 }

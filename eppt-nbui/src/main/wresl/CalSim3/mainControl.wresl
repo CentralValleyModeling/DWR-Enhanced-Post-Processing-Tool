@@ -27,7 +27,7 @@ MODEL QAQC_Post {
     INCLUDE [LOCAL]'logic_mockLP.wresl'	
 
 ! Load water year type definition
-!STEP1 	INCLUDE [LOCAL]'EPPT\wytypes.wresl'
+	INCLUDE [LOCAL]'EPPT\wytypes.wresl'
 
 ! Load input variables (SV and DV needed for post-processing) based on study type 1 = CalLite	2 = CalSimII 3 = CalSim3
 	!If stdtype == 1 {
@@ -56,8 +56,8 @@ MODEL QAQC_Post {
 
 ! Load Delta Operations Module
 	INCLUDE [LOCAL]'EPPT\Calc_SOD_EXP.wresl'
-!STEP1 	INCLUDE [LOCAL]'EPPT\Calc_Delta_Control.wresl'
-!STEP1 	INCLUDE [LOCAL]'EPPT\Calc_Delta_Op.wresl'
+	INCLUDE [LOCAL]'EPPT\Calc_Delta_Control.wresl'
+	INCLUDE [LOCAL]'EPPT\Calc_Delta_Op.wresl'
 	
 ! Load Coordinated Operations Agreement Module
 !STEP1 	INCLUDE [LOCAL]'EPPT\Calc_COA.wresl'

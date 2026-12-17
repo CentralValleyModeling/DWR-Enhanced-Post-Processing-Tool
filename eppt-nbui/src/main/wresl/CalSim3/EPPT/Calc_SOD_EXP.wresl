@@ -78,7 +78,9 @@ define SOD_EXP_RPA_CTRL {
 
 ! FX2 Control 
 define SOD_EXP_FX2_CTRL {
-	case notAPPLICABLE {condition (MONTH <= AUG .AND. MONTH>=NOV) VALUE NA}
+! Fixed: the 'no limit' flag (99999 cfs in the DV file) arrives as about 6,000 TAF after convert 'TAF'.
+!OLD	case notAPPLICABLE {condition (MONTH <= AUG .AND. MONTH>=NOV) VALUE NA}
+	case notAPPLICABLE {condition (MONTH <= AUG .AND. MONTH>=NOV) .OR. FWS_X2_LIMIT > 5000 VALUE NA}
 	case atSTANDARD {condition (MONTH==SEP .or. MONTH==OCT) .and. ABS(SOD_EXP - FWS_X2_LIMIT) < abs_threshold value EQ}
 	case aboveSTANDARD {condition (MONTH==SEP .or. MONTH==OCT) .and. SOD_EXP - FWS_X2_LIMIT > abs_threshold value GT}
 	case belowSTANDARD {condition (MONTH==SEP .or. MONTH==OCT) .and. SOD_EXP - FWS_X2_LIMIT < -1 * abs_threshold value LT}
@@ -101,7 +103,9 @@ define SOD_EXP_DCC_CTRL {
 ! OMR control is tested directly: Old and Middle River flow C_OMR014 at its lower bound
 ! C_OMR014_LBOUND (Dec-Jun), instead of inferring it from the export decrease.
 define SOD_EXP_OMR_CTRL {
-	case notAPPLICABLE  {condition month <= NOV .or. month >=JUL value NA}
+! Fixed: the 'no limit' flag (-99999 cfs in the DV file) arrives as about -6,000 TAF after convert 'TAF'.
+!OLD	case notAPPLICABLE  {condition month <= NOV .or. month >=JUL value NA}
+	case notAPPLICABLE  {condition month <= NOV .or. month >=JUL .or. OMR_LBOUND < -5000 value NA}
 !OLD	case atSTANDARD {condition BANKS_UPSTREAM-TOT_EXP>0 .and. EXPORT_DEC>0 .and. ABS(BANKS_UPSTREAM-TOT_EXP-EXPORT_DEC) < abs_threshold value EQ}
 !OLD	case aboveSTANDARD {condition BANKS_UPSTREAM-TOT_EXP>0 .and. EXPORT_DEC>0 .and. BANKS_UPSTREAM-TOT_EXP-EXPORT_DEC  > abs_threshold value GT}
 !OLD	case belowSTANDARD {condition BANKS_UPSTREAM-TOT_EXP>0 .and. EXPORT_DEC>0 .and. BANKS_UPSTREAM-TOT_EXP-EXPORT_DEC < -1 * abs_threshold  value LT}
@@ -121,7 +125,9 @@ define SOD_EXP_SJREI_CTRL {
 !OLD	case atSTANDARD {condition (MONTH == APR .OR. MONTH == MAY) .and. ABS(SOD_EXP-NMFS_MAXEXP) < abs_threshold value EQ}
 !OLD	case aboveSTANDARD {condition (MONTH == APR .OR. MONTH == MAY) .and. SOD_EXP-NMFS_MAXEXP > abs_threshold  value GT}
 !OLD	case belowSTANDARD {condition  (MONTH == APR .OR. MONTH == MAY) .and. SOD_EXP-NMFS_MAXEXP < -1 * abs_threshold value LT}	
-	case notAPPLICABLE {condition MONTH <= MAR .OR. MONTH >= JUN VALUE NA}
+! Fixed: the 'no limit' flag (999999 cfs in the DV file) arrives as about 61,000 TAF after convert 'TAF'.
+!OLD	case notAPPLICABLE {condition MONTH <= MAR .OR. MONTH >= JUN VALUE NA}
+	case notAPPLICABLE {condition MONTH <= MAR .OR. MONTH >= JUN .OR. MAXEXP_RPA > 50000 VALUE NA}
 	case atSTANDARD {condition ABS(TOT_EXP_DELTA - MAXEXP_RPA) < abs_threshold value EQ}
 	case aboveSTANDARD {condition TOT_EXP_DELTA - MAXEXP_RPA > abs_threshold  value GT}
 	case belowSTANDARD {condition TOT_EXP_DELTA - MAXEXP_RPA < -1 * abs_threshold value LT}

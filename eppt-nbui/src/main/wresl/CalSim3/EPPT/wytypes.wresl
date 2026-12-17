@@ -1,6 +1,7 @@
 /********************** DESCRIPTION ****************************
 - develop Water Year Type timeseries
-- reads the user-defined inputs from wytypes.table
+- reads the water year types from the CalSim3 DV (WYT_SAC_ etc.); wytypes.table is no longer read here
+!OLD- reads the user-defined inputs from wytypes.table
 - same file as the common\wytypes\wytypes.wresl included in the CalSim II studies
 
 ********************* REVIEW HISTORY****************************
@@ -13,133 +14,156 @@ Karandev Singh		| DWR	|	12/03/2019	|	Reformatted/ standardized logic statements
 
 ! ================ INDICES AS DEFINED BY DWR (CHANGE IN FEB) =====================
 ! the 40-30-30 index for Sacramento Basin
-define wyt_SAC {
-    case OCTtoJAN {
-         condition  month >= OCT .and. month <= JAN
-         select     SACindex
-         from       wytypes
-         where      wateryear=wateryear - 1.}
-    case rest {
-         condition  always
-         select     SACindex
-         from       wytypes
-         where      wateryear=wateryear}
-}
-define prev_wyt_SAC {
-    case OCTtoJAN {
-         condition  month >= OCT .and. month <= JAN
-         select     SACindex
-         from       wytypes
-         where      wateryear=wateryear - 2.}
-    case rest {
-         condition  always
-         select     SACindex
-         from       wytypes
-         where      wateryear=wateryear - 1.}
-}
+! Read from the CalSim3 DV, so it matches the year type the model used in every month and study.
+! wytypes.table ends at WY2015 and differs from CalSim3's own year types (forecasts in Feb-Apr).
+!OLDdefine wyt_SAC {
+!OLD    case OCTtoJAN {
+!OLD         condition  month >= OCT .and. month <= JAN
+!OLD         select     SACindex
+!OLD         from       wytypes
+!OLD         where      wateryear=wateryear - 1.}
+!OLD    case rest {
+!OLD         condition  always
+!OLD         select     SACindex
+!OLD         from       wytypes
+!OLD         where      wateryear=wateryear}
+!OLD}
+define wyt_SAC { timeseries 'WYT_SAC_' kind 'WATERYEARTYPE' units 'NONE' }
+! Removed: not in the CalSim3 DV and not used by any EPPT check; the table lookup fails after WY2015.
+!OLDdefine prev_wyt_SAC {
+!OLD    case OCTtoJAN {
+!OLD         condition  month >= OCT .and. month <= JAN
+!OLD         select     SACindex
+!OLD         from       wytypes
+!OLD         where      wateryear=wateryear - 2.}
+!OLD    case rest {
+!OLD         condition  always
+!OLD         select     SACindex
+!OLD         from       wytypes
+!OLD         where      wateryear=wateryear - 1.}
+!OLD}
 
 ! the 60-20-20 index for San Joaquin basin
-define wyt_SJR {
-    case OCTtoJAN {
-         condition  month >= OCT .and. month <= JAN
-         select     SJRindex
-         from       wytypes
-         where      wateryear=wateryear - 1.}
-    case rest {
-         condition  always
-         select     SJRindex
-         from       wytypes
-         where      wateryear=wateryear}
-}
+! Read from the CalSim3 DV, so it matches the year type the model used in every month and study.
+! wytypes.table ends at WY2015 and differs from CalSim3's own year types (forecasts in Feb-Apr).
+!OLDdefine wyt_SJR {
+!OLD    case OCTtoJAN {
+!OLD         condition  month >= OCT .and. month <= JAN
+!OLD         select     SJRindex
+!OLD         from       wytypes
+!OLD         where      wateryear=wateryear - 1.}
+!OLD    case rest {
+!OLD         condition  always
+!OLD         select     SJRindex
+!OLD         from       wytypes
+!OLD         where      wateryear=wateryear}
+!OLD}
+define wyt_SJR { timeseries 'WYT_SJR_' kind 'WATERYEARTYPE' units 'NONE' }
 
 ! the Feather Index for the Feather River Basin
-define wyt_FEATHER {
-    case OCTtoJAN {
-         condition  month >= OCT .and. month <= JAN
-         select     FEATHERindex
-         from       wytypes
-         where      wateryear=wateryear - 1.}
-    case rest {
-         condition  always
-         select     FEATHERindex
-         from       wytypes
-         where      wateryear=wateryear}
-}
+! Read from the CalSim3 DV, so it matches the year type the model used in every month and study.
+! wytypes.table ends at WY2015 and differs from CalSim3's own year types (forecasts in Feb-Apr).
+!OLDdefine wyt_FEATHER {
+!OLD    case OCTtoJAN {
+!OLD         condition  month >= OCT .and. month <= JAN
+!OLD         select     FEATHERindex
+!OLD         from       wytypes
+!OLD         where      wateryear=wateryear - 1.}
+!OLD    case rest {
+!OLD         condition  always
+!OLD         select     FEATHERindex
+!OLD         from       wytypes
+!OLD         where      wateryear=wateryear}
+!OLD}
+define wyt_FEATHER { timeseries 'WYT_FEATHER_' kind 'WATERYEARTYPE' units 'NONE' }
 
 
 ! ================ INDICES AS DEFINED BY CVP (CHANGE IN MAR) =====================
 ! the 40-30-30 index for Sacramento Basin as defined by the CVP (changes in March)
-define wyt_SAC_cvp {
-     case OCTtoFEB {
-            condition       month >= OCT .and. month <= FEB
-        select      SACindex
-        from            wytypes
-        where       wateryear=wateryear - 1.}
-     case rest {
-        condition   always
-        select      SACindex
-        from        wytypes
-        where       wateryear=wateryear}
-}
+! Read from the CalSim3 DV, so it matches the year type the model used in every month and study.
+! wytypes.table ends at WY2015 and differs from CalSim3's own year types (forecasts in Feb-Apr).
+!OLDdefine wyt_SAC_cvp {
+!OLD     case OCTtoFEB {
+!OLD            condition       month >= OCT .and. month <= FEB
+!OLD        select      SACindex
+!OLD        from            wytypes
+!OLD        where       wateryear=wateryear - 1.}
+!OLD     case rest {
+!OLD        condition   always
+!OLD        select      SACindex
+!OLD        from        wytypes
+!OLD        where       wateryear=wateryear}
+!OLD}
+define wyt_SAC_cvp { timeseries 'WYT_SAC_CVP_' kind 'WATERYEARTYPE' units 'NONE' }
 
 ! the 60-20-20 index for San Joaquin basin as defined by the CVP (changes in March)
-define wyt_SJR_cvp {
-    case OCTtoFEB {
-         condition  month >= OCT .and. month <= FEB
-         select     SJRindex
-         from       wytypes
-         where      wateryear=wateryear - 1.}
-    case rest {
-         condition  always
-         select     SJRindex
-         from       wytypes
-         where      wateryear=wateryear}
-}
+! Read from the CalSim3 DV, so it matches the year type the model used in every month and study.
+! wytypes.table ends at WY2015 and differs from CalSim3's own year types (forecasts in Feb-Apr).
+!OLDdefine wyt_SJR_cvp {
+!OLD    case OCTtoFEB {
+!OLD         condition  month >= OCT .and. month <= FEB
+!OLD         select     SJRindex
+!OLD         from       wytypes
+!OLD         where      wateryear=wateryear - 1.}
+!OLD    case rest {
+!OLD         condition  always
+!OLD         select     SJRindex
+!OLD         from       wytypes
+!OLD         where      wateryear=wateryear}
+!OLD}
+define wyt_SJR_cvp { timeseries 'WYT_SJR_CVP_' kind 'WATERYEARTYPE' units 'NONE' }
 
 ! the Shasta index as defined by the CVP (changes in March)
-define wyt_SHASTA_cvp {
-        case OCTtoFEB {
-        condition   month >= OCT .and. month <= FEB
-        select      SHASTAindex
-        from        wytypes
-        where       wateryear=wateryear - 1.}
-
-        case rest {
-        condition   always
-        select      SHASTAindex
-        from        wytypes
-        where       wateryear=wateryear}
-}
+! Read from the CalSim3 DV, so it matches the year type the model used in every month and study.
+! wytypes.table ends at WY2015 and differs from CalSim3's own year types (forecasts in Feb-Apr).
+!OLDdefine wyt_SHASTA_cvp {
+!OLD        case OCTtoFEB {
+!OLD        condition   month >= OCT .and. month <= FEB
+!OLD        select      SHASTAindex
+!OLD        from        wytypes
+!OLD        where       wateryear=wateryear - 1.}
+!OLD
+!OLD        case rest {
+!OLD        condition   always
+!OLD        select      SHASTAindex
+!OLD        from        wytypes
+!OLD        where       wateryear=wateryear}
+!OLD}
+define wyt_SHASTA_cvp { timeseries 'WYT_SHASTA_CVP_' kind 'WATERYEARTYPE' units 'NONE' }
 
 ! the American River D893 index as defined by the CVP (changes in March)
-define wyt_AMERd893_cvp {
-        case OCTtoFEB {
-        condition   month >= OCT .and. month <= FEB
-        select      AmerD893
-        from        wytypes
-        where       wateryear=wateryear - 1.}
-
-        case rest {
-        condition   always
-        select      AmerD893
-        from        wytypes
-        where       wateryear=wateryear}
-}
+! Read from the CalSim3 DV, so it matches the year type the model used in every month and study.
+! wytypes.table ends at WY2015 and differs from CalSim3's own year types (forecasts in Feb-Apr).
+!OLDdefine wyt_AMERd893_cvp {
+!OLD        case OCTtoFEB {
+!OLD        condition   month >= OCT .and. month <= FEB
+!OLD        select      AmerD893
+!OLD        from        wytypes
+!OLD        where       wateryear=wateryear - 1.}
+!OLD
+!OLD        case rest {
+!OLD        condition   always
+!OLD        select      AmerD893
+!OLD        from        wytypes
+!OLD        where       wateryear=wateryear}
+!OLD}
+define wyt_AMERd893_cvp { timeseries 'WYT_AMERD893_CVP_' kind 'WATERYEARTYPE' units 'NONE' }
 ! the "User Defined Quasi Sac Basin 40-30-30 Index (of PROSIM/ECOSIM origin)
 ! used to set minimum storage reserve levels in Folsom
-define wyt_Amer403030 {
-        case OCTtoFEB {
-        condition   month >= OCT .and. month <= FEB
-        select      Amer403030
-        from        wytypes
-        where       wateryear=wateryear - 1.}
-
-        case rest {
-        condition   always
-        select      Amer403030
-        from        wytypes
-        where       wateryear=wateryear}
-}
+! Removed: not in the CalSim3 DV and not used by any EPPT check; the table lookup fails after WY2015.
+!OLDdefine wyt_Amer403030 {
+!OLD        case OCTtoFEB {
+!OLD        condition   month >= OCT .and. month <= FEB
+!OLD        select      Amer403030
+!OLD        from        wytypes
+!OLD        where       wateryear=wateryear - 1.}
+!OLD
+!OLD        case rest {
+!OLD        condition   always
+!OLD        select      Amer403030
+!OLD        from        wytypes
+!OLD        where       wateryear=wateryear}
+!OLD}
 
 ! ============================== YEAR TYPES ====================================
 ! the following year type names can be used to represent the numbers found in the tables
@@ -150,18 +174,21 @@ define Dry          {value 4}
 define Critical     {value 5}
 
 ! the Trinity index   1=Very Wet, 2=Wet, 3=Normal, 4=Dry, 5=Critically Dry: Note: Index changes in Apr.
-define wyt_TRIN {
-         case OCTtoMar {
-                   condition        month >= OCT .and. month <= MAR
-                   select           Trinityindex
-                   from               wytypes
-                   where            wateryear=wateryear - 1.}
-         case rest {
-                   condition        always
-                   select           Trinityindex
-                   from               wytypes
-                   where            wateryear=wateryear}
-}
+! Read from the CalSim3 DV, so it matches the year type the model used in every month and study.
+! wytypes.table ends at WY2015 and differs from CalSim3's own year types (forecasts in Feb-Apr).
+!OLDdefine wyt_TRIN {
+!OLD         case OCTtoMar {
+!OLD                   condition        month >= OCT .and. month <= MAR
+!OLD                   select           Trinityindex
+!OLD                   from               wytypes
+!OLD                   where            wateryear=wateryear - 1.}
+!OLD         case rest {
+!OLD                   condition        always
+!OLD                   select           Trinityindex
+!OLD                   from               wytypes
+!OLD                   where            wateryear=wateryear}
+!OLD}
+define wyt_TRIN { timeseries 'WYT_TRIN_' kind 'WATERYEARTYPE' units 'NONE' }
 
 ! So first define the calendar year since deliveries are based on Jan-Dec year
 define calendaryear {
@@ -188,16 +215,19 @@ define contract_month {
 
 
 ! Specific to NODOS project
-define wyt_NODOS {
-    case OCTtoMAR {
-         condition  month >= OCT .and. month <= MAR
-         select     SACindex
-         from       wytypes
-         where      wateryear=wateryear - 1.}
-    case rest {
-         condition  always
-         select     SACindex
-         from       wytypes
-         where      wateryear=wateryear}
-}
+! Read from the CalSim3 DV, so it matches the year type the model used in every month and study.
+! wytypes.table ends at WY2015 and differs from CalSim3's own year types (forecasts in Feb-Apr).
+!OLDdefine wyt_NODOS {
+!OLD    case OCTtoMAR {
+!OLD         condition  month >= OCT .and. month <= MAR
+!OLD         select     SACindex
+!OLD         from       wytypes
+!OLD         where      wateryear=wateryear - 1.}
+!OLD    case rest {
+!OLD         condition  always
+!OLD         select     SACindex
+!OLD         from       wytypes
+!OLD         where      wateryear=wateryear}
+!OLD}
+define wyt_NODOS { timeseries 'WYT_NODOS_' kind 'WATERYEARTYPE' units 'NONE' }
 
