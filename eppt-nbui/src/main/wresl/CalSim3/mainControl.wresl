@@ -43,7 +43,7 @@ MODEL QAQC_Post {
 	INCLUDE [LOCAL]'EPPT\Calc_nodMIF.wresl'
 	
 ! Load Reservoir Operations Module
-!STEP1 	INCLUDE [LOCAL]'EPPT\Calc_resOP.wresl'
+	INCLUDE [LOCAL]'EPPT\Calc_resOP.wresl'
 
 ! Load NOD Upstream Minimum Instream Flows Module
 !	INCLUDE [LOCAL]'EPPT\Calc_nodMIF.wresl'

@@ -27,7 +27,8 @@ define SHASTA_CVPIA_B2 { value 2200 }
 
 define FOLSOM_STRG { timeseries 'S_FOLSM' kind 'STORAGE' units 'TAF' convert 'TAF' }
 define FOLSOM_LEVEL_DPL { value 90 *TAF_TAF} !timeseries 'S8LEVEL1DV' kind 'STORAGE-LEVEL' units 'TAF' convert 'TAF' }
-!STEP1 define FOLSOM_LEVEL_RC { timeseries 'S_FOLSMLEVEL3DV' kind 'STORAGE-LEVEL' units 'TAF' convert 'TAF' }
+!OLD define FOLSOM_LEVEL_RC { timeseries 'S_FOLSMLEVEL3DV' kind 'STORAGE-LEVEL' units 'TAF' convert 'TAF' }
+define FOLSOM_LEVEL_RC { timeseries 'S_FOLSMLEVEL3ADJDV' kind 'STORAGE-LEVEL' units 'TAF' convert 'TAF' } ! Step 1b: 1.5.3 Yukon name
 define FOLSOM_LEVEL_FLD { timeseries 'S_FOLSMLEVEL5DV' kind 'STORAGE-LEVEL' units 'TAF' convert 'TAF' }
 define FOLSOM_LEVEL_CAP { value 966.8 *TAF_TAF} !timeseries 'S8LEVEL6DV' kind 'STORAGE-LEVEL' units 'TAF' convert 'TAF' }
 define FOLSOM_NR_SPILL { timeseries 'C_FOLSM_FLOOD' kind 'SPILL' units 'CFS' convert 'TAF' }
@@ -53,7 +54,8 @@ define SANLUIS_SWP_RC { timeseries 'SWPRULECV' kind 'RULECURVE' units 'TAF' conv
 
 define CLR_CRK_TUNNEL { timeseries 'D_LWSTN_CCT011' kind 'DIVERSION' units 'CFS' convert 'TAF' }
 define CLR_CRK_CAP { value 3300 * CFS_TAF}
-!STEP1 define CLR_CRK_TGT_IMPORT { timeseries 'TRIN_IMPDV' kind 'UNDEFINED' units 'CFS' convert 'TAF' }
+!OLD define CLR_CRK_TGT_IMPORT { timeseries 'TRIN_IMPDV' kind 'UNDEFINED' units 'CFS' convert 'TAF' }
+define CLR_CRK_TGT_IMPORT { timeseries 'TRIN_IMPORTDV' kind 'WATER-SUPPLY' units 'CFS' convert 'TAF' } ! Step 1b: 1.5.3 Yukon name
 
 define TRINITY_STRG_ { alias TRINITY_STRG kind 'DTS-RESOP-INPUT' units 'TAF' }
 define TRINITY_LEVEL_DPL_ { alias TRINITY_LEVEL_DPL kind 'DTS-RESOP-INPUT' units 'TAF' }
@@ -72,7 +74,7 @@ define SHASTA_CVPIA_B2_ { alias SHASTA_CVPIA_B2 kind 'DTS-RESOP-INPUT' units 'TA
 
 define FOLSOM_STRG_ { alias FOLSOM_STRG kind 'DTS-RESOP-INPUT' units 'TAF' }
 define FOLSOM_LEVEL_DPL_ { alias FOLSOM_LEVEL_DPL kind 'DTS-RESOP-INPUT' units 'TAF' }
-!STEP1 define FOLSOM_LEVEL_RC_ { alias FOLSOM_LEVEL_RC kind 'DTS-RESOP-INPUT' units 'TAF' }
+define FOLSOM_LEVEL_RC_ { alias FOLSOM_LEVEL_RC kind 'DTS-RESOP-INPUT' units 'TAF' }
 define FOLSOM_LEVEL_FLD_ { alias FOLSOM_LEVEL_FLD kind 'DTS-RESOP-INPUT' units 'TAF' }
 define FOLSOM_LEVEL_CAP_ { alias FOLSOM_LEVEL_CAP kind 'DTS-RESOP-INPUT' units 'TAF' }
 define FOLSOM_NR_SPILL_ { alias FOLSOM_NR_SPILL kind 'DTS-RESOP-INPUT' units 'TAF' }
@@ -98,7 +100,7 @@ define SANLUIS_SWP_RC_ { alias SANLUIS_SWP_RC kind 'DTS-RESOP-INPUT' units 'TAF'
 
 define CLR_CRK_TUNNEL_ { alias CLR_CRK_TUNNEL kind 'DTS-RESOP-INPUT' units 'TAF' }
 define CLR_CRK_CAP_ { alias CLR_CRK_CAP kind 'DTS-RESOP-INPUT' units 'TAF' }
-!STEP1 define CLR_CRK_TGT_IMPORT_ { alias CLR_CRK_TGT_IMPORT kind 'DTS-RESOP-INPUT' units 'TAF' }
+define CLR_CRK_TGT_IMPORT_ { alias CLR_CRK_TGT_IMPORT kind 'DTS-RESOP-INPUT' units 'TAF' }
 
 
 !******************** Upstream Minimum Flow *********************
