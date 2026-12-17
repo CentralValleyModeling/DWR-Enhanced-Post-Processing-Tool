@@ -55,7 +55,7 @@ MODEL QAQC_Post {
 	INCLUDE [LOCAL]'EPPT\Calc_GW.wresl'
 
 ! Load Delta Operations Module
-!STEP1 	INCLUDE [LOCAL]'EPPT\Calc_SOD_EXP.wresl'
+	INCLUDE [LOCAL]'EPPT\Calc_SOD_EXP.wresl'
 !STEP1 	INCLUDE [LOCAL]'EPPT\Calc_Delta_Control.wresl'
 !STEP1 	INCLUDE [LOCAL]'EPPT\Calc_Delta_Op.wresl'
 	
