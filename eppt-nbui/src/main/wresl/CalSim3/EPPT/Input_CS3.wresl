@@ -283,7 +283,8 @@ define SPILL_FROM_TISDALE 		 { timeseries 'SP_SAC122_SBP021' kind 'RIVER-SPILLS'
 define SPILL_FROM_BUTT_CRK 		 { timeseries 'C_BTC007' kind 'CHANNEL' units 'CFS' convert 'TAF' }
 define SPILL_FROM_FREMONT 		 { timeseries 'SP_SAC083_YBP037' kind 'RIVER-SPILLS' units 'CFS' convert 'TAF' }
 define SPILL_FROM_SAC_WEIR		 { timeseries 'SP_SAC066_YBP020' kind 'RIVER-SPILLS' units 'CFS' convert 'TAF'}
-!STEP1 define SPILL_FROM_KINGHTS_LNDING { timeseries 'D_CBD001_KLR005' kind 'DIVERSION' units 'CFS' convert 'TAF' }
+!OLD define SPILL_FROM_KINGHTS_LNDING { timeseries 'D_CBD001_KLR005' kind 'DIVERSION' units 'CFS' convert 'TAF' }
+define SPILL_FROM_KINGHTS_LNDING { timeseries 'D_CBD000_KLR005' kind 'DIVERSION' units 'CFS' convert 'TAF' } ! Step 1c: 1.5.3 Yukon name
 /*
 define SPILL_TO_SUTTER1_          { alias  SPILL_TO_SUTTER1  kind 'WEIR-OP-VALUE' units 'TAF' }
 define SPILL_TO_SUTTER2_          { alias  SPILL_TO_SUTTER2  kind 'WEIR-OP-VALUE' units 'TAF' }
@@ -296,7 +297,7 @@ define SPILL_FROM_TISDALE_ 	 	 { alias  SPILL_FROM_TISDALE  kind 'WEIR-OP-VALUE'
 define SPILL_FROM_BUTT_CRK_		 { alias  SPILL_FROM_BUTT_CRK  kind 'WEIR-OP-VALUE' units 'TAF' }
 define SPILL_FROM_FREMONT_ 		 { alias  SPILL_FROM_FREMONT  kind 'WEIR-OP-VALUE' units 'TAF' }
 define SPILL_FROM_SAC_WEIR_ 	 { alias  SPILL_FROM_SAC_WEIR  kind 'WEIR-OP-VALUE' units 'TAF' }
-!STEP1 define SPILL_FROM_KINGHTS_LNDING_ { alias  SPILL_FROM_KINGHTS_LNDING  kind 'WEIR-OP-VALUE' units 'TAF' }
+define SPILL_FROM_KINGHTS_LNDING_ { alias  SPILL_FROM_KINGHTS_LNDING  kind 'WEIR-OP-VALUE' units 'TAF' }
 
 !******************** NOD Groundwater Pumping *********************
 !DSA58

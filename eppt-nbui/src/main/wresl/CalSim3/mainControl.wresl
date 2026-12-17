@@ -49,10 +49,10 @@ MODEL QAQC_Post {
 !	INCLUDE [LOCAL]'EPPT\Calc_nodMIF.wresl'
 
 ! Load NOD Weir Operations Module
-!STEP1 	INCLUDE [LOCAL]'EPPT\Calc_Weirs_Op.wresl'
+	INCLUDE [LOCAL]'EPPT\Calc_Weirs_Op.wresl'
 
 ! Load NOD Groundwater Pumping Module
-!STEP1 	INCLUDE [LOCAL]'EPPT\Calc_GW.wresl'
+	INCLUDE [LOCAL]'EPPT\Calc_GW.wresl'
 
 ! Load Delta Operations Module
 !STEP1 	INCLUDE [LOCAL]'EPPT\Calc_SOD_EXP.wresl'
