@@ -19,7 +19,9 @@ define D_FOLSM_WTPRSV   {timeseries 'D_FOLSM_WTPRSV' kind 'DIVERSION' units 'CFS
 define D_FOLSM_WTPSJP   {timeseries 'D_FOLSM_WTPSJP' kind 'DIVERSION' units 'CFS' convert 'TAF'}
 define D_FOLSM_WTPFOL   {timeseries 'D_FOLSM_WTPFOL' kind 'DIVERSION' units 'CFS' convert 'TAF'}
 define D_FOLSM_WTPEDH   {timeseries 'D_FOLSM_WTPEDH' kind 'DIVERSION' units 'CFS' convert 'TAF'}*/
-define D_WTPEDH_EIDEH   {timeseries 'D_WTPEDH_EIDEH' kind 'DIVERSION' units 'CFS' convert 'TAF'}
+!OLD define D_WTPEDH_EIDEH   {timeseries 'D_WTPEDH_EIDEH' kind 'DIVERSION' units 'CFS' convert 'TAF'}
+! Danube 9.3.1: renamed arc (continuityWTPEDH)
+define D_WTPEDH_EIDEH {timeseries 'D_WTPEDH_ELDID_NU3' kind 'DIVERSION' units 'CFS' convert 'TAF'}
 define D_NTOMA_FSC003   {timeseries 'D_NTOMA_FSC003' kind 'DIVERSION' units 'CFS' convert 'TAF'}
 /*define D_AMR017_WTPBJM  {timeseries 'D_AMR017_WTPBJM' kind 'DIVERSION' units 'CFS' convert 'TAF'}
 define D_AMR007_WTPFBN  {timeseries 'D_AMR007_WTPFBN' kind 'DIVERSION' units 'CFS' convert 'TAF'}
@@ -71,6 +73,7 @@ define C_NFA022 {timeseries 'C_NFA022' kind 'CHANNEL' units 'CFS' convert 'TAF'}
 define C_NFA019 {timeseries 'C_NFA019' kind 'CHANNEL' units 'CFS' convert 'TAF'}
 define C_NFA016 {timeseries 'C_NFA016' kind 'CHANNEL' units 'CFS' convert 'TAF'}
 define C_NFA011 {timeseries 'C_NFA011' kind 'CHANNEL' units 'CFS' convert 'TAF'}
+define C_SFA011 {timeseries 'C_SFA011' kind 'CHANNEL' units 'CFS' convert 'TAF'} ! Danube: South Fork American inflow to Folsom
 define C_SFA030 {timeseries 'C_SFA030' kind 'CHANNEL' units 'CFS' convert 'TAF'}
 /*define C_EMD001 {timeseries 'C_EMD001' kind 'CHANNEL' units 'CFS' convert 'TAF'}  !American and Sac River
 define C_EMD007 {timeseries ' kind 'CHANNEL' units 'CFS'}
@@ -114,13 +117,28 @@ define R_PGWWTP_CRC002  {timeseries 'R_PGWWTP_CRC002' kind 'RETURN-FLOW' units '
 define R_DCWWTP_DCK012  {timeseries 'R_DCWWTP_DCK012' kind 'RETURN-FLOW' units 'CFS' convert 'TAF'} !American and Miner's and Secret ravines
 define R_26N_NA_EMD007  {timeseries 'R_26N_NA_EMD007' kind 'RETURN-FLOW' units 'CFS' convert 'TAF'}
 define R_EIDEH_EDWWTP   {timeseries 'R_EIDEH_EDWWTP' kind 'RETURN-FLOW' units 'CFS' convert 'TAF'}
-define R_EIDWE_EDWWTP   {timeseries 'R_EIDWE_EDWWTP' kind 'RETURN-FLOW' units 'CFS' convert 'TAF'}
+!OLD define R_EIDWE_EDWWTP   {timeseries 'R_EIDWE_EDWWTP' kind 'RETURN-FLOW' units 'CFS' convert 'TAF'}
+! Danube 9.3.1: renamed arc (continuityEDWWTP)
+define R_EIDWE_EDWWTP {timeseries 'R_ELDID_NU3_EDWWTP' kind 'RETURN-FLOW' units 'CFS' convert 'TAF'}
 define R_RFS26S_AMR020  {timeseries 'R_RFS26S_AMR020' kind 'RETURN-FLOW' units 'CFS' convert 'TAF'}
 define R_EDWWTP_DEE020  {timeseries 'R_EDWWTP_DEE020' kind 'RETURN-FLOW' units 'CFS' convert 'TAF'} !defined in Cosumnes River
 
 			
-DEFINE AMER_BAL {VALUE I_SFA030+I_MFA023+I_MFA001+I_LKVLY-E_LKVLY-S_LKVLY+S_LKVLY(-1)-D_NNA013_LVC001+I_NFA054+C_CYN009+I_NFA022+C_STH007+C_MRM001-
-			D_ABT002_STH001-C_ABT002+I_FOLSM+SG374_FOLSM_66-D_FOLSM_26S_PU3-D_FOLSM_26S_NU4-E_FOLSM-S_FOLSM+S_FOLSM(-1)+SR_26N_NTOMA+
+!OLD DEFINE AMER_BAL {VALUE I_SFA030+I_MFA023+I_MFA001+I_LKVLY-E_LKVLY-S_LKVLY+S_LKVLY(-1)-D_NNA013_LVC001+I_NFA054+C_CYN009+I_NFA022+C_STH007+C_MRM001-
+!OLD 			D_ABT002_STH001-C_ABT002+I_FOLSM+SG374_FOLSM_66-D_FOLSM_26S_PU3-D_FOLSM_26S_NU4-E_FOLSM-S_FOLSM+S_FOLSM(-1)+SR_26N_NTOMA+
+!OLD 			SR_26S_NTOMA+SG375_NTOMA_66-D_NTOMA_FSC003-E_NTOMA-S_NTOMA+S_NTOMA(-1)+CT_FairOaks+SG376_AMR020_66+R_RFS26S_AMR020+SG377_AMR015_66+
+!OLD 			SG378_AMR009_66+SR_26S_AMR007+SG379_AMR004_66+SG380_AMR004_66+SR_26N_AMR004-C_AMR004+SR_26N_EMD001+R_RFS22_EMD001-C_EMD001+
+!OLD 			C_DCK012+SR_24_EMD007+SR_26N_EMD007+R_26N_NA_EMD007+R_RFS26N_DCWWTP-R_DCWWTP_DCK012+R_RFS26N_PGWWTP - R_PGWWTP_CRC002+
+!OLD 			R_RFS26N_PGWWTP-R_PGWWTP_CRC002-D_WTPBJM_26N_NU2-D_WTPFBN_26S_NU1-D_WTPFBN_26N_NU1-D_WTPFBN_26N_NU3-D_WTPFBN_26N_NU4-D_WTPFBN_26S_NU2-
+!OLD 			D_WTPFOL_26S_PU1-D_WTPRSV_26N_PU1- D_WTPSJP_26N_PU2 - D_WTPSJP_26N_PU3 - D_WTPSJP_26N_NU1+D_FSC003_WTPCOL - D_WTPCOL_26S_PU2-
+!OLD 			D_WTPEDH_EIDEH+R_EIDEH_EDWWTP+R_EIDWE_EDWWTP-R_EDWWTP_DEE020}
+! Danube 9.3.1: Folsom inflow from the upper basin is C_NFA011 + C_SFA011 (Danube continuityFOLSM).
+! The old upstream terms (I_SFA030, I_MFA023, I_MFA001, Lake Valley, I_NFA054, I_NFA022, C_CYN009, C_STH007, C_MRM001,
+! D_NNA013_LVC001, D_ABT002_STH001, C_ABT002) cover only part of the Upper American River model (about 818 of 2,621 TAF/yr),
+! which left the balance about 1,800 TAF/yr short. I_MFA001 (local inflow to the Middle Fork American) is upstream of
+! Folsom, so it is no longer part of this balance; it is still read and written out as I_MFA001_.
+DEFINE AMER_BAL {VALUE C_NFA011+C_SFA011+
+			I_FOLSM+SG374_FOLSM_66-D_FOLSM_26S_PU3-D_FOLSM_26S_NU4-E_FOLSM-S_FOLSM+S_FOLSM(-1)+SR_26N_NTOMA+
 			SR_26S_NTOMA+SG375_NTOMA_66-D_NTOMA_FSC003-E_NTOMA-S_NTOMA+S_NTOMA(-1)+CT_FairOaks+SG376_AMR020_66+R_RFS26S_AMR020+SG377_AMR015_66+
 			SG378_AMR009_66+SR_26S_AMR007+SG379_AMR004_66+SG380_AMR004_66+SR_26N_AMR004-C_AMR004+SR_26N_EMD001+R_RFS22_EMD001-C_EMD001+
 			C_DCK012+SR_24_EMD007+SR_26N_EMD007+R_26N_NA_EMD007+R_RFS26N_DCWWTP-R_DCWWTP_DCK012+R_RFS26N_PGWWTP - R_PGWWTP_CRC002+
@@ -192,6 +210,7 @@ define C_NFA022_ {alias C_NFA022 kind 'DTS-NOD-MB-VALUE' units 'TAF'}
 define C_NFA019_ {alias C_NFA019 kind 'DTS-NOD-MB-VALUE' units 'TAF'}
 define C_NFA016_ {alias C_NFA016 kind 'DTS-NOD-MB-VALUE' units 'TAF'}
 define C_NFA011_ {alias C_NFA011 kind 'DTS-NOD-MB-VALUE' units 'TAF'}
+define C_SFA011_ {alias C_SFA011 kind 'DTS-NOD-MB-VALUE' units 'TAF'}
 define C_SFA030_ {alias C_SFA030 kind 'DTS-NOD-MB-VALUE' units 'TAF'}
 /*define C_EMD001 {alias C_EMD001 kind 'DTS-NOD-MB-VALUE' units 'TAF'}  !American and Sac River
 define C_EMD007 {alias  kind 'DTS-NOD-MB-VALUE' units CFS}
@@ -240,7 +259,8 @@ define R_RFS26S_AMR020_  {alias R_RFS26S_AMR020 kind 'DTS-NOD-MB-VALUE' units 'T
 define R_EDWWTP_DEE020_  {alias R_EDWWTP_DEE020 kind 'DTS-NOD-MB-VALUE' units 'TAF'} !defined in Cosumnes River
 
 !FEATHER RIVER
-define D_OROVL_13_NU1   {timeseries 'D_OROVL_13_NU1' kind 'DIVERSION' units 'CFS' convert 'TAF'} !Estimate of current canal capacity from SFWPA  !save
+!OLD define D_OROVL_13_NU1   {timeseries 'D_OROVL_13_NU1' kind 'DIVERSION' units 'CFS' convert 'TAF'} !Estimate of current canal capacity from SFWPA  !save
+define D_OROVL_13_NU1   {timeseries 'D_OROVL_13_NA' kind 'DIVERSION' units 'CFS' convert 'TAF'} !Estimate of current canal capacity from SFWPA  !save ! Step 5: 1.5.3 Yukon name (Palermo Canal)
 /*define D_FTR068_THRMF   {std kind 'DIVERSION' units 'CFS'}*/
 define D_THRMF_11_NU1   {timeseries 'D_THRMF_11_NU1' kind 'DIVERSION' units 'CFS' convert 'TAF'}!save
 define D_THRMF_12_NU1   {timeseries 'D_THRMF_12_NU1' kind 'DIVERSION' units 'CFS' convert 'TAF'}!save
@@ -353,7 +373,13 @@ define R_15S_NA2_DHC001 {timeseries ' kind 'RETURN-FLOW' units 'CFS' convert 'TA
 define R_15S_NU_DHC001  {timeseries ' kind 'RETURN-FLOW' units 'CFS' convert 'TAF'}
 define R_15S_NU_LCWWTP  {timeseries ' kind 'RETURN-FLOW' units 'CFS' convert 'TAF'}*/
 define R_LCWWTP_FTR025  {timeseries 'R_LCWWTP_FTR025' kind 'RETURN-FLOW' units 'CFS' convert 'TAF'}!save
-define R_MNRRH_FTR072   {timeseries 'R_MNRRH_FTR072' kind 'RETURN-FLOW' units 'CFS' convert 'TAF'}!save
+!OLD define R_MNRRH_FTR072   {timeseries 'R_MNRRH_FTR072' kind 'RETURN-FLOW' units 'CFS' convert 'TAF'}!save
+! Danube 9.3.1: arc removed (continuityMNRRH)
+define R_MNRRH_FTR072 {value 0.}
+! Danube 9.3.1 Feather balance terms (Kelly Ridge return, loss at the Oroville inflow node, Yuba Accord transfer at the Yuba confluence):
+define C_KRT000 {timeseries 'C_KRT000' kind 'CHANNEL' units 'CFS' convert 'TAF'}
+define D_FTR074_CULOS {timeseries 'D_FTR074_CULOS' kind 'DIVERSION' units 'CFS' convert 'TAF'}
+define C_YUB002_LYRA {timeseries 'C_YUB002_LYRA' kind 'FLOW-TRANSFERABLE' units 'CFS' convert 'TAF'}
 define R_ORWWTP_FTR063  {timeseries 'R_ORWWTP_FTR063' kind 'RETURN-FLOW' units 'CFS' convert 'TAF'}!save
 define R_YCWWTP_FTR028  {timeseries 'R_YCWWTP_FTR028' kind 'RETURN-FLOW' units 'CFS' convert 'TAF'}!save
 define R_JBC008_FTR048  {timeseries 'R_JBC008_FTR048' kind 'RETURN-FLOW' units 'CFS' convert 'TAF'}! Cox spill !save
@@ -367,6 +393,18 @@ define E_OROVL       {timeseries 'E_OROVL' kind 'EVAPORATION' units 'CFS' conver
 define CT_Oroville  {timeseries 'CT_Oroville' kind 'CLOSURE-TERM' units 'CFS' convert 'TAF'}
 define CT_Nicolaus  {timeseries 'CT_Nicolaus' kind 'CLOSURE-TERM' units 'CFS' convert 'TAF'}
 
+!OLD define Feather_bal {value I_OROVL-D_OROVL_13_NU1-D_THRMF_11_NU1-D_THRMF_12_NU1-D_THRMA_WEC000-D_THRMA_JBC000-D_THRMA_RVC000-
+!OLD 			D_FTR059_12_SA-D_FTR045_15N_SA-D_FTR039_SEC009-D_FTR031_WTPCYC-D_FTR028_15S_SA-D_FTR021_16_PA-
+!OLD 			D_FTR021_16_SA-D_FTR018_16_SA-D_FTR018_15S_SA-D_FTR014_16_SA-D_FTR008_16_SA-D_FTR003_17S_SA-D_FTR003_22_SA2+
+!OLD 			C_SFF002+C_NFF008+C_HON004+C_YUB002+C_BRR004+SR_15N_JCK002+SR_15S_FTR012+SR_15N_FTR029+SR_11_FTR059+
+!OLD 			SR_14_JCK002+SG341_FTR068_59+SG342_FTR063_59+SG343_FTR059_59+SG344_FTR053_59+SG345_FTR048_59+SG346_FTR045_59+
+!OLD 			SG347_FTR036_59+SG348_FTR029_59+SG352_FTR029_61+SG353_FTR025_61+SG354_FTR021_61+SG355_FTR016_61+SG356_FTR012_61+
+!OLD 			SG362_FTR012_63+SG363_FTR008_63+SG364_FTR008_64+SG365_FTR003_64+SG366_FTR003_64+R_12_SA_FTR045+R_RFS14_JCK002+
+!OLD 			R_15N_NA1_FTR031+R_15N_NA2_JCK002+R_15N_SA_FTR031+R_15S_SA_FTR014+R_LCWWTP_FTR025+R_MNRRH_FTR072+R_ORWWTP_FTR063+
+!OLD 			R_YCWWTP_FTR028+R_JBC008_FTR048-E_OROVL-E_THRMF-E_THRMA-S_OROVL+S_OROVL(-1)-S_THRMF+S_THRMF(-1)-S_THRMA+S_THRMA(-1)+
+!OLD 			CT_Oroville+CT_Nicolaus-C_FTR003}
+! Danube 9.3.1: matches the boundary of Danube's Oroville, Thermalito and lower Feather nodes. R_MNRRH_FTR072 -> C_KRT000 (Kelly Ridge return into FTR072);
+! added -D_FTR074_CULOS (FTR074, Oroville inflow node) and -C_YUB002_LYRA (FTR028, Yuba Accord transfer, as in continuityFTR028).
 define Feather_bal {value I_OROVL-D_OROVL_13_NU1-D_THRMF_11_NU1-D_THRMF_12_NU1-D_THRMA_WEC000-D_THRMA_JBC000-D_THRMA_RVC000-
 			D_FTR059_12_SA-D_FTR045_15N_SA-D_FTR039_SEC009-D_FTR031_WTPCYC-D_FTR028_15S_SA-D_FTR021_16_PA-
 			D_FTR021_16_SA-D_FTR018_16_SA-D_FTR018_15S_SA-D_FTR014_16_SA-D_FTR008_16_SA-D_FTR003_17S_SA-D_FTR003_22_SA2+
@@ -374,9 +412,9 @@ define Feather_bal {value I_OROVL-D_OROVL_13_NU1-D_THRMF_11_NU1-D_THRMF_12_NU1-D
 			SR_14_JCK002+SG341_FTR068_59+SG342_FTR063_59+SG343_FTR059_59+SG344_FTR053_59+SG345_FTR048_59+SG346_FTR045_59+
 			SG347_FTR036_59+SG348_FTR029_59+SG352_FTR029_61+SG353_FTR025_61+SG354_FTR021_61+SG355_FTR016_61+SG356_FTR012_61+
 			SG362_FTR012_63+SG363_FTR008_63+SG364_FTR008_64+SG365_FTR003_64+SG366_FTR003_64+R_12_SA_FTR045+R_RFS14_JCK002+
-			R_15N_NA1_FTR031+R_15N_NA2_JCK002+R_15N_SA_FTR031+R_15S_SA_FTR014+R_LCWWTP_FTR025+R_MNRRH_FTR072+R_ORWWTP_FTR063+
+			R_15N_NA1_FTR031+R_15N_NA2_JCK002+R_15N_SA_FTR031+R_15S_SA_FTR014+R_LCWWTP_FTR025+C_KRT000+R_ORWWTP_FTR063+
 			R_YCWWTP_FTR028+R_JBC008_FTR048-E_OROVL-E_THRMF-E_THRMA-S_OROVL+S_OROVL(-1)-S_THRMF+S_THRMF(-1)-S_THRMA+S_THRMA(-1)+
-			CT_Oroville+CT_Nicolaus-C_FTR003}
+			CT_Oroville+CT_Nicolaus-D_FTR074_CULOS-C_YUB002_LYRA-C_FTR003}
 			
 define Feath_baldv {alias feather_bal kind 'MASSBAL' units 'taf'}	
 !define contFTR036 {value C_FTR039 + SG347_FTR036_59 - C_FTR036}
@@ -497,6 +535,9 @@ define R_15S_NU_DHC001  {alias  kind 'DTS-NOD-MB-VALUE' units 'TAF'}
 define R_15S_NU_LCWWTP  {alias  kind 'DTS-NOD-MB-VALUE' units 'TAF'}*/
 define R_LCWWTP_FTR025_  {alias R_LCWWTP_FTR025 kind 'DTS-NOD-MB-VALUE' units 'TAF'}!save
 define R_MNRRH_FTR072_   {alias R_MNRRH_FTR072 kind 'DTS-NOD-MB-VALUE' units 'TAF'}!save
+define C_KRT000_ {alias C_KRT000 kind 'DTS-NOD-MB-VALUE' units 'TAF'}
+define D_FTR074_CULOS_ {alias D_FTR074_CULOS kind 'DTS-NOD-MB-VALUE' units 'TAF'}
+define C_YUB002_LYRA_ {alias C_YUB002_LYRA kind 'DTS-NOD-MB-VALUE' units 'TAF'}
 define R_ORWWTP_FTR063_  {alias R_ORWWTP_FTR063 kind 'DTS-NOD-MB-VALUE' units 'TAF'}!save
 define R_YCWWTP_FTR028_  {alias R_YCWWTP_FTR028 kind 'DTS-NOD-MB-VALUE' units 'TAF'}!save
 define R_JBC008_FTR048_  {alias R_JBC008_FTR048 kind 'DTS-NOD-MB-VALUE' units 'TAF'}! Cox spill !save
@@ -534,7 +575,9 @@ define D_WTPFTH_03_SU   {timeseries 'D_WTPFTH_03_SU' kind 'DIVERSION' units 'CFS
 define D_WTPFTH_02_SU   {timeseries 'D_WTPFTH_02_SU' kind 'DIVERSION' units 'CFS' convert 'TAF'}
 define R_03_SU_SWWWTP   {timeseries 'R_03_SU_SWWWTP' kind 'RETURN-FLOW' units 'CFS' convert 'TAF'}
 define R_03_PU2_SWWWTP  {timeseries 'R_03_PU2_SWWWTP' kind 'RETURN-FLOW' units 'CFS' convert 'TAF'}
-define R_03_PU3_SWWWTP  {timeseries 'R_03_PU3_SWWWTP' kind 'RETURN-FLOW' units 'CFS' convert 'TAF'}
+!OLD define R_03_PU3_SWWWTP  {timeseries 'R_03_PU3_SWWWTP' kind 'RETURN-FLOW' units 'CFS' convert 'TAF'}
+! Danube 9.3.1: arc removed (continuitySWWWTP)
+define R_03_PU3_SWWWTP {value 0.}
 define R_SWWWTP_SAC281  {timeseries 'R_SWWWTP_SAC281' kind 'RETURN-FLOW' units 'CFS' convert 'TAF'}
 define  SG208_SAC287_32 {timeseries 'SG208_SAC287_32' kind 'STREAM-GAIN' units 'CFS' convert 'TAF'}
 define C_CLR009 {timeseries 'C_CLR009' kind 'CHANNEL' units 'CFS' convert 'TAF'}    
@@ -682,10 +725,18 @@ define  SG369_SAC081_65 {timeseries 'SG369_SAC081_65' kind 'STREAM-GAIN' units '
 define D_SAC081_21_NA   {timeseries 'D_SAC081_21_NA' kind 'DIVERSION' units 'CFS' convert 'TAF'}
 define  SG370_SAC078_65 {timeseries 'SG370_SAC078_65' kind 'STREAM-GAIN' units 'CFS' convert 'TAF'}
 define D_SAC078_22_SA1  {timeseries 'D_SAC078_22_SA1' kind 'DIVERSION' units 'CFS' convert 'TAF'}
-define D_WTPSRW_24_NU2  {timeseries 'D_WTPSRW_24_NU2' kind 'DIVERSION' units 'CFS' convert 'TAF'}
-define D_WTPSRW_26N_NU1     {timeseries 'D_WTPSRW_26N_NU1' kind 'DIVERSION' units 'CFS' convert 'TAF'}
-define D_WTPSRW_26N_PU1     {timeseries 'D_WTPSRW_26N_PU1' kind 'DIVERSION' units 'CFS' convert 'TAF'}
-define D_WTPSRW_26N_NU3     {timeseries 'D_WTPSRW_26N_NU3' kind 'DIVERSION' units 'CFS' convert 'TAF'}
+!OLD define D_WTPSRW_24_NU2  {timeseries 'D_WTPSRW_24_NU2' kind 'DIVERSION' units 'CFS' convert 'TAF'}
+! Danube 9.3.1: Sacramento River WTP removed; 24_NU2 now served by D_WTPFSS_24_NU2
+define D_WTPSRW_24_NU2 {value 0.}
+!OLD define D_WTPSRW_26N_NU1     {timeseries 'D_WTPSRW_26N_NU1' kind 'DIVERSION' units 'CFS' convert 'TAF'}
+! Danube 9.3.1: Sacramento River WTP removed; 26N_NU1 now served by WTPFBN/WTPSJP
+define D_WTPSRW_26N_NU1 {value 0.}
+!OLD define D_WTPSRW_26N_PU1     {timeseries 'D_WTPSRW_26N_PU1' kind 'DIVERSION' units 'CFS' convert 'TAF'}
+! Danube 9.3.1: Sacramento River WTP removed; 26N_PU1 now served by D_WTPRSV_26N_PU1
+define D_WTPSRW_26N_PU1 {value 0.}
+!OLD define D_WTPSRW_26N_NU3     {timeseries 'D_WTPSRW_26N_NU3' kind 'DIVERSION' units 'CFS' convert 'TAF'}
+! Danube 9.3.1: Sacramento River WTP removed; D_WTPSAC_26N_NU3 is already in the balance
+define D_WTPSRW_26N_NU3 {value 0.}
 define  SG371_SAC075_65 {timeseries 'SG371_SAC075_65' kind 'STREAM-GAIN' units 'CFS' convert 'TAF'}
 define D_SAC075_22_NA   {timeseries 'D_SAC075_22_NA' kind 'DIVERSION' units 'CFS' convert 'TAF'}
 define D_SAC074_21_SA   {timeseries 'D_SAC074_21_SA' kind 'DIVERSION' units 'CFS' convert 'TAF'}
@@ -730,8 +781,12 @@ define  SG385_SAC041_67 {timeseries 'SG385_SAC041_67' kind 'STREAM-GAIN' units '
 !define DA_SACN_SAC041   {timeseries 'DA_SACN_SAC041' kind 'DELTA-ACCRETION' units 'TAF' convert 'CFS'}
 define D_SAC041_ISF001  {timeseries 'D_SAC041_ISF001' kind 'DIVERSION' units 'CFS' convert 'TAF'}
 define DD_SAC041_SACN   {timeseries 'DD_SAC041_SACN' kind 'DIVERSION' units 'CFS' convert 'TAF'}
-define DD_21_PU_adj {timeseries 'DD_21_PU_adj' kind 'DELTA-DEPLETION-ADJ' units 'CFS' convert 'TAF'}  
-define DD_26S_NU1_adj {timeseries 'DD_26S_NU1_adj' kind 'DELTA-DEPLETION-ADJ' units 'CFS' convert 'TAF'}       	  
+!OLD define DD_21_PU_adj {timeseries 'DD_21_PU_adj' kind 'DELTA-DEPLETION-ADJ' units 'CFS' convert 'TAF'}  
+! Danube 9.3.1: no Delta depletion adjustment series in Danube (output only)
+define DD_21_PU_adj {value 0.}
+!OLD define DD_26S_NU1_adj {timeseries 'DD_26S_NU1_adj' kind 'DELTA-DEPLETION-ADJ' units 'CFS' convert 'TAF'}       	  
+! Danube 9.3.1: no Delta depletion adjustment series in Danube (output only)
+define DD_26S_NU1_adj {value 0.}
 define  SG386_SAC036_67 {timeseries 'SG386_SAC036_67' kind 'STREAM-GAIN' units 'CFS' convert 'TAF'}
 define  SG387_SAC030_67 {timeseries 'SG387_SAC030_67' kind 'STREAM-GAIN' units 'CFS' convert 'TAF'}
 define D_SAC030_MOK014      {timeseries 'D_SAC030_MOK014' kind 'DIVERSION' units 'CFS' convert 'TAF'}   ! Cross-channel diversion  !@jmg 2017.06.27 - adding here; doing all MOK in EastsideStreams
@@ -749,8 +804,12 @@ define  SG417_SAC000_71 {timeseries 'SG417_SAC000_71' kind 'STREAM-GAIN' units '
 define  SG418_SAC000_72 {timeseries 'SG418_SAC000_72' kind 'STREAM-GAIN' units 'CFS' convert 'TAF'}
 define C_SJR006 {timeseries 'C_SJR006' kind 'CHANNEL' units 'CFS' convert 'TAF'}
 !define DA_SACW_SAC000   {timeseries 'DA_SACW_SAC000' kind 'DELTA-ACCRETION' units 'TAF' convert 'CFS'}
-define C_SAC000_MIN {timeseries 'C_SAC000_MIN' kind 'CHANNEL' units 'CFS' convert 'TAF'}
-define C_SAC000_ADD {timeseries 'C_SAC000_ADD' kind 'CHANNEL' units 'CFS' convert 'TAF'}
+!OLD define C_SAC000_MIN {timeseries 'C_SAC000_MIN' kind 'CHANNEL' units 'CFS' convert 'TAF'}
+! Danube 9.3.1: MIN/ADD split removed; C_SAC000 is the whole flow
+define C_SAC000_MIN {timeseries 'C_SAC000' kind 'CHANNEL' units 'CFS' convert 'TAF'}
+!OLD define C_SAC000_ADD {timeseries 'C_SAC000_ADD' kind 'CHANNEL' units 'CFS' convert 'TAF'}
+! Danube 9.3.1: MIN/ADD split removed; all flow is in C_SAC000_MIN above
+define C_SAC000_ADD {value 0.}
 define DD_SAC000_SACW   {timeseries 'DD_SAC000_SACW' kind 'DIVERSION' units 'CFS' convert 'TAF'}
 
 define C_SHSTA {timeseries 'C_SHSTA' kind 'CHANNEL' units 'CFS' convert 'TAF'}   

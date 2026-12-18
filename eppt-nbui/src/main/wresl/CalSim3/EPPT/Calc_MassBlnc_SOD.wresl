@@ -15,7 +15,9 @@ define C_QNT005 { timeseries 'C_QNT005' kind 'CHANNEL' units 'CFS' convert 'TAF'
 define C_LBN025 { timeseries 'C_LBN025' kind 'CHANNEL' units 'CFS' convert 'TAF'}
 define R_72_PR1_LBN012 { timeseries 'R_72_PR1_LBN012' kind 'RETURN-FLOW' units 'CFS' convert 'TAF'}
 define D_DMC076_XCC043 { timeseries 'D_DMC076_XCC043' kind 'DIVERSION' units 'CFS' convert 'TAF'}
-define R_RFS71C_XCC054 { timeseries 'R_RFS71C_XCC054' kind 'RETURN-FLOW' units 'CFS' convert 'TAF'}
+!OLD define R_RFS71C_XCC054 { timeseries 'R_RFS71C_XCC054' kind 'RETURN-FLOW' units 'CFS' convert 'TAF'}
+! Danube 9.3.1: refuge return renamed (goal setR_71_PA6_RFS71C)
+define R_RFS71C_XCC054 {timeseries 'R_71_PA6_XCC054' kind 'RETURN-FLOW' units 'CFS' convert 'TAF'}
 define SR_64_SJR180 { timeseries 'SR_64_SJR180' kind 'SURFACE-RUNOFF' units 'CFS' convert 'TAF'}
 define R_64_XA_SJR185 { timeseries 'R_64_XA_SJR185' kind 'RETURN-FLOW' units 'CFS' convert 'TAF'}
 define C_SJR213 { timeseries 'C_SJR213' kind 'CHANNEL' units 'CFS' convert 'TAF'}
@@ -24,7 +26,9 @@ define I_SLUIS { timeseries 'I_SLUIS' kind 'INFLOW' units 'TAF' convert 'TAF'}
 define D_DMC054_NMW004 { timeseries 'D_DMC054_NMW004' kind 'DIVERSION' units 'CFS' convert 'TAF'}
 define D_DMC034_WWW001 { timeseries 'D_DMC034_WWW001' kind 'DIVERSION' units 'CFS' convert 'TAF'}
 define D_WTPDGT_50_PU { timeseries 'D_WTPDGT_50_PU' kind 'DIVERSION' units 'CFS' convert 'TAF'}
-define D_RFS72A_72_PR5 { timeseries 'D_RFS72A_72_PR5' kind 'DIVERSION' units 'CFS' convert 'TAF'}
+!OLD define D_RFS72A_72_PR5 { timeseries 'D_RFS72A_72_PR5' kind 'DIVERSION' units 'CFS' convert 'TAF'}
+! Danube 9.3.1: no RFS72A in Danube; 72_PR5 supplied by D_VLW008_72_PR5 and D_XCC054_72_PR5 (question for DWR)
+define D_RFS72A_72_PR5 {value 0.}
 define C_SJR180 { timeseries 'C_SJR180' kind 'CHANNEL' units 'CFS' convert 'TAF'}
 define C_LBN008 { timeseries 'C_LBN008' kind 'CHANNEL' units 'CFS' convert 'TAF'}
 define SG64_SJR198_8 { timeseries 'SG64_SJR198_8' kind 'RIVER-SEEPAGE' units 'CFS' convert 'TAF'}
@@ -48,25 +52,50 @@ define SG_R7_SWP {timeseries 'SG_R7_SWP' kind 'CANAL-LOSS' units 'TAF' convert '
 !define MNDTA_PL_LOSS { timeseries 'D607D' kind 'FLOW-DELIVERY' units 'CFS' convert 'TAF' }
 !define SACK_DAM_EXCH { timeseries 'D608B' kind 'FLOW-DELIVERY' units 'CFS' convert 'TAF' }
 !define SACK_DAM_RFG { timeseries 'D608C' kind 'FLOW-DELIVERY' units 'CFS' convert 'TAF' }
-define CVP_CRSS_VLLY_CANAL { timeseries 'D855' kind 'FLOW-DELIVERY' units 'CFS' convert 'TAF' }
+!OLD define CVP_CRSS_VLLY_CANAL { timeseries 'D855' kind 'FLOW-DELIVERY' units 'CFS' convert 'TAF' }
+! Danube 9.3.1: CVP Cross Valley Canal (continuityCAA238 / node 855)
+define CVP_CRSS_VLLY_CANAL {timeseries 'D_CAA238_CVPCV' kind 'FLOW-DELIVERY' units 'CFS' convert 'TAF'}
 !define LOWR_DLTA_MNDTA_CANAL { timeseries 'C708' kind 'FLOW-CHANNEL' units 'CFS' convert 'TAF' }
-define KRN_RIV_INTRTIE_BNA_VSTA { timeseries 'I860' kind 'FLOW-INFLOW' units 'TAF' convert 'TAF' }
-define LAK_DL_VALL_STRG { timeseries 'S15' kind 'STORAGE' units 'TAF' convert 'TAF' }
-define LAK_SLVRWOD_STRG { timeseries 'S25' kind 'STORAGE' units 'TAF' convert 'TAF' }
-define LAK_PERRIS_STRG { timeseries 'S27' kind 'STORAGE' units 'TAF' convert 'TAF' }
-define LAK_PRMD_STRG { timeseries 'S28' kind 'STORAGE' units 'TAF' convert 'TAF' }
-define LAK_CASTAIC_STRG { timeseries 'S29' kind 'STORAGE' units 'TAF' convert 'TAF' }
-define BANKS_EXP_SWP { timeseries 'C_CAA003_SWP' kind 'FLOW-DELIVERY' units 'CFS' convert 'TAF' }
+!OLD define KRN_RIV_INTRTIE_BNA_VSTA { timeseries 'I860' kind 'FLOW-INFLOW' units 'TAF' convert 'TAF' }
+! Danube 9.3.1: Kern R. Intertie & Buena Vista PP
+define KRN_RIV_INTRTIE_BNA_VSTA {timeseries 'I_CAA245' kind 'FLOW-INFLOW' units 'TAF' convert 'TAF'}
+!OLD define LAK_DL_VALL_STRG { timeseries 'S15' kind 'STORAGE' units 'TAF' convert 'TAF' }
+! Danube 9.3.1: Lake Del Valle
+define LAK_DL_VALL_STRG {timeseries 'S_DELVE' kind 'STORAGE' units 'TAF' convert 'TAF'}
+!OLD define LAK_SLVRWOD_STRG { timeseries 'S25' kind 'STORAGE' units 'TAF' convert 'TAF' }
+! Danube 9.3.1: Silverwood Lake
+define LAK_SLVRWOD_STRG {timeseries 'S_SVRWD' kind 'STORAGE' units 'TAF' convert 'TAF'}
+!OLD define LAK_PERRIS_STRG { timeseries 'S27' kind 'STORAGE' units 'TAF' convert 'TAF' }
+! Danube 9.3.1: Lake Perris
+define LAK_PERRIS_STRG {timeseries 'S_PRRIS' kind 'STORAGE' units 'TAF' convert 'TAF'}
+!OLD define LAK_PRMD_STRG { timeseries 'S28' kind 'STORAGE' units 'TAF' convert 'TAF' }
+! Danube 9.3.1: Pyramid Lake
+define LAK_PRMD_STRG {timeseries 'S_PYRMD' kind 'STORAGE' units 'TAF' convert 'TAF'}
+!OLD define LAK_CASTAIC_STRG { timeseries 'S29' kind 'STORAGE' units 'TAF' convert 'TAF' }
+! Danube 9.3.1: Castaic Lake
+define LAK_CASTAIC_STRG {timeseries 'S_CSTIC' kind 'STORAGE' units 'TAF' convert 'TAF'}
+!OLD define BANKS_EXP_SWP { timeseries 'C_CAA003_SWP' kind 'FLOW-DELIVERY' units 'CFS' convert 'TAF' }
+! Now defined in Input_CS3.wresl (same series, units and conversion), so it is not defined twice.
 define BANKS_EXP_CVP { timeseries 'C_CAA003_CVP' kind 'FLOW-DELIVERY' units 'CFS' convert 'TAF' }
 define BANKS_EXP_WATER_TRNSR { timeseries 'C_CAA003_WTS' kind 'FLOW-DELIVERY' units 'CFS' convert 'TAF' }
 define JONES_EXP_CVP { timeseries 'C_DMC000_CVP' kind 'FLOW-DELIVERY' units 'CFS' convert 'TAF' }
 define EVAP_SANLUIS_CVP { timeseries 'E_SLUIS_CVP' kind 'EVAPORATION' units 'CFS' convert 'TAF' }
 define EVAP_SANLUIS_SWP { timeseries 'E_SLUIS_SWP' kind 'EVAPORATION' units 'CFS' convert 'TAF' }
-define EVAP_LAK_DL_VALL { timeseries 'E15' kind 'EVAPORATION' units 'CFS' convert 'TAF' }
-define EVAP_LAK_SLVRWOD { timeseries 'E25' kind 'EVAPORATION' units 'CFS' convert 'TAF' }
-define EVAP_LAK_PERRIS { timeseries 'E27' kind 'EVAPORATION' units 'CFS' convert 'TAF' }
-define EVAP_LAK_PRMD { timeseries 'E28' kind 'EVAPORATION' units 'CFS' convert 'TAF' }
-define EVAP_LAK_CASTAIC { timeseries 'E29' kind 'EVAPORATION' units 'CFS' convert 'TAF' }
+!OLD define EVAP_LAK_DL_VALL { timeseries 'E15' kind 'EVAPORATION' units 'CFS' convert 'TAF' }
+! Danube 9.3.1: Lake Del Valle
+define EVAP_LAK_DL_VALL {timeseries 'E_DELVE' kind 'EVAPORATION' units 'CFS' convert 'TAF'}
+!OLD define EVAP_LAK_SLVRWOD { timeseries 'E25' kind 'EVAPORATION' units 'CFS' convert 'TAF' }
+! Danube 9.3.1: Silverwood Lake
+define EVAP_LAK_SLVRWOD {timeseries 'E_SVRWD' kind 'EVAPORATION' units 'CFS' convert 'TAF'}
+!OLD define EVAP_LAK_PERRIS { timeseries 'E27' kind 'EVAPORATION' units 'CFS' convert 'TAF' }
+! Danube 9.3.1: Lake Perris
+define EVAP_LAK_PERRIS {timeseries 'E_PRRIS' kind 'EVAPORATION' units 'CFS' convert 'TAF'}
+!OLD define EVAP_LAK_PRMD { timeseries 'E28' kind 'EVAPORATION' units 'CFS' convert 'TAF' }
+! Danube 9.3.1: Pyramid Lake
+define EVAP_LAK_PRMD {timeseries 'E_PYRMD' kind 'EVAPORATION' units 'CFS' convert 'TAF'}
+!OLD define EVAP_LAK_CASTAIC { timeseries 'E29' kind 'EVAPORATION' units 'CFS' convert 'TAF' }
+! Danube 9.3.1: Castaic Lake
+define EVAP_LAK_CASTAIC {timeseries 'E_CSTIC' kind 'EVAPORATION' units 'CFS' convert 'TAF'}
 define SOD_DELIVERY_CVP { timeseries 'DEL_CVP_TOTAL_S' kind 'DELIVERY-CVP' units 'CFS' convert 'TAF' }
 define TOT_TBL_A_SWP { timeseries 'SWP_TA_TOTAL' kind 'SWP_DELIVERY' units 'CFS' convert 'TAF' }
 define ART_21_SWP { timeseries 'SWP_IN_TOTAL' kind 'SWP_DELIVERY' units 'CFS' convert 'TAF' }
@@ -78,8 +107,12 @@ define FEATH_TBL_A_SWP { timeseries 'SWP_TA_FEATH' kind 'SWP_DELIVERY' units 'CF
 define FEATH_ART_21_SWP { timeseries 'SWP_IN_FEATH' kind 'SWP_DELIVERY' units 'CFS' convert 'TAF' }
 define FEATH_ART_56_SWP { timeseries 'SWP_CO_FEATH' kind 'SWP_DELIVERY' units 'CFS' convert 'TAF' }
 define PRJ_LOSS { timeseries 'D_BKR004_NBA009_NAPA_PLS' kind 'DIVERSION' units 'CFS' convert 'TAF' }
+! Danube 9.3.1: transfer water is delivered straight out of SWP San Luis (WTS_deliv in continuitySLUIS_S).
+define SWP_WTS_DEL {timeseries 'WTS_DELIV' kind 'FLOW-DELIVERY' units 'CFS' convert 'TAF'}
 define SWP_LOSS { timeseries 'SWP_LOSS' kind 'SWP_DELIVERY' units 'CFS' convert 'TAF' }
-define F27 {timeseries kind 'FLOW-SPILL-NON-RECOV' units 'cfs' convert 'taf'}
+!OLD define F27 {timeseries kind 'FLOW-SPILL-NON-RECOV' units 'cfs' convert 'taf'}
+! Danube 9.3.1: Lake Perris spill (CalSim II node 27)
+define F27 {timeseries 'F_PRRIS' kind 'FLOW-SPILL-NON-RECOV' units 'CFS' convert 'TAF'}
 !define MNDTA_PL_AG_ { alias  MNDTA_PL_AG  kind 'DTS-SOD-MB-VALUE' units 'TAF' }
 !define MNDTA_PL_EXCH_ { alias  MNDTA_PL_EXCH  kind 'DTS-SOD-MB-VALUE' units 'TAF' }
 !define MNDTA_PL_RFG_ { alias  MNDTA_PL_RFG  kind 'DTS-SOD-MB-VALUE' units 'TAF' }
@@ -154,30 +187,37 @@ define SG_R7_SWP_ {alias SG_R7_SWP kind 'DTS-SOD-MB-VALUE' units 'TAF'}
 /************************************** Delta Inflow **************************************/
 
 !define MP_INFLOW {VALUE C_SJR213+C_FSL005} !value MNDTA_PL_AG + MNDTA_PL_EXCH + MNDTA_PL_RFG + MNDTA_PL_LOSS + SACK_DAM_EXCH + SACK_DAM_RFG}
-define MP_LOCAL_INFLOW_MB {VALUE C_GRZ012+C_QNT005+C_LBN025+R_72_PR1_LBN012/*+D_DMC076_XCC043*/+R_RFS71C_XCC054+
+!OLD define MP_LOCAL_INFLOW_MB {VALUE C_GRZ012+C_QNT005+C_LBN025+R_72_PR1_LBN012/*+D_DMC076_XCC043*/+R_RFS71C_XCC054+
+!OLD 			      	SR_64_SJR180+R_64_XA_SJR185+C_SJR213+C_FSL005}
+! Danube 9.3.1: Garzas Creek (C_GRZ012) no longer reaches the Mendota Pool area; it is commented out of continuityXCC054, so it is not a local inflow.
+define MP_LOCAL_INFLOW_MB {VALUE C_QNT005+C_LBN025+R_72_PR1_LBN012/*+D_DMC076_XCC043*/+R_RFS71C_XCC054+
 			      	SR_64_SJR180+R_64_XA_SJR185+C_SJR213+C_FSL005}!     	value MP_Inflow - min(LOWR_DLTA_MNDTA_CANAL,MP_Inflow)}
 define SL_LOCAL_INFLOW {value (0.4766*I_SLUIS)}
 define SWP_SL_TERM_STOR {value SANLUIS_SWP_STRG + LAK_DL_VALL_STRG + LAK_SLVRWOD_STRG + LAK_PERRIS_STRG + LAK_PRMD_STRG + LAK_CASTAIC_STRG}
 define SWP_SL_TERM_STOR_ {alias SWP_SL_TERM_STOR kind 'DTS-SOD-MB-VALUE' units 'TAF'}
 
-define SWP_SOD_INIT_STOR {
-	case Oct1922 {
-	  condition month==oct .and. wateryear==1922
-	  value 875.}
-	case other {
-	  condition always
-	  value SWP_SL_TERM_STOR_(-1)}
-}	  
+!OLD define SWP_SOD_INIT_STOR {
+!OLD 	case Oct1922 {
+!OLD 	  condition month==oct .and. wateryear==1922
+!OLD 	  value 875.}
+!OLD 	case other {
+!OLD 	  condition always
+!OLD 	  value SWP_SL_TERM_STOR_(-1)}
+!OLD }
+! Danube 9.3.1: the first month used a hard-coded 875 TAF; use the study's own storage for the month before (from the init file at the start).
+define SWP_SOD_INIT_STOR {value SANLUIS_SWP_STRG(-1) + LAK_DL_VALL_STRG(-1) + LAK_SLVRWOD_STRG(-1) + LAK_PERRIS_STRG(-1) + LAK_PRMD_STRG(-1) + LAK_CASTAIC_STRG(-1)}	  
 define NET_SWP_SOD_REL {value SWP_SOD_INIT_STOR - SWP_SL_TERM_STOR - F27}
 
-define CVP_SOD_INIT_STOR {
-	case Oct1922 {
-	  condition month==oct .and. wateryear==1922
-	  value 300.}
-	case other {
-	  condition always
-	  value SANLUIS_CVP_STRG(-1)}
-	}	  
+!OLD define CVP_SOD_INIT_STOR {
+!OLD 	case Oct1922 {
+!OLD 	  condition month==oct .and. wateryear==1922
+!OLD 	  value 300.}
+!OLD 	case other {
+!OLD 	  condition always
+!OLD 	  value SANLUIS_CVP_STRG(-1)}
+!OLD 	}
+! Danube 9.3.1: the first month used a hard-coded 300 TAF; use the study's own storage for the month before.
+define CVP_SOD_INIT_STOR {value SANLUIS_CVP_STRG(-1)}	  
 define NET_CVP_SL_REL {value  CVP_SOD_INIT_STOR - SANLUIS_CVP_STRG}
 
 define SOD_INFLOW {value  KRN_RIV_INTRTIE_BNA_VSTA + MP_LOCAL_INFLOW_MB + NET_SWP_SOD_REL + NET_CVP_SL_REL	}
@@ -207,11 +247,15 @@ define SOD_EVAP_SWP_ {alias SOD_EVAP_SWP kind 'DTS-SOD-MB-VALUE' units 'TAF'}
 define CVP_DEL_MB   {value SOD_DELIVERY_CVP  + CVP_CRSS_VLLY_CANAL }  	        			
 define CVP_DEL_MB_ {alias CVP_DEL_MB kind 'DTS-SOD-MB-VALUE' units 'TAF'}
 
-define SWP_LOSS_MB  {value SWP_LOSS-PRJ_LOSS+SG_R1R2_SWP+SG_R3_SWP+SG_R4_SWP+SG_R5_SWP+SG_R6_SWP+SG_R7_SWP} 							 		
+!OLD define SWP_LOSS_MB  {value SWP_LOSS-PRJ_LOSS+SG_R1R2_SWP+SG_R3_SWP+SG_R4_SWP+SG_R5_SWP+SG_R6_SWP+SG_R7_SWP}
+! Danube 9.3.1: SWP_LOSS already includes the California Aqueduct loss arcs (D_CAA*_CAALOS*), so the SG_R*_SWP canal losses are not added again.
+define SWP_LOSS_MB  {value SWP_LOSS-PRJ_LOSS} 							 		
 define SWP_LOSS_MB_ {alias SWP_LOSS_MB kind 'DTS-SOD-MB-VALUE' units 'TAF'}
 
 !SWP SOD DELIVERIES
-define TOT_TA_MB        {value TOT_TBL_A_SWP - NBAY_TBL_A_SWP - FEATH_TBL_A_SWP + D_CAA046_71_PA7} 	            !Article 21
+!OLD define TOT_TA_MB        {value TOT_TBL_A_SWP - NBAY_TBL_A_SWP - FEATH_TBL_A_SWP + D_CAA046_71_PA7}
+! Danube 9.3.1: SWP_TA_TOTAL already includes Oak Flat WD (D_CAA046_71_PA7), so it is not added again.
+define TOT_TA_MB        {value TOT_TBL_A_SWP - NBAY_TBL_A_SWP - FEATH_TBL_A_SWP} 	            !Article 21
 define TOT_IN_MB        {value ART_21_SWP - NBAY_ART_21_SWP  - FEATH_ART_21_SWP }     			!Article 56
 define TOT_CO_MB        {value ART_56_SWP - NBAY_ART_56_SWP  - FEATH_ART_56_SWP  }             !SWP SOD Loss
 
@@ -219,7 +263,8 @@ define TOT_TA_MB_   {alias TOT_TA_MB kind 'DTS-SOD-MB-VALUE' units 'TAF'}
 define TOT_IN_MB_   {alias TOT_IN_MB kind 'DTS-SOD-MB-VALUE' units 'TAF'}
 define TOT_CO_MB_   {alias TOT_CO_MB kind 'DTS-SOD-MB-VALUE' units 'TAF'}
 
-define SWP_DEL_MB  {value SWP_LOSS_MB + TOT_TA_MB + TOT_IN_MB + TOT_CO_MB} 						!SWP deliveries
+!OLD define SWP_DEL_MB  {value SWP_LOSS_MB + TOT_TA_MB + TOT_IN_MB + TOT_CO_MB}
+define SWP_DEL_MB  {value SWP_LOSS_MB + TOT_TA_MB + TOT_IN_MB + TOT_CO_MB + SWP_WTS_DEL} 						!SWP deliveries
 define SWP_DEL_TOT {value SWP_DEL_MB - SWP_LOSS_MB }   									!THIS IS FOR QA/QC SUMMARY COMPONENTS
 
 define SWP_DEL_MB_ {alias SWP_DEL_MB kind 'DTS-SOD-MB-VALUE' units 'TAF'}
@@ -257,3 +302,5 @@ define SOD_MB_CHECK {
 
 define SOD_MB_CHECK_ { alias  SOD_MB_CHECK  kind 'DTS-SOD-MB-STATUS' units 'NONE' }
 
+
+define SWP_WTS_DEL_ {alias SWP_WTS_DEL kind 'DTS-SOD-MB-VALUE' units 'TAF'}
