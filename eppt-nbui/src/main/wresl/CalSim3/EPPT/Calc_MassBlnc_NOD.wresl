@@ -37,6 +37,8 @@ define D_WTPRSV_26N_PU1  {timeseries 'D_WTPRSV_26N_PU1' kind 'DIVERSION' units '
 define D_WTPSJP_26N_PU2  {timeseries 'D_WTPSJP_26N_PU2' kind 'DIVERSION' units 'CFS' convert 'TAF'}
 define D_WTPSJP_26N_PU3  {timeseries 'D_WTPSJP_26N_PU3' kind 'DIVERSION' units 'CFS' convert 'TAF'}
 define D_WTPSJP_26N_NU1  {timeseries 'D_WTPSJP_26N_NU1' kind 'DIVERSION' units 'CFS' convert 'TAF'}
+define D_EDWWTP_ELDID_NU3 {timeseries 'D_EDWWTP_ELDID_NU3' kind 'DIVERSION' units 'CFS' convert 'TAF'} ! Step 6: recycled water, El Dorado WWTP to El Dorado ID
+define D_WTPFBN_26S_NU3   {timeseries 'D_WTPFBN_26S_NU3' kind 'DIVERSION' units 'CFS' convert 'TAF'} ! Step 6: Fairbairn WTP to 26S_NU3
 define D_FSC003_WTPCOL   {timeseries 'D_FSC003_WTPCOL' kind 'DIVERSION' units 'CFS' convert 'TAF'}!Coloma WTP
 !define D_WTPCOL_26S_PU2  {timeseries 'D_WTPCOL_26S_PU2' kind 'DIVERSION' units 'CFS' convert 'TAF'}
 define D_FOLSM_26S_PU3   {timeseries 'D_FOLSM_26S_PU3' kind 'DIVERSION' units 'CFS' convert 'TAF'}
@@ -137,6 +139,10 @@ define R_EDWWTP_DEE020  {timeseries 'R_EDWWTP_DEE020' kind 'RETURN-FLOW' units '
 ! D_NNA013_LVC001, D_ABT002_STH001, C_ABT002) cover only part of the Upper American River model (about 818 of 2,621 TAF/yr),
 ! which left the balance about 1,800 TAF/yr short. I_MFA001 (local inflow to the Middle Fork American) is upstream of
 ! Folsom, so it is no longer part of this balance; it is still read and written out as I_MFA001_.
+! Step 6 (1.5.3 Yukon): the last line of AMER_BAL adds two terms; the balance then closes in every month (was up to 1.06 TAF in July):
+!   D_EDWWTP_ELDID_NU3 = recycled water from the El Dorado WWTP back to El Dorado ID (WWTP inflows were counted, this outflow was not)
+!   D_WTPFBN_26S_NU3   = Fairbairn WTP delivery to urban area 26S_NU3 (26S_NU1 and 26S_NU2 were already included)
+!OLD last line: 			D_WTPEDH_EIDEH+R_EIDEH_EDWWTP+R_EIDWE_EDWWTP-R_EDWWTP_DEE020}
 DEFINE AMER_BAL {VALUE C_NFA011+C_SFA011+
 			I_FOLSM+SG374_FOLSM_66-D_FOLSM_26S_PU3-D_FOLSM_26S_NU4-E_FOLSM-S_FOLSM+S_FOLSM(-1)+SR_26N_NTOMA+
 			SR_26S_NTOMA+SG375_NTOMA_66-D_NTOMA_FSC003-E_NTOMA-S_NTOMA+S_NTOMA(-1)+CT_FairOaks+SG376_AMR020_66+R_RFS26S_AMR020+SG377_AMR015_66+
@@ -144,7 +150,7 @@ DEFINE AMER_BAL {VALUE C_NFA011+C_SFA011+
 			C_DCK012+SR_24_EMD007+SR_26N_EMD007+R_26N_NA_EMD007+R_RFS26N_DCWWTP-R_DCWWTP_DCK012+R_RFS26N_PGWWTP - R_PGWWTP_CRC002+
 			R_RFS26N_PGWWTP-R_PGWWTP_CRC002-D_WTPBJM_26N_NU2-D_WTPFBN_26S_NU1-D_WTPFBN_26N_NU1-D_WTPFBN_26N_NU3-D_WTPFBN_26N_NU4-D_WTPFBN_26S_NU2-
 			D_WTPFOL_26S_PU1-D_WTPRSV_26N_PU1- D_WTPSJP_26N_PU2 - D_WTPSJP_26N_PU3 - D_WTPSJP_26N_NU1+D_FSC003_WTPCOL - D_WTPCOL_26S_PU2-
-			D_WTPEDH_EIDEH+R_EIDEH_EDWWTP+R_EIDWE_EDWWTP-R_EDWWTP_DEE020}
+			D_WTPEDH_EIDEH+R_EIDEH_EDWWTP+R_EIDWE_EDWWTP-R_EDWWTP_DEE020-D_EDWWTP_ELDID_NU3-D_WTPFBN_26S_NU3}
 			
 define amer_baldv {alias amer_bal kind 'MASSBAL' units 'taf'}
 
