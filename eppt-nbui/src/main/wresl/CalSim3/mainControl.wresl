@@ -60,7 +60,7 @@ MODEL QAQC_Post {
 	INCLUDE [LOCAL]'EPPT\Calc_Delta_Op.wresl'
 	
 ! Load Coordinated Operations Agreement Module
-!STEP1 	INCLUDE [LOCAL]'EPPT\Calc_COA.wresl'
+	INCLUDE [LOCAL]'EPPT\Calc_COA.wresl'
 !STEP1 	INCLUDE [LOCAL]'EPPT\Calc_COAExhibitB2.wresl'
 
 
@@ -70,7 +70,7 @@ MODEL QAQC_Post {
 !STEP1 	INCLUDE [LOCAL]'EPPT\Calc_MassBlnc_SOD.wresl'
 ! Load Allocations	AAli 12312019
 !STEP1 	INCLUDE [LOCAL]'EPPT\Calc_Allocation.wresl'
-!STEP1 	INCLUDE [LOCAL]'EPPT\Calc_Shortage.wresl'	
+	INCLUDE [LOCAL]'EPPT\Calc_Shortage.wresl'	
 ! Load ????????????
 	!INCLUDE [LOCAL]'EPPT\Summ_compnts_AA_CQ.wresl'
 	!INCLUDE [LOCAL]'EPPT\Calc_PhaseII.wresl'	

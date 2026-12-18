@@ -30,24 +30,29 @@ define FOLSOM_LEVEL_DPL { value 90 *TAF_TAF} !timeseries 'S8LEVEL1DV' kind 'STOR
 !OLD define FOLSOM_LEVEL_RC { timeseries 'S_FOLSMLEVEL3DV' kind 'STORAGE-LEVEL' units 'TAF' convert 'TAF' }
 define FOLSOM_LEVEL_RC { timeseries 'S_FOLSMLEVEL3ADJDV' kind 'STORAGE-LEVEL' units 'TAF' convert 'TAF' } ! Step 1b: 1.5.3 Yukon name
 define FOLSOM_LEVEL_FLD { timeseries 'S_FOLSMLEVEL5DV' kind 'STORAGE-LEVEL' units 'TAF' convert 'TAF' }
-define FOLSOM_LEVEL_CAP { value 966.8 *TAF_TAF} !timeseries 'S8LEVEL6DV' kind 'STORAGE-LEVEL' units 'TAF' convert 'TAF' }
+!OLD define FOLSOM_LEVEL_CAP { value 966.8 *TAF_TAF} !timeseries 'S8LEVEL6DV' kind 'STORAGE-LEVEL' units 'TAF' convert 'TAF' }
+define FOLSOM_LEVEL_CAP { value 967 *TAF_TAF} !timeseries 'S8LEVEL6DV' kind 'STORAGE-LEVEL' units 'TAF' convert 'TAF' }
 define FOLSOM_NR_SPILL { timeseries 'C_FOLSM_FLOOD' kind 'SPILL' units 'CFS' convert 'TAF' }
 
 define OROVILLE_STRG { timeseries 'S_OROVL' kind 'STORAGE' units 'TAF' convert 'TAF' }
-define OROVILLE_LEVEL_DPL { value 29.6 * CFS_TAF} !timeseries 'S6LEVEL1DV' kind 'STORAGE-LEVEL' units 'TAF' convert 'TAF' }
+!OLD define OROVILLE_LEVEL_DPL { value 29.6 * CFS_TAF} !timeseries 'S6LEVEL1DV' kind 'STORAGE-LEVEL' units 'TAF' convert 'TAF' }
+define OROVILLE_LEVEL_DPL { value 25.6 *TAF_TAF} !timeseries 'S6LEVEL1DV' kind 'STORAGE-LEVEL' units 'TAF' convert 'TAF' }
 define OROVILLE_LEVEL_RC { timeseries 'S_OROVLLEVEL3DV' kind 'STORAGE-LEVEL' units 'TAF' convert 'TAF' }
 define OROVILLE_LEVEL_FLD { timeseries 'S_OROVLLEVEL5DV' kind 'STORAGE-LEVEL' units 'TAF' convert 'TAF' }
-define OROVILLE_LEVEL_CAP { value 3538 * CFS_TAF} !timeseries 'S6LEVEL6DV' kind 'STORAGE-LEVEL' units 'TAF' convert 'TAF' }
+!OLD define OROVILLE_LEVEL_CAP { value 3538 * CFS_TAF} !timeseries 'S6LEVEL6DV' kind 'STORAGE-LEVEL' units 'TAF' convert 'TAF' }
+define OROVILLE_LEVEL_CAP { value 3424.8 *TAF_TAF} !timeseries 'S6LEVEL6DV' kind 'STORAGE-LEVEL' units 'TAF' convert 'TAF' }
 define OROVILLE_NR_SPILL { timeseries 'C_OROVL_FLOOD' kind 'SPILL' units 'CFS' convert 'TAF' }
 
 define SANLUIS_CVP_STRG { timeseries 'S_SLUIS_CVP' kind 'STORAGE' units 'TAF' convert 'TAF' }
-define SANLUIS_CVP_LEVEL_DPL { value 45 *TAF_TAF} !timeseries 'S11LEVEL1DV' kind 'STORAGE-LEVEL' units 'TAF' convert 'TAF' }
+!OLD define SANLUIS_CVP_LEVEL_DPL { value 45 *TAF_TAF} !timeseries 'S11LEVEL1DV' kind 'STORAGE-LEVEL' units 'TAF' convert 'TAF' }
+define SANLUIS_CVP_LEVEL_DPL { value 38 *TAF_TAF} !timeseries 'S11LEVEL1DV' kind 'STORAGE-LEVEL' units 'TAF' convert 'TAF' }
 define SANLUIS_CVP_LEVEL_CAP { value 972 *TAF_TAF} !timeseries 'S11LEVEL5DV' kind 'STORAGE-LEVEL' units 'TAF' convert 'TAF' }
 define SANLUIS_CVP_NR_SPILL { timeseries 'C_SLUIS_CVP_FLOOD' kind 'SPILL' units 'CFS' convert 'TAF' }
 define SANLUIS_CVP_RC { timeseries 'CVPRULECV' kind 'RULECURVE' units 'TAF' convert 'TAF' }
 
 define SANLUIS_SWP_STRG { timeseries 'S_SLUIS_SWP' kind 'STORAGE' units 'TAF' convert 'TAF' }
-define SANLUIS_SWP_LEVEL_DPL { value 55 *TAF_TAF} !timeseries 'S12LEVEL1DV' kind 'STORAGE-LEVEL' units 'TAF' convert 'TAF' }
+!OLD define SANLUIS_SWP_LEVEL_DPL { value 55 *TAF_TAF} !timeseries 'S12LEVEL1DV' kind 'STORAGE-LEVEL' units 'TAF' convert 'TAF' }
+define SANLUIS_SWP_LEVEL_DPL { value 42 *TAF_TAF} !timeseries 'S12LEVEL1DV' kind 'STORAGE-LEVEL' units 'TAF' convert 'TAF' }
 define SANLUIS_SWP_LEVEL_CAP { value 1067 *TAF_TAF} !timeseries 'S12LEVEL5DV' kind 'STORAGE-LEVEL' units 'TAF' convert 'TAF' }
 define SANLUIS_SWP_NR_SPILL { timeseries 'C_SLUIS_SWP_FLOOD' kind 'SPILL' units 'CFS' convert 'TAF' }
 define SANLUIS_SWP_RC { timeseries 'SWPRULECV' kind 'RULECURVE' units 'TAF' convert 'TAF' }
@@ -780,7 +785,8 @@ define SHORT_SWP_PMI_N   {timeseries 'SHORT_SWP_PMI_N' kind 'DELIVERY-SHORTAGE-S
 !!!!!!!define SHORT_SWP_PWR 	 {timeseries 'SHORT_SWP_PWR'   kind 'DELIVERY-SHORTAGE-SWP' units 'CFS' convert 'TAF'} 
 define SHORT_SWP_TOT_S 	 {timeseries 'SHORT_SWP_TOT_S' kind 'DELIVERY-SHORTAGE-SWP' units 'CFS' convert 'TAF'} !TOTAL SOD SHORTAGE
 define SHORT_SWP_PLS 	 {timeseries 'SHORT_SWP_PLS'   kind 'DELIVERY-SHORTAGE-SWP' units 'CFS' convert 'TAF'} !LOSS SOD SHORTAGE
-!STEP1 define SWP_FRSA		{timeseries 'SWP_FRSA'       kind 'SWP-DELIVERY' units 'CFS' convert 'TAF'}
+!OLD define SWP_FRSA		{timeseries 'SWP_FRSA'       kind 'SWP-DELIVERY' units 'CFS' convert 'TAF'}
+define SWP_FRSA		{timeseries 'SWP_FRSA'       kind 'SWP_DELIVERY' units 'CFS' convert 'TAF'} ! Step 4: model labels it SWP_DELIVERY (Danube and 1.5.3 Yukon)
 define SWP_PERDELDV_SOLANO {timeseries 'SWP_PERDELDV_SOLANO' kind 'SWP-DELIVERY' 	 units 'NONE'}
 define SWP_PERDELDV_BUTT   {timeseries 'SWP_PERDELDV_BUTT'   kind 'SWP-DELIVERY' 	 units 'NONE'}
 define DEL_CVP_TOTAL 	   {ALIAS DEL_CVP_TOTAL_N+DEL_CVP_TOTAL_S kind 'DELIVERY-CVP'  	 units /*'CFS' convert*/ 'TAF'}
@@ -813,7 +819,7 @@ define SWP_PERDELDV_BUTT_ 	{alias SWP_PERDELDV_BUTT 	kind 'DTS-ALLOC-STATUS' uni
 define SWP_PERDELDV_NAPA_ 	{alias SWP_PERDELDV_NAPA 	kind 'DTS-ALLOC-STATUS' units 'NONE'}
 define SWP_PERDELDV_SOLANO_ {alias SWP_PERDELDV_SOLANO 	kind 'DTS-ALLOC-STATUS' units 'NONE'}
 define SWP_PERDEL_SOD_  	{alias SWP_PERDEL_SOD 		kind 'DTS-ALLOC-STATUS' units 'NONE'}
-!STEP1 define SWP_FRSA_ 		{alias SWP_FRSA 		kind 'DTS-ALLOC-VALUE' units  'TAF'}
+define SWP_FRSA_ 		{alias SWP_FRSA 		kind 'DTS-ALLOC-VALUE' units  'TAF'}
 define PERDV_SWP_FSC_ 		{alias PERDV_SWP_FSC 		kind 'DTS-ALLOC-STATUS' units 'NONE'}
 
 ! define swp_in_total_ {alias swp_in_total kind 'SWP-DELIVERY' units 'CFS' convert 'TAF'}
