@@ -6,7 +6,7 @@
 ********************* REVIEW HISTORY****************************
 Karandev Singh		| DWR	|	12/03/2019	|	Reservoirs Operations
 Ahmed Ali           	| DWR   |   01/10/2020  |   Upstream MIF, NOD Weirs Operation, NOD Groundwater Pumping
-			| 	|  		 |   
+Jamel Lehyan			| DWR	|  	12/18/2026	 |   Updated Delta Operation, Delta Control, and Other files used to make run go though not used in Delta Control and Delta Operations sections
 ****************************************************************/
 
 /******************** RESERVOIR OPERATIONS *********************/
@@ -405,52 +405,34 @@ define GW_PMP_COLUSA_MIN13_ { alias  GW_PMP_COLUSA_MIN13  kind 'DTS-GW-VALUE' un
 define GW_PMP_COLUSA_MIN14_ { alias  GW_PMP_COLUSA_MIN14  kind 'DTS-GW-VALUE' units 'TAF' }
 
 !***************************** Delta Operation ********************************
-define C400 { timeseries 'C_SAC041' kind 'CHANNEL' units 'CFS' convert 'TAF' }
-define JP_SLOPE { timeseries 'JP_M' kind 'SLOPE' units 'NONE'}
-define JP_INTERCEPT { timeseries 'JP_B' kind 'INTERCEPT' units 'NONE'}
-define EM_SLOPE { timeseries 'EM_M' kind 'SLOPE' units 'NONE'}
-define EM_INTERCEPT { timeseries 'EM_B' kind 'INTERCEPT' units 'NONE'}
-define CO_SLOPE { timeseries 'CO_M' kind 'SLOPE' units 'NONE'}
-define CO_INTERCEPT { timeseries 'CO_B' kind 'INTERCEPT' units 'NONE'}
-define RS_SLOPE_1 { timeseries 'RS_M_1' kind 'SLOPE' units 'NONE'}
-define RS_INTERCEPT_1 { timeseries 'RS_B_1' kind 'INTERCEPT' units 'NONE'}
-define RS_SLOPE_2 { timeseries 'RS_M_2' kind 'SLOPE' units 'NONE'}
-define RS_INTERCEPT_2 { timeseries 'RS_B_2' kind 'INTERCEPT' units 'NONE'}
-define RS_SLOPE_3 { timeseries 'RS_M_3' kind 'SLOPE' units 'NONE'}
-define RS_INTERCEPT_3 { timeseries 'RS_B_3' kind 'INTERCEPT' units 'NONE'}
-define JONES_EXP1 { timeseries 'C_DMC000_EXP1' kind 'FLOW-DELIVERY' units 'CFS' convert 'TAF' }
+!define EXP_TD_DELTA { timeseries 'EXP_TD_DELTA' kind 'FLOW-DELIVERY' units 'CFS' convert 'TAF' }
+define JP_MAXEXPORT_DELTA   { timeseries 'JP_MAXEXPORT_DELTA'   kind 'FLOW' units 'CFS' convert 'TAF' }
+define EM_MAXEXPORT_DELTA   { timeseries 'EM_MAXEXPORT_DELTA'   kind 'FLOW' units 'CFS' convert 'TAF' }
+define RS_MAXEXPORT_1_DELTA { timeseries 'RS_MAXEXPORT_1_DELTA' kind 'FLOW' units 'CFS' convert 'TAF' }
+define RS_MAXEXPORT_2_DELTA { timeseries 'RS_MAXEXPORT_2_DELTA' kind 'FLOW' units 'CFS' convert 'TAF' }
+define RS_MAXEXPORT_3_DELTA { timeseries 'RS_MAXEXPORT_3_DELTA' kind 'FLOW' units 'CFS' convert 'TAF' }
+!define JP_M   { timeseries 'JP_M'   kind 'SLOPE'     units 'NONE' }
+!define JP_B   { timeseries 'JP_B'   kind 'INTERCEPT' units 'NONE' }
+!define EM_M   { timeseries 'EM_M'   kind 'SLOPE'     units 'NONE' }
+!define EM_B   { timeseries 'EM_B'   kind 'INTERCEPT' units 'NONE' }
+!define RS_M_1 { timeseries 'RS_M_1' kind 'SLOPE'     units 'NONE' }
+!define RS_B_1 { timeseries 'RS_B_1' kind 'INTERCEPT' units 'NONE' }
+!define RS_M_2 { timeseries 'RS_M_2' kind 'SLOPE'     units 'NONE' }
+!define RS_B_2 { timeseries 'RS_B_2' kind 'INTERCEPT' units 'NONE' }
+!define RS_M_3 { timeseries 'RS_M_3' kind 'SLOPE'     units 'NONE' }
+!define RS_B_3 { timeseries 'RS_B_3' kind 'INTERCEPT' units 'NONE' }
 define JONES_EXP2 { timeseries 'C_DMC000_EXP2' kind 'FLOW-DELIVERY' units 'CFS' convert 'TAF' }
-define JONES_CVP { timeseries 'C_DMC000_CVP' kind 'FLOW-DELIVERY' units 'CFS' convert 'TAF' }
-define JONES_WTS { timeseries 'C_DMC000_WTS' kind 'FLOW-DELIVERY' units 'CFS' convert 'TAF' }
-define BANKS_EXP1 { timeseries 'C_CAA003_EXP1' kind 'FLOW-DELIVERY' units 'CFS' convert 'TAF' }
 define BANKS_EXP2 { timeseries 'C_CAA003_EXP2' kind 'FLOW-DELIVERY' units 'CFS' convert 'TAF' }
-define BANKS_CVP { timeseries 'C_CAA003_CVP' kind 'FLOW-DELIVERY' units 'CFS' convert 'TAF' }
-define BANKS_SWP { timeseries 'C_CAA003_SWP' kind 'FLOW-DELIVERY' units 'CFS' convert 'TAF' }
-define BANKS_WTS { timeseries 'C_CAA003_WTS' kind 'FLOW-DELIVERY' units 'CFS' convert 'TAF' }
 
-define C400_ { alias C400 kind 'DTS-DELTA-OP-INPUT' units 'TAF' }
-define JP_SLOPE_ { alias JP_SLOPE kind 'DTS-DELTA-OP-INPUT' units 'NONE' }
-define JP_INTERCEPT_ { alias JP_INTERCEPT kind 'DTS-DELTA-OP-INPUT' units 'NONE' }
-define EM_SLOPE_ { alias EM_SLOPE kind 'DTS-DELTA-OP-INPUT' units 'NONE' }
-define EM_INTERCEPT_ { alias EM_INTERCEPT kind 'DTS-DELTA-OP-INPUT' units 'NONE' }
-define COLLINS_SLOPE_ { alias CO_SLOPE kind 'DTS-DELTA-OP-INPUT' units 'NONE' }
-define COLLINS_INTERCEPT_ { alias CO_INTERCEPT kind 'DTS-DELTA-OP-INPUT' units 'NONE' }
-define RS_SLOPE_1_ { alias RS_SLOPE_1 kind 'DTS-DELTA-OP-INPUT' units 'NONE' }
-define RS_INTERCEPT_1_ { alias RS_INTERCEPT_1 kind 'DTS-DELTA-OP-INPUT' units 'NONE' }
-define RS_SLOPE_2_ { alias RS_SLOPE_2 kind 'DTS-DELTA-OP-INPUT' units 'NONE' }
-define RS_INTERCEPT_2_ { alias RS_INTERCEPT_2 kind 'DTS-DELTA-OP-INPUT' units 'NONE' }
-define RS_SLOPE_3_ { alias RS_SLOPE_3 kind 'DTS-DELTA-OP-INPUT' units 'NONE' }
-define RS_INTERCEPT_3_ { alias RS_INTERCEPT_3 kind 'DTS-DELTA-OP-INPUT' units 'NONE' }
-
-
-define JONES_EXP1_ { alias JONES_EXP1 kind 'DTS-DELTA-OP-VALUE' units 'TAF' }
-define JONES_EXP2_ { alias JONES_EXP2 kind 'DTS-DELTA-OP-VALUE' units 'TAF' }
-define JONES_CVP_ { alias JONES_CVP kind 'DTS-DELTA-OP-VALUE' units 'TAF' }
-define BANKS_EXP1_ { alias BANKS_EXP1 kind 'DTS-DELTA-OP-VALUE' units 'TAF' }
-define BANKS_EXP2_ { alias BANKS_EXP2 kind 'DTS-DELTA-OP-VALUE' units 'TAF' }
-define BANKS_CVP_ { alias BANKS_CVP kind 'DTS-DELTA-OP-VALUE' units 'TAF' }
-define BANKS_SWP_ { alias BANKS_SWP kind 'DTS-DELTA-OP-VALUE' units 'TAF' }
-define BANKS_WTS_ { alias BANKS_WTS kind 'DTS-DELTA-OP-VALUE' units 'TAF' }
+/******************** PLACEHOLDER INPUTS (not active; go with the SMSCG placeholder in Calc_Delta_Op) *********************/
+!define SMSCG_OP1 { timeseries 'SMSCG_OP1' kind 'GATE-OP-RATIO' units 'NONE' }
+!define SMSCG_OP2 { timeseries 'SMSCG_OP2' kind 'GATE-OP-RATIO' units 'NONE' }
+!define SMSCG_OP3 { timeseries 'SMSCG_OP3' kind 'GATE-OP-RATIO' units 'NONE' }
+!define SMSCG_WYTFLAG3 { timeseries 'SMSCG_wytflag3_dv' kind 'FLAG' units 'NONE' }
+!define SMSCG_ORO_REL_FOR_DO { timeseries 'SMSCG_ORO_REL_FOR_DO_' kind 'ITP-ACTION' units 'CFS' convert 'TAF' }
+!define ITP_ORO_SPILL { timeseries 'ITP_ORO_SPILL_' kind 'CARRYOVER-SPILL' units 'CFS' convert 'TAF' }
+!define RELEASE_ITP_CARRYOVER { timeseries 'RELEASE_ITP_CARRYOVER_' kind 'CARRYOVER-RELEASE' units 'CFS' convert 'TAF' }
+!define REMAIN_ITP_CARRYOVER_ORO_REL { timeseries 'REMAIN_ITP_CARRYOVER_ORO_REL_' kind 'CARRYOVER-RELEASE' units 'CFS' convert 'TAF' }
 
 !******************** SOD EXPORT *********************
 define BANKS_EXP {timeseries 'C_CAA003' kind 'CHANNEL' 	units 'CFS' convert 'TAF' }
@@ -495,119 +477,98 @@ define SOD_EXP_MAXCAP_ 		{ alias  SOD_EXP_MAXCAP 	kind 'DTS-DELTA-EXP-CTRL-INPUT
 
 
 !***************************** Delta Control ********************************
-define REQ_DO { timeseries 'NDOI_MIN' kind 'FLOW' units 'CFS' convert 'TAF' }
-define C407 { timeseries 'NDOI_ADD' kind 'FLOW' units 'CFS' convert 'TAF' }
-define RIOVISTA { timeseries 'C_SAC017' kind 'CHANNEL' units 'CFS' convert 'TAF' }
-define RIOVISTA_MIF { timeseries 'C_SAC017_MIF' kind 'FLOW-MIN-INSTREAM' units 'CFS' convert 'TAF' }
-define QWEST { timeseries 'C_SJR013' kind 'CHANNEL' units 'CFS' convert 'TAF' }
-define EXPRATIO { timeseries 'EXPRATIO_' kind 'EI-RATIO-STD' units 'NONE'}
-define D409_Delta { timeseries 'EXP_TD_Delta' kind 'FLOW-DELIVERY' units 'CFS' convert 'TAF' }
-define D409_Upstream { timeseries 'EXP_TD_Upstream' kind 'FLOW-DELIVERY' units 'CFS' convert 'TAF' }
-define DO { VALUE REQ_DO+C407 }!timeseries 'C406' kind 'FLOW-CHANNEL' units 'CFS' convert 'TAF' }
-define C406_Delta { timeseries 'NDOI_DELTA' kind 'FLOW-CHANNEL' units 'CFS' convert 'TAF' }
-define C406_Upstream { timeseries 'NDOI_UPSTREAM' kind 'FLOW-CHANNEL' units 'CFS' convert 'TAF' }
-define OMR_INCREASE_ { timeseries 'OMR_INCREASE_' kind 'TEMP' units 'CFS' convert 'TAF' }
-define EXPORT_DEC_RPA_ { timeseries 'EXPORT_DEC_RPA_' kind 'TEMP' units 'CFS' convert 'TAF' }
-define JP_MRDO { timeseries 'JP_MRDO' kind 'FLOW' units 'CFS' convert 'TAF' }
-define EM_MRDO { timeseries 'EM_MRDO' kind 'FLOW' units 'CFS' convert 'TAF' }
-define RS_MRDO_1 { timeseries 'RS_MRDO_1' kind 'FLOW' units 'CFS' convert 'TAF' }
-define RS_MRDO_2 { timeseries 'RS_MRDO_2' kind 'FLOW' units 'CFS' convert 'TAF' }
-define RS_MRDO_3 { timeseries 'RS_MRDO_3' kind 'FLOW' units 'CFS' convert 'TAF' }
-define CO_MRDO { timeseries 'CO_MRDO' kind 'FLOW' units 'CFS' convert 'TAF' }
-define C407_ANN { timeseries 'NDOI_ADD_ANN' kind 'FLOW-CHANNEL' units 'CFS' convert 'TAF' }
-define C514 {timeseries 'C_SJR028' kind 'channel' units 'CFS' convert 'TAF'}
-define C417A {timeseries 'C_SJR053A' kind 'channel' units 'CFS' convert 'TAF'}
+define NDOI_ADD_DELTA { timeseries 'NDOI_ADD_DELTA' kind 'FLOW-CHANNEL' units 'CFS' convert 'TAF' }
+define NDOI_MIN_DELTA { timeseries 'NDOI_MIN_DELTA' kind 'FLOW-CHANNEL' units 'CFS' convert 'TAF' }
 define DO_REQ_FLOW_OUT { timeseries 'DO_req_flow_out' kind 'FLOW-REQ-NDOI' units 'CFS' convert 'TAF' }
-define NMFS_MaxExpdv { timeseries 'NMFS_MaxExpdv' kind 'NMFS' units 'CFS' convert 'TAF' }
-define NMFS_MaxExpDCCdv { timeseries 'NMFS_MaxExpDCCdv' kind 'EXPORT-LIMIT' units 'CFS' convert 'TAF' }
-define NMFSdaysopentgdv { timeseries 'NMFSdaysopentgdv' kind 'DCC-DAYS-OPEN' units 'NONE'}
-define NMFSdaysopendv 	{ timeseries 'NMFSdaysopendv' kind 'DCC-DAYS-OPEN' units 'NONE'}
-define EIEXPCTRL { timeseries 'EIEXPCTRL' kind 'EXPORT-CTRL-EI' units 'CFS' convert 'TAF' }
-define BANKS { timeseries 'C_CAA003' kind 'CHANNEL' units 'CFS' convert 'TAF' }
-define JONES { timeseries 'C_DMC000' kind 'CHANNEL' units 'CFS' convert 'TAF' }
-define C400_EXC { timeseries 'C_SAC041_ADD' kind 'flow-additional-instream' units 'CFS' convert 'TAF' }
-define C157_EXC { timeseries 'C_CSL005_ADD' kind 'flow-additional-instream' units 'CFS' convert 'TAF' }
-define X2_PRV { timeseries 'x2_prv' kind 'x2-position-prev' units 'km'}
-define OMR_RPA14d { timeseries 'OMR_RPA14d' kind 'flow-reg' units 'CFS' convert 'TAF'}
-define RS_EC_MONTH { timeseries 'rs_ec_month' kind 'salinity' units 'umhos/cm'}
-define EM_EC_MONTH { timeseries 'em_ec_month' kind 'salinity' units 'umhos/cm'}
-define JP_EC_MONTH { timeseries 'jp_ec_month' kind 'salinity' units 'umhos/cm'}
-define CO_EC_MONTH { timeseries 'co_ec_month' kind 'salinity' units 'umhos/cm'}
-define RS_EC_STD { timeseries 'rs_ec_std' kind 'salinity' units 'umhos/cm'}
-define EM_EC_STD { timeseries 'em_ec_std' kind 'salinity' units 'umhos/cm'}
-define JP_EC_STD { timeseries 'jp_ec_std' kind 'salinity' units 'umhos/cm'}
-define CO_EC_STD { timeseries 'co_ec_std' kind 'salinity' units 'umhos/cm'}
-define OMR_LBOUND { timeseries 'C_OMR014_LBOUND' kind 'FLOW-LBOUND' units 'CFS' convert 'TAF'}
-define OMR_NoEXP1 { timeseries 'C_OMR014_NoEXP1' kind 'FLOW-CHANNEL' units 'CFS' convert 'TAF'}
-define OMR { timeseries 'C_OMR014' kind 'CHANNEL' units 'CFS' convert 'TAF'}
-define C407_whlcv { timeseries 'NDOI_ADD_whlcv' kind 'FLOW-CHANNEL' units 'CFS' convert 'TAF' }
-define C407_whljp { timeseries 'NDOI_ADD_whljp' kind 'FLOW-CHANNEL' units 'CFS' convert 'TAF' }
-define C407_WTS { timeseries 'NDOI_ADD_WTS' kind 'FLOW-CHANNEL' units 'CFS' convert 'TAF' }
-!!!!!!!!!!!define D168C_EXC_NTDEP { timeseries 'D168C_EXC_NTDEP' kind 'FLOW' units 'CFS' convert 'TAF' }
-define D418_TD { timeseries 'C_DMC000_TD' kind 'FLOW-DELIVERY' units 'CFS' convert 'TAF' }
-define D419_TD { timeseries 'C_CAA003_TD' kind 'FLOW-DELIVERY' units 'CFS' convert 'TAF' }
-
-define Rio_req_lookup {  ! Minimum Flow required @ Rio Vista
-       select       river_q
-       from         riovista
-       where        month=month, wyt_SAC=wyt_SAC}
+define JP_MRDO_DELTA   { timeseries 'JP_MRDO_DELTA'   kind 'FLOW' units 'CFS' convert 'TAF' }
+define EM_MRDO_DELTA   { timeseries 'EM_MRDO_DELTA'   kind 'FLOW' units 'CFS' convert 'TAF' }
+define RS_MRDO_1_DELTA { timeseries 'RS_MRDO_1_DELTA' kind 'FLOW' units 'CFS' convert 'TAF' }
+define RS_MRDO_2_DELTA { timeseries 'RS_MRDO_2_DELTA' kind 'FLOW' units 'CFS' convert 'TAF' }
+define RS_MRDO_3_DELTA { timeseries 'RS_MRDO_3_DELTA' kind 'FLOW' units 'CFS' convert 'TAF' }
+define CO_MRDO_DELTA   { timeseries 'CO_MRDO_DELTA'   kind 'FLOW' units 'CFS' convert 'TAF' }
+define JP_M   { timeseries 'JP_M'   kind 'SLOPE'     units 'NONE' }
+define JP_B   { timeseries 'JP_B'   kind 'INTERCEPT' units 'NONE' }
+define EM_M   { timeseries 'EM_M'   kind 'SLOPE'     units 'NONE' }
+define EM_B   { timeseries 'EM_B'   kind 'INTERCEPT' units 'NONE' }
+define RS_M_1 { timeseries 'RS_M_1' kind 'SLOPE'     units 'NONE' }
+define RS_B_1 { timeseries 'RS_B_1' kind 'INTERCEPT' units 'NONE' }
+define RS_M_2 { timeseries 'RS_M_2' kind 'SLOPE'     units 'NONE' }
+define RS_B_2 { timeseries 'RS_B_2' kind 'INTERCEPT' units 'NONE' }
+define RS_M_3 { timeseries 'RS_M_3' kind 'SLOPE'     units 'NONE' }
+define RS_B_3 { timeseries 'RS_B_3' kind 'INTERCEPT' units 'NONE' }
+define CO_M   { timeseries 'CO_M'   kind 'SLOPE'     units 'NONE' }
+define CO_B   { timeseries 'CO_B'   kind 'INTERCEPT' units 'NONE' }
+define RS_EC_MONTH_DELTA  { timeseries 'RS_EC_MONTH_DELTA'  kind 'SALINITY'     units 'UMHOS/CM' }
+define RS_EC_STD          { timeseries 'RS_EC_STD'          kind 'SALINITY'     units 'UMHOS/CM' }
+define EM_EC_MONTH_DELTA  { timeseries 'EM_EC_MONTH_DELTA'  kind 'SALINITY'     units 'UMHOS/CM' }
+define EM_EC_STD          { timeseries 'EM_EC_STD'          kind 'SALINITY'     units 'UMHOS/CM' }
+define JP_EC_MONTH_DELTA  { timeseries 'JP_EC_MONTH_DELTA'  kind 'SALINITY'     units 'UMHOS/CM' }
+define JP_EC_STD          { timeseries 'JP_EC_STD'          kind 'SALINITY'     units 'UMHOS/CM' }
+define CO_EC_MONTH  { timeseries 'CO_EC_MONTH'  kind 'SALINITY'     units 'UMHOS/CM' } !does not have "..._delta" like other 3 stations
+define CO_EC_STD          { timeseries 'CO_EC_STD'          kind 'SALINITY'     units 'UMHOS/CM' }
+define NDOI_ADD_ANN_DELTA { timeseries 'NDOI_ADD_ANN_DELTA' kind 'FLOW-CHANNEL'  units 'CFS' convert 'TAF' }
+define WYT_SAC_ { timeseries 'WYT_SAC_' kind 'WATERYEARTYPE' units 'NONE' }
+define MRDO_X2NOCAPDV     { timeseries 'MRDO_X2NOCAPDV'     kind 'FLOW-REQ-MRDO' units 'CFS' convert 'TAF' }
+define NDOI_MON           { timeseries 'NDOI_MON'           kind 'FLOW-CHANNEL'  units 'CFS' convert 'TAF' }
+define C_SAC017_ADD { timeseries 'C_SAC017_ADD' kind 'FLOW-ADDITIONAL-INSTREAM' units 'CFS' convert 'TAF' }
+define EIEXPCTRL   { timeseries 'EIEXPCTRL'   kind 'EXPORT-CTRL-EI' units 'CFS' convert 'TAF' }
+define TOTAL_EXP_A { timeseries 'TOTAL_EXP_A' kind 'FLOW-DELIVERY'  units 'CFS' convert 'TAF' }
+define C_OMR014_LBOUND { timeseries 'C_OMR014_LBOUND' kind 'FLOW-LBOUND' units 'CFS' convert 'TAF' }
+define C_OMR014        { timeseries 'C_OMR014'        kind 'CHANNEL'     units 'CFS' convert 'TAF' }
+define MAXEXP_RPA_DV { timeseries 'MAXEXP_RPA_DV' kind 'EXPORT-LIMIT'  units 'CFS' convert 'TAF' }
+define EXP_TD_DELTA  { timeseries 'EXP_TD_DELTA'  kind 'FLOW-DELIVERY' units 'CFS' convert 'TAF' }
+define NMFS_MAXEXPDCCDV { timeseries 'NMFS_MAXEXPDCCDV' kind 'EXPORT-LIMIT' units 'CFS' convert 'TAF' }
+!define NDOI_ADD       { timeseries 'NDOI_ADD'       kind 'FLOW'         units 'CFS' convert 'TAF' }
+define NDOI_ADD_WHLCV { timeseries 'NDOI_ADD_WHLCV' kind 'FLOW-CHANNEL' units 'CFS' convert 'TAF' }
+define NDOI_ADD_WHLJP { timeseries 'NDOI_ADD_WHLJP' kind 'FLOW-CHANNEL' units 'CFS' convert 'TAF' }
+define NDOI_ADD_WTS   { timeseries 'NDOI_ADD_WTS'   kind 'FLOW-CHANNEL' units 'CFS' convert 'TAF' }
+define NDOI_ADD_ANN   { timeseries 'NDOI_ADD_ANN'   kind 'FLOW-CHANNEL' units 'CFS' convert 'TAF' }
+define C_SAC041_ADD { timeseries 'C_SAC041_ADD' kind 'FLOW-ADDITIONAL-INSTREAM' units 'CFS' convert 'TAF' }
+define C_CSL005_ADD { timeseries 'C_CSL005_ADD' kind 'FLOW-ADDITIONAL-INSTREAM' units 'CFS' convert 'TAF' }
+! QWEST (C_SJR013 in CS3) and its standard from lookup\qwest.table
+! DCC gate days open: target (NMFS action 4.1.2) and modeled, both CS3 DV outputs (Run\Delta\Export_Ops\NMFS_SALMON_BO_DCC.wresl)
+define NMFSdaysopentgdv { timeseries 'NMFSdaysopentgdv' kind 'DCC-DAYS-OPEN' units 'NONE' }
+define NMFSdaysopendv   { timeseries 'NMFSdaysopendv'   kind 'DCC-DAYS-OPEN' units 'NONE' }
+define QWEST { timeseries 'C_SJR013' kind 'CHANNEL' units 'CFS' convert 'TAF' }
 define qwest_std_lookup { ! Minimum Flow required @ QWEST
-		select 		QWESTstd 
-		from 		qwest 
-		where 		month=month, WYT=wyt_SAC}
-		
-define Rio_req {value Rio_req_lookup}
-define qwest_std {value qwest_std_lookup} 
+    select      QWESTstd
+    from        qwest
+    where       month=month, WYT=wyt_SAC}
+define qwest_std {value qwest_std_lookup}
+! True delta surplus / MRDO increase (Master Control TrueDeltaSurplus sheet); WHEELJPOD cycle (_CYCJPOD), DELTA cycle (_CYCDEL), upstream cycle (_CYCUP)
+define NDOI_MIN_CYCJPOD   { timeseries 'NDOI_MIN_CYCJPOD'   kind 'NDD-QAQC' units 'CFS' convert 'TAF' }
+define NDOI_ADD_CYCJPOD   { timeseries 'NDOI_ADD_CYCJPOD'   kind 'NDD-QAQC' units 'CFS' convert 'TAF' }
+define NDOI_ADD_SWP_CYCJPOD { timeseries 'NDOI_ADD_SWP_CYCJPOD' kind 'NDD-QAQC' units 'CFS' convert 'TAF' }
+define NDOI_ADD_CVP_CYCJPOD { timeseries 'NDOI_ADD_CVP_CYCJPOD' kind 'NDD-QAQC' units 'CFS' convert 'TAF' }
+define JP_MRDO_CYCJPOD   { timeseries 'JP_MRDO_CYCJPOD'   kind 'NDD-QAQC' units 'CFS' convert 'TAF' }
+define EM_MRDO_CYCJPOD   { timeseries 'EM_MRDO_CYCJPOD'   kind 'NDD-QAQC' units 'CFS' convert 'TAF' }
+define RS_MRDO_1_CYCJPOD { timeseries 'RS_MRDO_1_CYCJPOD' kind 'NDD-QAQC' units 'CFS' convert 'TAF' }
+define RS_MRDO_2_CYCJPOD { timeseries 'RS_MRDO_2_CYCJPOD' kind 'NDD-QAQC' units 'CFS' convert 'TAF' }
+define RS_MRDO_3_CYCJPOD { timeseries 'RS_MRDO_3_CYCJPOD' kind 'NDD-QAQC' units 'CFS' convert 'TAF' }
+define CO_MRDO_CYCJPOD   { timeseries 'CO_MRDO_CYCJPOD'   kind 'NDD-QAQC' units 'CFS' convert 'TAF' }
+define EXPRATIO { timeseries 'EXPRATIO_' kind 'EI-RATIO-STD' units 'NONE' }
+! DCR23 ONLY: the DCR23 model (9.3.1) does not write DeltaInflowforNDOI_CYCJPOD to the DV file (the DCR25 model, 1.5.3, does), which stopped the run with
+! "deltainflow_ndoi_jpod is outside of the time frame provided in dss file". The closest series DCR23 has is the final-cycle DeltaInflowforNDOI (kind FLOW).
+! The final cycle (last in the run, ITP) is not the WHEELJPOD cycle: in the DCR25 output the two series differ in 412 of 1200 months (max about 2,970 cfs). It only feeds DO_Surplus_EI_
+! (and so DO_Surplus_MIN_ and DO_Surplus_TRUE_), which are therefore approximate for DCR23. Replace this line if a _CYCJPOD Delta inflow series is added to the DCR23 QAQC outputs.
+define DELTAINFLOW_NDOI_JPOD { timeseries 'DeltaInflowforNDOI' kind 'FLOW' units 'CFS' convert 'TAF' }
+define EXPORTACTUALIF_JPOD   { timeseries 'EXPORTACTUALIF_CYCJPOD'     kind 'NDD-QAQC' units 'CFS' convert 'TAF' }
+define EXPORTACTUALTD_JPOD   { timeseries 'EXPORTACTUALTD_CYCJPOD'     kind 'NDD-QAQC' units 'CFS' convert 'TAF' }
+define C_OMR014_LBOUND_CYCJPOD { timeseries 'C_OMR014_LBOUND_CYCJPOD' kind 'NDD-QAQC' units 'CFS' convert 'TAF' }
+define C_OMR014_CYCJPOD        { timeseries 'C_OMR014_CYCJPOD'        kind 'NDD-QAQC' units 'CFS' convert 'TAF' }
+define EXP_TD_UPSTREAM { timeseries 'EXP_TD_UPSTREAM' kind 'FLOW-DELIVERY' units 'CFS' convert 'TAF' }
+define NDOI_CYCDEL { timeseries 'NDOI_CYCDEL' kind 'NDD-QAQC' units 'CFS' convert 'TAF' }
+define NDOI_CYCUP  { timeseries 'NDOI_CYCUP'  kind 'NDD-QAQC' units 'CFS' convert 'TAF' }
 
-define REQ_DO_ { alias REQ_DO kind 'DTS-RESOP-INPUT' units 'TAF' }
-define C407_ { alias C407 kind 'DTS-RESOP-INPUT' units 'TAF' }
-define C407_whlcv_ { alias C407_whlcv kind 'DTS-RESOP-INPUT' units 'TAF' }
-define C407_whljp_ { alias C407_whljp kind 'DTS-RESOP-INPUT' units 'TAF' }
-define C407_WTS_ { alias C407_WTS kind 'DTS-RESOP-INPUT' units 'TAF' }
-define RIOVISTA_ { alias RIOVISTA kind 'DTS-RESOP-INPUT' units 'TAF' }
-define RIOVISTA_MIF_ { alias RIOVISTA_MIF kind 'DTS-RESOP-INPUT' units 'TAF' }
-define QWEST_ { alias QWEST kind 'DTS-RESOP-INPUT' units 'TAF' }
-!!!!!!!!!!define D168C_EXC_NTDEP_ { alias D168C_EXC_NTDEP kind 'DTS-RESOP-INPUT' units 'TAF' }
-define D418_TD_ { alias D418_TD kind 'DTS-RESOP-INPUT' units 'TAF' }
-define D419_TD_ { alias D419_TD kind 'DTS-RESOP-INPUT' units 'TAF' }
-define EXPRATIO_ { alias EXPRATIO kind 'DTS-RESOP-INPUT' units 'NONE' }
-define D409_Delta_ { alias D409_Delta kind 'DTS-RESOP-INPUT' units 'TAF' }
-define D409_Upstream_ { alias D409_Upstream kind 'DTS-RESOP-INPUT' units 'TAF' }
-define DO_ { alias DO kind 'DTS-RESOP-INPUT' units 'TAF' }
-define C406_Delta_ { alias C406_Delta kind 'DTS-RESOP-INPUT' units 'TAF' }
-define C406_Upstream_ { alias C406_Upstream kind 'DTS-RESOP-INPUT' units 'TAF' }
-define OMR_INCREASE__ { alias OMR_INCREASE_ kind 'DTS-RESOP-INPUT' units 'TAF' }
-define EXPORT_DEC_RPA__ { alias EXPORT_DEC_RPA_ kind 'DTS-RESOP-INPUT' units 'TAF' }
-define JP_MRDO_ { alias JP_MRDO kind 'DTS-RESOP-INPUT' units 'TAF' }
-define EM_MRDO_ { alias EM_MRDO kind 'DTS-RESOP-INPUT' units 'TAF' }
-define RS_MRDO_1_ { alias RS_MRDO_1 kind 'DTS-RESOP-INPUT' units 'TAF' }
-define RS_MRDO_2_ { alias RS_MRDO_2 kind 'DTS-RESOP-INPUT' units 'TAF' }
-define RS_MRDO_3_ { alias RS_MRDO_3 kind 'DTS-RESOP-INPUT' units 'TAF' }
-define CO_MRDO_ { alias CO_MRDO kind 'DTS-RESOP-INPUT' units 'TAF' }
-define C407_ANN_ { alias C407_ANN kind 'DTS-RESOP-INPUT' units 'TAF' }
-define DO_REQ_FLOW_OUT_ { alias DO_REQ_FLOW_OUT kind 'DTS-RESOP-INPUT' units 'TAF' }
-define NMFS_MaxExpdv_ { alias NMFS_MaxExpdv kind 'DTS-RESOP-INPUT' units 'TAF' }
-define NMFS_MaxExpDCCdv_ { alias NMFS_MaxExpDCCdv kind 'DTS-RESOP-INPUT' units 'TAF' }
-define NMFSdaysopentgdv_ { alias NMFSdaysopentgdv kind 'DCC-DAYS-OPEN' units 'NONE'}
-define NMFSdaysopendv_ 	{ alias NMFSdaysopendv kind 'DCC-DAYS-OPEN' units 'NONE'}
-define EIEXPCTRL_ { alias EIEXPCTRL kind 'DTS-RESOP-INPUT' units 'TAF' }
-define BANKS_ { alias BANKS kind 'DTS-RESOP-INPUT' units 'TAF' }
-define JONES_ { alias JONES kind 'DTS-RESOP-INPUT' units 'TAF' }
-define c400_exc_ { alias c400_exc kind 'DTS-RESOP-INPUT' units 'TAF' }
-define c157_exc_ { alias c157_exc kind 'DTS-RESOP-INPUT' units 'TAF' }
-define x2_prv_ { alias x2_prv kind 'DTS-RESOP-INPUT' units 'TAF' }
-define OMR_RPA14d_ { alias OMR_RPA14d kind 'DTS-RESOP-INPUT' units 'TAF' }
-define rs_ec_month_ { alias rs_ec_month kind 'DTS-RESOP-INPUT' units 'umhos/cm' }
-define em_ec_month_ { alias em_ec_month kind 'DTS-RESOP-INPUT' units 'umhos/cm' }
-define jp_ec_month_ { alias jp_ec_month kind 'DTS-RESOP-INPUT' units 'umhos/cm' }
-define co_ec_month_ { alias co_ec_month kind 'DTS-RESOP-INPUT' units 'umhos/cm' }
-define rs_ec_std_ { alias rs_ec_std kind 'DTS-RESOP-INPUT' units 'umhos/cm' }
-define em_ec_std_ { alias em_ec_std kind 'DTS-RESOP-INPUT' units 'umhos/cm' }
-define jp_ec_std_ { alias jp_ec_std kind 'DTS-RESOP-INPUT' units 'umhos/cm' }
-define co_ec_std_ { alias co_ec_std kind 'DTS-RESOP-INPUT' units 'umhos/cm' }
-define OMR_LBOUND_ { alias OMR_LBOUND kind 'DTS-RESOP-INPUT' units 'TAF' }
-define OMR_NoEXP1_ { alias OMR_NoEXP1 kind 'DTS-RESOP-INPUT' units 'TAF' }
-define OMR_ { alias OMR kind 'DTS-RESOP-INPUT' units 'TAF' }
+! OMR terms kept from the old EPPT (both exist in the CS3 model, Run\Delta\Export_Ops\OMR)
+define OMR_NoEXP1 { timeseries 'C_OMR014_NoEXP1' kind 'FLOW-CHANNEL' units 'CFS' convert 'TAF' }
+define OMR_RPA14d { timeseries 'OMR_RPA14d' kind 'FLOW-REG' units 'CFS' convert 'TAF' }
+
+/******************** PLACEHOLDER INPUTS (not active; go with the placeholders / inactive blocks in Calc_Delta_Control) *********************/
+!define X2_PRV { timeseries 'x2_prv' kind 'X2-POSITION-PREV' units 'KM' }
+!define ALT2B_EXPCUT_SJRIE { timeseries 'Alt2BSWPExpCut_SJRIEdv' kind 'FLOW-DELIVERY' units 'CFS' convert 'TAF' }
+!define ALT2B_EXPCUT_X2    { timeseries 'Alt2BSWPExpCutX2dv'     kind 'FLOW-DELIVERY' units 'CFS' convert 'TAF' }
+!define ALT2B_EXPCUT_FINAL { timeseries 'Alt2BSWPExpCut_Final_'  kind 'FLOW-DELIVERY' units 'CFS' convert 'TAF' }
 
 !******************** COA *********************
 
@@ -739,3 +700,16 @@ define SHORT_CVP_PRF_N_ {alias SHORT_CVP_PRF_N kind 'DTS-ALLOC-VALUE' units  'TA
 define SHORT_CVP_PSC_N_ {alias SHORT_CVP_PSC_N kind 'DTS-ALLOC-VALUE' units  'TAF'}
 define SHORT_CVP_PAG_S_ {alias SHORT_CVP_PAG_S kind 'DTS-ALLOC-VALUE' units  'TAF'}
 define SHORT_CVP_PMI_S_ {alias SHORT_CVP_PMI_S kind 'DTS-ALLOC-VALUE' units  'TAF'}
+
+! Other files used to make run go though not used in Delta Control and Delta Operations sections
+define C407      { value NDOI_ADD }
+define C407_whlcv { value NDOI_ADD_WHLCV }
+define C407_whljp { value NDOI_ADD_WHLJP }
+define C407_WTS   { value NDOI_ADD_WTS }
+define C407_ANN   { value NDOI_ADD_ANN }
+define C_SAC000_ADD { value NDOI_ADD }
+define C_SAC000_MIN { value NDOI_MIN }
+define RIOVISTA     { timeseries 'C_SAC017'     kind 'CHANNEL'            units 'CFS' convert 'TAF' }
+define RIOVISTA_MIF { timeseries 'C_SAC017_MIF' kind 'FLOW-MIN-INSTREAM'  units 'CFS' convert 'TAF' }
+define BANKS_WTS    { timeseries 'C_CAA003_WTS' kind 'FLOW-DELIVERY'      units 'CFS' convert 'TAF' }
+define JONES_WTS    { timeseries 'C_DMC000_WTS' kind 'FLOW-DELIVERY'      units 'CFS' convert 'TAF' }
