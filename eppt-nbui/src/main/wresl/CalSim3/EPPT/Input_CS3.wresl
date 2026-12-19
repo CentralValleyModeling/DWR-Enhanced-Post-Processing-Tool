@@ -498,6 +498,29 @@ define MAXEXP_RPA_CVP	{timeseries 'MAXEXP_RPA_CVPDV' 	kind 'EXPORT-LIMIT' 		unit
 define SOD_EXP_MAXCAP 	{value BANKSALLOWOUT + JONESALLOWOUT}
 define MAXTRACYCALCDV	{timeseries 'MAXTRACYCALCDV' 	kind 'UNDEFINED' 			units 'CFS'  convert 'TAF'} 
 
+! Additional SOD Export Definitions (from Master Control SODExp)
+! define TOTAL_EXP_PRE {timeseries 'TOTAL_TD_PRE' kind 'FLOW-DELIVERY' units 'CFS' convert 'TAF'} ! SODExp J; Group_DV row 79
+! define TOTAL_EXP_WHEELJPOD {timeseries 'TOTAL_TD_WHEELJPOD' kind 'FLOW-DELIVERY' units 'CFS' convert 'TAF'} ! SODExp M; Group_DV row 205
+define TOTAL_EXP_A {timeseries 'TOTAL_EXP_A' kind 'FLOW-DELIVERY' units 'CFS' convert 'TAF'} ! SODExp N; Group_DV row 64
+define JONES_UPSTREAM {timeseries 'C_DMC000_UPSTREAM' kind 'FLOW-DELIVERY' units 'CFS' convert 'TAF'} ! SODExp AE; Group_DV row 88
+define JONES_DELTA {timeseries 'C_DMC000_DELTA' kind 'FLOW-DELIVERY' units 'CFS' convert 'TAF'} ! SODExp AF; Group_DV row 87
+define JONES_EXP1_TD {timeseries 'C_DMC000_EXP1_TD' kind 'FLOW-DELIVERY' units 'CFS' convert 'TAF'} ! SODExp AI; Group_DV row 255
+define BANKS_SWP_TDUPSTREAM {timeseries 'C_CAA003_swp_TDUPSTREAM' kind 'FLOW-DELIVERY' units 'CFS' convert 'TAF'} ! SODExp AY; Group_DV row 97
+define BANKS_SWP_DELTA {timeseries 'C_CAA003_SWP_DELTA' kind 'FLOW-DELIVERY' units 'CFS' convert 'TAF'} ! SODExp AZ; Group_DV row 96
+define BANKS_SWP_WHEELJPOD {timeseries 'C_CAA003_SWP_WHEELJPOD' kind 'FLOW-DELIVERY' units 'CFS' convert 'TAF'} ! SODExp BB; Group_DV row 228
+define BANKS_EXP1_TD {timeseries 'C_CAA003_EXP1_TD' kind 'FLOW-DELIVERY' units 'CFS' convert 'TAF'} ! SODExp BC; Group_DV row 256
+define BANKS_SWP_TD {timeseries 'C_CAA003_SWP_TD' kind 'FLOW-DELIVERY' units 'CFS' convert 'TAF'} ! SODExp BD; Group_DV row 250
+define BANKS_CVP_TD {timeseries 'C_CAA003_CVP_TD' kind 'FLOW-DELIVERY' units 'CFS' convert 'TAF'} ! SODExp BE; Group_DV row 251
+define BANKS_WTS_TD {timeseries 'C_CAA003_WTS_TD' kind 'FLOW-DELIVERY' units 'CFS' convert 'TAF'} ! SODExp BF; Group_DV row 252
+define BANKS_WTS_TD1 {timeseries 'C_CAA003_WTS_TD1' kind 'FLOW-DELIVERY' units 'CFS' convert 'TAF'} ! SODExp BG; Group_DV row 253
+define NMFS_MAXEXP_ON {timeseries 'NMFS_MaxExp_ONdv' kind 'NMFS' units 'CFS' convert 'TAF'} ! SODExp BM; Group_DV row 211
+define SWP_X2_EXP_CUT {timeseries 'ALT2BSWPEXPCUTX2DV' kind 'FLOW-DELIVERY' units 'CFS' convert 'TAF'} ! SODExp BN; Group_DV row 222
+define SWP_SJRIE_EXP_CUT {timeseries 'ALT2BSWPEXPCUT_SJRIEDV' kind 'FLOW-DELIVERY' units 'CFS' convert 'TAF'} ! SODExp BO; Group_DV row 223
+define SWP_SEPT_EXP_CUT {timeseries 'ALT2BSWPEXPCUT_FINAL_' kind 'FLOW-DELIVERY' units 'CFS' convert 'TAF'} ! SODExp BP; Group_DV row 227
+! define JONES_WHEELJPOD {timeseries 'C_DMC000_WHEELJPOD' kind 'FLOW-DELIVERY' units 'CFS' convert 'TAF'} ! SODExp AG; Group_DV row 239
+! DCR2023 workbook record for SJRIECVPExpCutdv is unavailable (-902, blank units).
+! define SJRIECVPEXPCUTDV {timeseries 'SJRIECVPExpCutdv' kind 'flow-delivery' units 'CFS' convert 'TAF'} ! SODExp AM; Group_DV row 259
+
 
 !define BANKS_EXP_ { alias  BANKS_EXP  kind 'DTS-DELTA-EXP-CTRL-INPUT' units 'TAF' }
 !define JONES_EXP_ { alias  JONES_EXP  kind 'DTS-DELTA-EXP-CTRL-INPUT' units 'TAF' }
@@ -517,6 +540,29 @@ define NMFS_DCC_LIMIT_ 		{ alias  NMFS_DCC_LIMIT 	kind 'DTS-DELTA-EXP-CTRL-INPUT
 define APRMAYBANKSCTRL_ 	{ alias  APRMAYBANKSCTRL  	kind 'DTS-DELTA-EXP-CTRL-INPUT' units 'TAF' }
 define MAXEXP_RPA_CVP_ 		{ alias  MAXEXP_RPA_CVP  	kind 'DTS-DELTA-EXP-CTRL-INPUT' units 'TAF' }
 define SOD_EXP_MAXCAP_ 		{ alias  SOD_EXP_MAXCAP 	kind 'DTS-DELTA-EXP-CTRL-INPUT' units 'TAF' }
+
+! Additional SOD Export Definitions (from Master Control SODEXP) - Homa
+! define TOTAL_EXP_PRE_ {alias TOTAL_EXP_PRE kind 'DTS-DELTA-EXP-CTRL-INPUT' units 'TAF'} !
+! define TOTAL_EXP_WHEELJPOD_ {alias TOTAL_EXP_WHEELJPOD kind 'DTS-DELTA-EXP-CTRL-INPUT' units 'TAF'} !
+define TOTAL_EXP_A_ {alias TOTAL_EXP_A kind 'DTS-DELTA-EXP-CTRL-INPUT' units 'TAF'}
+define JONES_UPSTREAM_ {alias JONES_UPSTREAM kind 'DTS-DELTA-EXP-CTRL-INPUT' units 'TAF'} !
+define JONES_DELTA_ {alias JONES_DELTA kind 'DTS-DELTA-EXP-CTRL-INPUT' units 'TAF'}
+define JONES_EXP1_TD_ {alias JONES_EXP1_TD kind 'DTS-DELTA-EXP-CTRL-INPUT' units 'TAF'}
+define BANKS_SWP_TDUPSTREAM_ {alias BANKS_SWP_TDUPSTREAM kind 'DTS-DELTA-EXP-CTRL-INPUT' units 'TAF'}
+define BANKS_SWP_DELTA_ {alias BANKS_SWP_DELTA kind 'DTS-DELTA-EXP-CTRL-INPUT' units 'TAF'}
+define BANKS_SWP_WHEELJPOD_ {alias BANKS_SWP_WHEELJPOD kind 'DTS-DELTA-EXP-CTRL-INPUT' units 'TAF'}
+define BANKS_EXP1_TD_ {alias BANKS_EXP1_TD kind 'DTS-DELTA-EXP-CTRL-INPUT' units 'TAF'}
+define BANKS_SWP_TD_ {alias BANKS_SWP_TD kind 'DTS-DELTA-EXP-CTRL-INPUT' units 'TAF'}
+define BANKS_CVP_TD_ {alias BANKS_CVP_TD kind 'DTS-DELTA-EXP-CTRL-INPUT' units 'TAF'}
+define BANKS_WTS_TD_ {alias BANKS_WTS_TD kind 'DTS-DELTA-EXP-CTRL-INPUT' units 'TAF'}
+define BANKS_WTS_TD1_ {alias BANKS_WTS_TD1 kind 'DTS-DELTA-EXP-CTRL-INPUT' units 'TAF'}
+define NMFS_MAXEXP_ON_ {alias NMFS_MAXEXP_ON kind 'DTS-DELTA-EXP-CTRL-INPUT' units 'TAF'} ! 
+define SWP_X2_EXP_CUT_ {alias SWP_X2_EXP_CUT kind 'DTS-DELTA-EXP-CTRL-INPUT' units 'TAF'}
+define SWP_SJRIE_EXP_CUT_ {alias SWP_SJRIE_EXP_CUT kind 'DTS-DELTA-EXP-CTRL-INPUT' units 'TAF'}
+define SWP_SEPT_EXP_CUT_ {alias SWP_SEPT_EXP_CUT kind 'DTS-DELTA-EXP-CTRL-INPUT' units 'TAF'}
+! define JONES_WHEELJPOD_ {alias JONES_WHEELJPOD kind 'DTS-DELTA-EXP-CTRL-INPUT' units 'TAF'}
+! define SJRIECVPEXPCUTDV_ {alias SJRIECVPEXPCUTDV kind 'DTS-DELTA-EXP-CTRL-INPUT' units 'TAF'}
+define MAXTRACYCALCDV_ {alias MAXTRACYCALCDV kind 'DTS-DELTA-EXP-CTRL-INPUT' units 'TAF'}
 
 
 !***************************** Delta Control ********************************
