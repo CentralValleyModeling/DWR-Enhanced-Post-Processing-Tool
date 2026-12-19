@@ -23,7 +23,7 @@ define D172_PAG_ {timeseries 'D_TCC022_04_PA2' kind 'DIVERSION' units 'CFS' conv
 define D174_PAG_ {timeseries 'D_TCC036_07N_PA' kind 'DIVERSION' units 'CFS' convert 'TAF'} !Tehama Colusa Canal Contractors
 define D178_PAG_ {timeseries 'D_TCC081_07S_PA' kind 'DIVERSION' units 'CFS' convert 'TAF'} !Tehama Colusa Canal Contractors
 	! CVP - MI Service Contract
-define D104_PMI1_ {timeseries 'D_WTPBUK_03_PU3' kind 'DIVERSION' units 'CFS' convert 'TAF'} !Anderson Cottonwood WD
+define D104_PMI1_ {value 0.} !Anderson Cottonwood WD, ! Need to revisit. Does not exist anymore so changed to 0. Replaced as D_WTPBUK_03_SU. NSO 12/4/2026
 define D104_PMI2_ {timeseries 'D_WTPCSD_02_PU' kind 'DIVERSION' units 'CFS' convert 'TAF'} !Anderson Cottonwood WD
 define D104_PMI3_ {timeseries 'D_WKYTN_02_PU' kind 'DIVERSION' units 'CFS' convert 'TAF'} !Anderson Cottonwood WD
 define D104_PMI4_ {timeseries 'D_WTPBLV_03_PU2' kind 'DIVERSION' units 'CFS' convert 'TAF'} !Anderson Cottonwood WD
@@ -125,7 +125,7 @@ define D9_PAG_ {value 0.} !imeseries 'D9_PAG' kind 'FLOW-DELIVERY' units 'CFS' c
 define D8_PMI1_ {timeseries 'D_WTPSJP_26N_PU3' kind 'DIVERSION' units 'CFS' convert 'TAF'} !Folsom Reservoir diversions
 define D8_PMI2_ {timeseries 'D_WTPSJP_26N_PU2' kind 'DIVERSION' units 'CFS' convert 'TAF'} !Folsom Reservoir diversions
 define D8_PMI3_ {timeseries 'D_WTPRSV_26N_PU1' kind 'DIVERSION' units 'CFS' convert 'TAF'} !Folsom Reservoir diversions
-define D8_PMI4_ {timeseries 'D_WTPEID_EIDEH' kind 'DIVERSION' units 'CFS' convert 'TAF'} !Folsom Reservoir diversions
+define D8_PMI4_ {value 0.} !Folsom Reservoir diversions, D_WTPEID_EIDEH does not exist anymore in schematic
 	
 define D8_PMI_ {value D8_PMI1_+D8_PMI2_+D8_PMI3_+D8_PMI4_} !timeseries 'D8_PMI' kind 'FLOW-DELIVERY' units 'CFS' convert 'TAF'} !Folsom Reservoir diversions
 
@@ -139,23 +139,24 @@ define D9_PMI3_ {timeseries 'D_FOLSM_26S_PU3' kind 'DIVERSION' units 'CFS' conve
 define D9_PMI_ {value D9_PMI1_+D9_PMI2_+D9_PMI3_} !timeseries 'D9_PMI' kind 'FLOW-DELIVERY' units 'CFS' convert 'TAF'} !Folsom South Canal diverions
 
 define D167_PMI_ {timeseries 'D_WTPSAC_26S_PU4' kind 'DIVERSION' units 'CFS' convert 'TAF'} !Sacramento, City of
-define D168C_FRWP_PMI_ {timeseries 'D_FPT_CVP' kind 'DELIVERY' units 'CFS' convert 'TAF'} !SCWA via FRWP
+define D168C_FRWP_PMI_ {timeseries 'D_WTPSAC_26S_PU4_CVP' kind 'DIVERSION-CVP' units 'CFS' convert 'TAF'} !SCWA via FRWP, D_WTPSAC_26S_PU4_CVP + D_FPT013_WTPVNY_CVP? NEED QAQC, NSO
 	! CVP - Losses
 define D9_PLS_ {timeseries 'D_FSC003_FSCLOS' kind 'DIVERSION' units 'CFS' convert 'TAF'} !Folsom South Canal diverions
 	! Non Project/ Water Right
 define D300_NP_ {timeseries 'D_NFA016_ABT002' kind 'DIVERSION' units 'CFS' convert 'TAF'} !Placer County Water Agency
 
-define D8_NP1_ {timeseries 'D_WTPSJP_26N_NU1' kind 'DIVERSION' units 'CFS' convert 'TAF'} !Folsom Reservoir diversions
-define D8_NP2_ {timeseries 'D_FOLSM_26S_NU4' kind 'DIVERSION' units 'CFS' convert 'TAF'} !Folsom Reservoir diversions
-define D8_NP3_ {timeseries 'D_ABN010_24_NA2' kind 'DIVERSION' units 'CFS' convert 'TAF'} !Folsom Reservoir diversions
-define D8_NP4_ {timeseries 'D_WTPFSS_24_NU2' kind 'DIVERSION' units 'CFS' convert 'TAF'} !Folsom Reservoir diversions
-define D8_NP5_ {timeseries 'D_WTPAUB_24_NU1' kind 'DIVERSION' units 'CFS' convert 'TAF'} !Folsom Reservoir diversions
-define D8_NP6_ {timeseries 'D_WTPBWM_24_NU1' kind 'DIVERSION' units 'CFS' convert 'TAF'} !Folsom Reservoir diversions
-define D8_NP7_ {timeseries 'D_LBC010_PCWA3' kind 'DIVERSION' units 'CFS' convert 'TAF'} !Folsom Reservoir diversions
-define D8_NP8_ {timeseries 'D_WTPFOL_26S_PU1' kind 'DIVERSION' units 'CFS' convert 'TAF'} !Folsom Reservoir diversions
-define D8_NP9_ {timeseries 'D_STH004_24_NA3' kind 'DIVERSION' units 'CFS' convert 'TAF'} !Folsom Reservoir diversions
+! D_FOLSM_WTPRSV + D_FOLSM_WTPSJP + D_FOLSM_WTPFOL + D_FOLSM_WTPEDH + D_FOLSM_26S_PU3 + D_FOLSM_26S_NU4 + D_NTOMA_FSC003
+define D8_1_ {timeseries 'D_FOLSM_WTPRSV' kind 'DIVERSION' units 'CFS' convert 'TAF'} !Folsom Reservoir diversions
+define D8_2_ {timeseries 'D_FOLSM_WTPSJP' kind 'DIVERSION' units 'CFS' convert 'TAF'} !Folsom Reservoir diversions
+define D8_3_ {timeseries 'D_FOLSM_WTPFOL' kind 'DIVERSION' units 'CFS' convert 'TAF'} !Folsom Reservoir diversions
+define D8_4_ {timeseries 'D_FOLSM_WTPEDH' kind 'DIVERSION' units 'CFS' convert 'TAF'} !Folsom Reservoir diversions
+define D8_5_ {timeseries 'D_FOLSM_26S_PU3' kind 'DIVERSION' units 'CFS' convert 'TAF'} !Folsom Reservoir diversions
+define D8_6_ {timeseries 'D_FOLSM_26S_NU4' kind 'DIVERSION' units 'CFS' convert 'TAF'} !Folsom Reservoir diversions
+define D8_7_ {timeseries 'D_NTOMA_FSC003' kind 'DIVERSION' units 'CFS' convert 'TAF'} !Folsom Reservoir diversions
+!define D8_NP8_ {timeseries 'D_WTPFOL_26S_PU1' kind 'DIVERSION' units 'CFS' convert 'TAF'} !Folsom Reservoir diversions
+!define D8_NP9_ {timeseries 'D_STH004_24_NA3' kind 'DIVERSION' units 'CFS' convert 'TAF'} !Folsom Reservoir diversions
 
-define D8_NP_ {value D8_NP1_+D8_NP2_+D8_NP3_+D8_NP4_+D8_NP5_+D8_NP6_+D8_NP7_+D8_NP8_+D8_NP9_} !timeseries 'D8_NP' kind 'FLOW-DELIVERY' units 'CFS' convert 'TAF'} !Folsom Reservoir diversions
+define D8_NP_ {value D8_1_+D8_2_+D8_3_+D8_4_+D8_5_+D8_6_+D8_7_} !timeseries 'D8_NP' kind 'FLOW-DELIVERY' units 'CFS' convert 'TAF'} !Folsom Reservoir diversions
 
 define D9_NP1_ {value 0.46*D_WTPCOL_26S_PU2} !timeseries 'D9_NP' kind 'FLOW-DELIVERY' units 'CFS' convert 'TAF'} !Folsom South Canal diverions
 define D9_NP2_ {value 0.33*D_FSC025_60N_PU} !timeseries 'D9_NP' kind 'FLOW-DELIVERY' units 'CFS' convert 'TAF'} !Folsom South Canal diverions
@@ -171,8 +172,8 @@ define D167_NP_ {timeseries 'D_SAC062_WTPSAC' kind 'DIVERSION' units 'CFS' conve
 
 	! Other Miscellaneous water users
 define D168A_ {value 0.} !timeseries 'D168A' kind 'FLOW-DELIVERY' units 'CFS' convert 'TAF'} !DSA 70 Sacramento R diversions
-define D168C_EXCESS_PMI_ {timeseries 'D_FPT_exc' kind 'DELIVERY' units 'CFS' convert 'TAF'} !Sacramento County Water Agency
-define D168C_OTHER_PMI_ {timeseries 'D_FPT_oth' kind 'DELIVERY' units 'CFS' convert 'TAF'} !Sacramento County Water Agency
+define D168C_EXCESS_PMI_ {timeseries 'D_FPT013_WTPVNY_WR' kind 'DIVERSION-WR' units 'CFS' convert 'TAF'} !Sacramento County Water Agency
+define D168C_OTHER_PMI_ {timeseries 'D_WTPSAC_26S_PU4' kind 'DIVERSION' units 'CFS' convert 'TAF'} !Sacramento County Water Agency
 
 !Feather R below Oroville
 	! SWP - MI Service Contract
@@ -209,7 +210,7 @@ define D206C_PAG2_ {value 0.33*D_FTR018_16_SA} !timeseries 'D206C_PAG' kind 'FLO
 
 define D206C_PAG_ {value D206C_PAG1_+D206C_PAG2_} !timeseries 'D206C_PAG' kind 'FLOW-DELIVERY' units 'CFS' convert 'TAF'} !Plumas, Tudor
 	! SWP - Water Rights
-define D6_PWR_ {timeseries 'D_OROVL_13_NU1' kind 'DIVERSION' units 'CFS' convert 'TAF'} !Palermo
+define D6_PWR_ {timeseries 'D_OROVL_13_NA' kind 'DIVERSION' units 'CFS' convert 'TAF'} !Palermo, ! Updated in 2026 for Upper Feather module from Stantec/DWR. Nosorio 12/16/2026
 define D202_PWR_ {timeseries 'D_THRMF_11_NU1' kind 'DIVERSION' units 'CFS' convert 'TAF'} !Thermalito
 define D7A_PWR_ {value 0.49*C_WEC000}!timeseries 'D7A_PWR' kind 'FLOW-DELIVERY' units 'CFS' convert 'TAF'} !Western Canal
 
@@ -290,7 +291,7 @@ define NET_DICU_ {timeseries 'NET_DICU' kind 'DICU_FLOW' units 'CFS' convert 'TA
 
 !Required Delta Outflow
 !define C407_ANN_ {timeseries 'C407_ANN' kind 'FLOW-CHANNEL' units 'CFS' convert 'TAF'}
-define D407_ {timeseries 'C_SAC000_MIN' kind 'CHANNEL' units 'CFS' convert 'TAF'}
+define D407_ {timeseries 'NDOI_MIN' kind 'FLOW' units 'CFS' convert 'TAF'}
 
 !Other Delta Pumping
 	! Water Right deliveries via North Bay Aqueduct

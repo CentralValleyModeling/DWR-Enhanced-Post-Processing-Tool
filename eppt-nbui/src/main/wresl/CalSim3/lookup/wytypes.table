@@ -9,6 +9,7 @@
 !	year total	of	8	mark,	the	second	year	becomes	Shasta	critical	year.							
 ! FEATHERindex was updated in a similar fashion as Shasta Index. 
 ! Amer403030 is not used, so it was not updated. 
+! NOSORIO 12/2026 - TEMPORARILY EXTENDED THE WYT TABLES BY COPYING LAST 5 YEARS TO 2016-2021. NEED TO FIX LATER
 wytypes
 WATERYEAR	SACindex	SJRindex	SHASTAindex	AmerD893	FEATHERindex	Trinityindex	Amer403030	DriestYrs											
 1920	2	2	1	1	0	3	2	0
@@ -107,3 +108,9 @@ WATERYEAR	SACindex	SJRindex	SHASTAindex	AmerD893	FEATHERindex	Trinityindex	Amer4
 2013	4	5	1	2	0	4	0	0
 2014	5	5	4	2	1	5	0	0
 2015	5	5	4	2	1	4	0	0
+2016	3	2	1	1	0	2	0	0
+2017	1	1	1	1	0	2	0	0
+2018	3	4	1	1	0	3	0	0
+2019	4	5	1	2	0	4	0	0
+2020	5	5	4	2	1	5	0	0
+2021	5	5	4	2	1	4	0	0

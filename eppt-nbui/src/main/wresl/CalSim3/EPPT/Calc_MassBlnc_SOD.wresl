@@ -15,7 +15,6 @@ define C_QNT005 { timeseries 'C_QNT005' kind 'CHANNEL' units 'CFS' convert 'TAF'
 define C_LBN025 { timeseries 'C_LBN025' kind 'CHANNEL' units 'CFS' convert 'TAF'}
 define R_72_PR1_LBN012 { timeseries 'R_72_PR1_LBN012' kind 'RETURN-FLOW' units 'CFS' convert 'TAF'}
 define D_DMC076_XCC043 { timeseries 'D_DMC076_XCC043' kind 'DIVERSION' units 'CFS' convert 'TAF'}
-define R_RFS71C_XCC054 { timeseries 'R_RFS71C_XCC054' kind 'RETURN-FLOW' units 'CFS' convert 'TAF'}
 define SR_64_SJR180 { timeseries 'SR_64_SJR180' kind 'SURFACE-RUNOFF' units 'CFS' convert 'TAF'}
 define R_64_XA_SJR185 { timeseries 'R_64_XA_SJR185' kind 'RETURN-FLOW' units 'CFS' convert 'TAF'}
 define C_SJR213 { timeseries 'C_SJR213' kind 'CHANNEL' units 'CFS' convert 'TAF'}
@@ -24,7 +23,7 @@ define I_SLUIS { timeseries 'I_SLUIS' kind 'INFLOW' units 'TAF' convert 'TAF'}
 define D_DMC054_NMW004 { timeseries 'D_DMC054_NMW004' kind 'DIVERSION' units 'CFS' convert 'TAF'}
 define D_DMC034_WWW001 { timeseries 'D_DMC034_WWW001' kind 'DIVERSION' units 'CFS' convert 'TAF'}
 define D_WTPDGT_50_PU { timeseries 'D_WTPDGT_50_PU' kind 'DIVERSION' units 'CFS' convert 'TAF'}
-define D_RFS72A_72_PR5 { timeseries 'D_RFS72A_72_PR5' kind 'DIVERSION' units 'CFS' convert 'TAF'}
+define D_RFS72A_72_PR5 { VALUE 0.} ! D_RFS72A_72_PR5 does not exist anymore, NSO 12/4/2026
 define C_SJR180 { timeseries 'C_SJR180' kind 'CHANNEL' units 'CFS' convert 'TAF'}
 define C_LBN008 { timeseries 'C_LBN008' kind 'CHANNEL' units 'CFS' convert 'TAF'}
 define SG64_SJR198_8 { timeseries 'SG64_SJR198_8' kind 'RIVER-SEEPAGE' units 'CFS' convert 'TAF'}
@@ -35,11 +34,11 @@ define SG62_SJR205_7 { timeseries 'SG62_SJR205_7' kind 'RIVER-SEEPAGE' units 'CF
 define SG63_SJR205_8 { timeseries 'SG63_SJR205_8' kind 'RIVER-SEEPAGE' units 'CFS' convert 'TAF'}
 define D_CAA046_71_PA7 {timeseries 'D_CAA046_71_PA7' kind 'DIVERSION' units 'CFS' convert 'TAF'}
 define SG_R1R2_SWP {timeseries 'SG_R1R2_SWP' kind 'CANAL-LOSS' units 'TAF' convert 'TAF'}
-define SG_R3_SWP {timeseries 'SG_R3_SWP' kind 'CANAL-LOSS' units 'TAF' convert 'TAF'}
-define SG_R4_SWP {timeseries 'SG_R4_SWP' kind 'CANAL-LOSS' units 'TAF' convert 'TAF'}
-define SG_R5_SWP {timeseries 'SG_R5_SWP' kind 'CANAL-LOSS' units 'TAF' convert 'TAF'}
-define SG_R6_SWP {timeseries 'SG_R6_SWP' kind 'CANAL-LOSS' units 'TAF' convert 'TAF'}
-define SG_R7_SWP {timeseries 'SG_R7_SWP' kind 'CANAL-LOSS' units 'TAF' convert 'TAF'}
+define SG_R3_SWP {timeseries 'SG_R3_SWP' kind 'CANAL-LOSS' units 'TAF'}
+define SG_R4_SWP {timeseries 'SG_R4_SWP' kind 'CANAL-LOSS' units 'TAF'}
+define SG_R5_SWP {timeseries 'SG_R5_SWP' kind 'CANAL-LOSS' units 'TAF'}
+define SG_R6_SWP {timeseries 'SG_R6_SWP' kind 'CANAL-LOSS' units 'TAF'}
+define SG_R7_SWP {timeseries 'SG_R7_SWP' kind 'CANAL-LOSS' units 'TAF'}
 
 /******************** Mapping *********************/
 !define MNDTA_PL_AG { timeseries 'D607A' kind 'FLOW-DELIVERY' units 'CFS' convert 'TAF' }
@@ -48,25 +47,25 @@ define SG_R7_SWP {timeseries 'SG_R7_SWP' kind 'CANAL-LOSS' units 'TAF' convert '
 !define MNDTA_PL_LOSS { timeseries 'D607D' kind 'FLOW-DELIVERY' units 'CFS' convert 'TAF' }
 !define SACK_DAM_EXCH { timeseries 'D608B' kind 'FLOW-DELIVERY' units 'CFS' convert 'TAF' }
 !define SACK_DAM_RFG { timeseries 'D608C' kind 'FLOW-DELIVERY' units 'CFS' convert 'TAF' }
-define CVP_CRSS_VLLY_CANAL { timeseries 'D855' kind 'FLOW-DELIVERY' units 'CFS' convert 'TAF' }
+define CVP_CRSS_VLLY_CANAL { timeseries 'D_CAA238_CVPCV' kind 'FLOW-DELIVERY' units 'CFS' convert 'TAF' }
 !define LOWR_DLTA_MNDTA_CANAL { timeseries 'C708' kind 'FLOW-CHANNEL' units 'CFS' convert 'TAF' }
-define KRN_RIV_INTRTIE_BNA_VSTA { timeseries 'I860' kind 'FLOW-INFLOW' units 'TAF' convert 'TAF' }
-define LAK_DL_VALL_STRG { timeseries 'S15' kind 'STORAGE' units 'TAF' convert 'TAF' }
-define LAK_SLVRWOD_STRG { timeseries 'S25' kind 'STORAGE' units 'TAF' convert 'TAF' }
-define LAK_PERRIS_STRG { timeseries 'S27' kind 'STORAGE' units 'TAF' convert 'TAF' }
-define LAK_PRMD_STRG { timeseries 'S28' kind 'STORAGE' units 'TAF' convert 'TAF' }
-define LAK_CASTAIC_STRG { timeseries 'S29' kind 'STORAGE' units 'TAF' convert 'TAF' }
+define KRN_RIV_INTRTIE_BNA_VSTA { timeseries 'I_CAA245' kind 'FLOW-INFLOW' units 'TAF' convert 'TAF' }
+define LAK_DL_VALL_STRG { timeseries 'S_DELVE' kind 'STORAGE' units 'TAF' convert 'TAF' }
+define LAK_SLVRWOD_STRG { timeseries 'S_SVRWD' kind 'STORAGE' units 'TAF' convert 'TAF' }
+define LAK_PERRIS_STRG { timeseries 'S_PRRIS' kind 'STORAGE' units 'TAF' convert 'TAF' }
+define LAK_PRMD_STRG { timeseries 'S_PYRMD' kind 'STORAGE' units 'TAF' convert 'TAF' }
+define LAK_CASTAIC_STRG { timeseries 'S_CSTIC' kind 'STORAGE' units 'TAF' convert 'TAF' }
 define BANKS_EXP_SWP { timeseries 'C_CAA003_SWP' kind 'FLOW-DELIVERY' units 'CFS' convert 'TAF' }
 define BANKS_EXP_CVP { timeseries 'C_CAA003_CVP' kind 'FLOW-DELIVERY' units 'CFS' convert 'TAF' }
 define BANKS_EXP_WATER_TRNSR { timeseries 'C_CAA003_WTS' kind 'FLOW-DELIVERY' units 'CFS' convert 'TAF' }
 define JONES_EXP_CVP { timeseries 'C_DMC000_CVP' kind 'FLOW-DELIVERY' units 'CFS' convert 'TAF' }
 define EVAP_SANLUIS_CVP { timeseries 'E_SLUIS_CVP' kind 'EVAPORATION' units 'CFS' convert 'TAF' }
 define EVAP_SANLUIS_SWP { timeseries 'E_SLUIS_SWP' kind 'EVAPORATION' units 'CFS' convert 'TAF' }
-define EVAP_LAK_DL_VALL { timeseries 'E15' kind 'EVAPORATION' units 'CFS' convert 'TAF' }
-define EVAP_LAK_SLVRWOD { timeseries 'E25' kind 'EVAPORATION' units 'CFS' convert 'TAF' }
-define EVAP_LAK_PERRIS { timeseries 'E27' kind 'EVAPORATION' units 'CFS' convert 'TAF' }
-define EVAP_LAK_PRMD { timeseries 'E28' kind 'EVAPORATION' units 'CFS' convert 'TAF' }
-define EVAP_LAK_CASTAIC { timeseries 'E29' kind 'EVAPORATION' units 'CFS' convert 'TAF' }
+define EVAP_LAK_DL_VALL { timeseries 'E_DELVE' kind 'EVAPORATION' units 'CFS' convert 'TAF' }
+define EVAP_LAK_SLVRWOD { timeseries 'E_SVRWD' kind 'EVAPORATION' units 'CFS' convert 'TAF' }
+define EVAP_LAK_PERRIS { timeseries 'E_PRRIS' kind 'EVAPORATION' units 'CFS' convert 'TAF' }
+define EVAP_LAK_PRMD { timeseries 'E_PYRMD' kind 'EVAPORATION' units 'CFS' convert 'TAF' }
+define EVAP_LAK_CASTAIC { timeseries 'E_CSTIC' kind 'EVAPORATION' units 'CFS' convert 'TAF' }
 define SOD_DELIVERY_CVP { timeseries 'DEL_CVP_TOTAL_S' kind 'DELIVERY-CVP' units 'CFS' convert 'TAF' }
 define TOT_TBL_A_SWP { timeseries 'SWP_TA_TOTAL' kind 'SWP_DELIVERY' units 'CFS' convert 'TAF' }
 define ART_21_SWP { timeseries 'SWP_IN_TOTAL' kind 'SWP_DELIVERY' units 'CFS' convert 'TAF' }
@@ -79,7 +78,7 @@ define FEATH_ART_21_SWP { timeseries 'SWP_IN_FEATH' kind 'SWP_DELIVERY' units 'C
 define FEATH_ART_56_SWP { timeseries 'SWP_CO_FEATH' kind 'SWP_DELIVERY' units 'CFS' convert 'TAF' }
 define PRJ_LOSS { timeseries 'D_BKR004_NBA009_NAPA_PLS' kind 'DIVERSION' units 'CFS' convert 'TAF' }
 define SWP_LOSS { timeseries 'SWP_LOSS' kind 'SWP_DELIVERY' units 'CFS' convert 'TAF' }
-define F27 {timeseries kind 'FLOW-SPILL-NON-RECOV' units 'cfs' convert 'taf'}
+define F_PRRIS {timeseries kind 'FLOW-SPILL-NON-RECOV' units 'cfs' convert 'taf'}
 !define MNDTA_PL_AG_ { alias  MNDTA_PL_AG  kind 'DTS-SOD-MB-VALUE' units 'TAF' }
 !define MNDTA_PL_EXCH_ { alias  MNDTA_PL_EXCH  kind 'DTS-SOD-MB-VALUE' units 'TAF' }
 !define MNDTA_PL_RFG_ { alias  MNDTA_PL_RFG  kind 'DTS-SOD-MB-VALUE' units 'TAF' }
@@ -123,7 +122,6 @@ define C_QNT005_ { alias C_QNT005 kind 'DTS-SOD-MB-VALUE' units 'TAF'}
 define C_LBN025_ { alias C_LBN025 kind 'DTS-SOD-MB-VALUE' units 'TAF'}
 define R_72_PR1_LBN012_ { alias R_72_PR1_LBN012 kind 'DTS-SOD-MB-VALUE' units 'TAF'}
 define D_DMC076_XCC043_ { alias D_DMC076_XCC043 kind 'DTS-SOD-MB-VALUE' units 'TAF'}
-define R_RFS71C_XCC054_ { alias R_RFS71C_XCC054 kind 'DTS-SOD-MB-VALUE' units 'TAF'}
 define SR_64_SJR180_ { alias SR_64_SJR180 kind 'DTS-SOD-MB-VALUE' units 'TAF'}
 define R_64_XA_SJR185_ { alias R_64_XA_SJR185 kind 'DTS-SOD-MB-VALUE' units 'TAF'}
 define C_SJR213_ { alias C_SJR213 kind 'DTS-SOD-MB-VALUE' units 'TAF'}
@@ -154,7 +152,7 @@ define SG_R7_SWP_ {alias SG_R7_SWP kind 'DTS-SOD-MB-VALUE' units 'TAF'}
 /************************************** Delta Inflow **************************************/
 
 !define MP_INFLOW {VALUE C_SJR213+C_FSL005} !value MNDTA_PL_AG + MNDTA_PL_EXCH + MNDTA_PL_RFG + MNDTA_PL_LOSS + SACK_DAM_EXCH + SACK_DAM_RFG}
-define MP_LOCAL_INFLOW_MB {VALUE C_GRZ012+C_QNT005+C_LBN025+R_72_PR1_LBN012/*+D_DMC076_XCC043*/+R_RFS71C_XCC054+
+define MP_LOCAL_INFLOW_MB {VALUE C_GRZ012+C_QNT005+C_LBN025+R_72_PR1_LBN012/*+D_DMC076_XCC043*/+
 			      	SR_64_SJR180+R_64_XA_SJR185+C_SJR213+C_FSL005}!     	value MP_Inflow - min(LOWR_DLTA_MNDTA_CANAL,MP_Inflow)}
 define SL_LOCAL_INFLOW {value (0.4766*I_SLUIS)}
 define SWP_SL_TERM_STOR {value SANLUIS_SWP_STRG + LAK_DL_VALL_STRG + LAK_SLVRWOD_STRG + LAK_PERRIS_STRG + LAK_PRMD_STRG + LAK_CASTAIC_STRG}
@@ -168,7 +166,7 @@ define SWP_SOD_INIT_STOR {
 	  condition always
 	  value SWP_SL_TERM_STOR_(-1)}
 }	  
-define NET_SWP_SOD_REL {value SWP_SOD_INIT_STOR - SWP_SL_TERM_STOR - F27}
+define NET_SWP_SOD_REL {value SWP_SOD_INIT_STOR - SWP_SL_TERM_STOR - F_PRRIS}
 
 define CVP_SOD_INIT_STOR {
 	case Oct1922 {
