@@ -134,33 +134,45 @@ define CVP_EXP_ZERO_CTRL {
 } 
 
 ! Control by H&S requirement(800 CFS)? 
+! SODExp!AP12; ReferenceData!B3
 define CVP_EXP_HANDS_CTRL {
-	case atSTANDARD {condition ABS(JONES_EXP - Jones_HS_Limit ) < abs_threshold value EQ} ! 800 cfs and < 800 cfs
-	case aboveSTANDARD {condition JONES_EXP - Jones_HS_Limit > abs_threshold value GT}
-	case belowSTANDARD {condition JONES_EXP - Jones_HS_Limit  < -1* abs_threshold value LT}
-	case UNEXPECTED {condition always value UE}
+    case atSTANDARD {condition ABS(JONES_EXP - Jones_HS_Limit) < SOD_EXP_ABS_TOL value EQ}
+    case aboveSTANDARD {condition (JONES_EXP - Jones_HS_Limit) >= SOD_EXP_ABS_TOL value GT}
+    case belowSTANDARD {condition (JONES_EXP - Jones_HS_Limit) <= -1 * SOD_EXP_ABS_TOL value LT}
+    case UNEXPECTED {condition always value UE}
 }
-!Control by Capacity (4600 CFS)?
+! Control by calculated Jones capacity?
+! SODExp!AQ12; Exact saved workbook behavior: first test references blank B6; only AO comparison effective
 define CVP_EXP_CAP_CTRL {
-	case atSTANDARD {condition ABS(JONES_EXP - JONESALLOWOUT) < abs_threshold value EQ}
-	case aboveSTANDARD {condition (JONES_EXP - JONESALLOWOUT) > abs_threshold value GT}
-	case belowSTANDARD {condition (JONES_EXP - JONESALLOWOUT) < -1 * abs_threshold value LT}
+    case atSTANDARD {condition ABS(JONES_EXP - MAXTRACYCALCDV) < SOD_EXP_ABS_TOL value EQ}
+    case aboveSTANDARD {condition (JONES_EXP - MAXTRACYCALCDV) >= SOD_EXP_ABS_TOL value GT}
+    case belowSTANDARD {condition (JONES_EXP - MAXTRACYCALCDV) <= -1 * SOD_EXP_ABS_TOL value LT}
     case UNEXPECTED {condition always value UE}
 }
 ! Jones Control by Vernalis 1:1 ?
+! SODExp!AS12; Excel has no separate month test here
 define CVP_EXP_VERN_CTRL {
-	case notAPPLICABLE {condition (MONTH <= MAR .OR. MONTH >= JUN) VALUE NA}
-	case atSTANDARD {condition ABS(JONES_EXP - APRMAYTRACYCTRL) < abs_threshold value EQ}
-	case aboveSTANDARD {condition JONES_EXP - APRMAYTRACYCTRL > abs_threshold value GT}
-	case belowSTANDARD {condition JONES_EXP - APRMAYTRACYCTRL < -1 * abs_threshold value LT}
-	case UNEXPECTED {condition always value UE}
+    case atSTANDARD {condition ABS(JONES_EXP1_TD - APRMAYTRACYCTRL) < SOD_EXP_ABS_TOL value EQ}
+    case aboveSTANDARD {condition (JONES_EXP1_TD - APRMAYTRACYCTRL) >= SOD_EXP_ABS_TOL value GT}
+    case belowSTANDARD {condition (JONES_EXP1_TD - APRMAYTRACYCTRL) <= -1 * SOD_EXP_ABS_TOL value LT}
+    case UNEXPECTED {condition always value UE}
 }
 ! EXP EI Control
+! SODExp!AR12; CVP_EXP_EI_CTRL
 define CVP_EXP_EI_CTRL {VALUE SOD_EXP_EI_CTRL}
 define CVP_EXP_FX2_CTRL {VALUE SOD_EXP_FX2_CTRL}
+! SODExp!AV12; CVP_EXP_DCC_CTRL
 define CVP_EXP_DCC_CTRL {VALUE SOD_EXP_DCC_CTRL}
+! SODExp!AW12; CVP_EXP_OMR_CTRL
 define CVP_EXP_OMR_CTRL {VALUE SOD_EXP_OMR_CTRL}
-define CVP_EXP_SJREI_CTRL {VALUE SOD_EXP_SJREI_CTRL}
+! SODExp!AT12; CVP_EXP_SJREI_CTRL
+define CVP_EXP_SJREI_CTRL {
+    case notAPPLICABLE {condition SOD_EXP_APR_MAY == 0 value NA}
+    case atSTANDARD {condition ABS(JONES_DELTA - MAXEXP_RPA_CVP) < SOD_EXP_ABS_TOL value EQ}
+    case aboveSTANDARD {condition (JONES_DELTA - MAXEXP_RPA_CVP) >= SOD_EXP_ABS_TOL value GT}
+    case belowSTANDARD {condition (JONES_DELTA - MAXEXP_RPA_CVP) <= -1 * SOD_EXP_ABS_TOL value LT}
+    case UNEXPECTED {condition always value UE}
+}
 
 ! Jones Control by RPAs ?
 define CVP_EXP_RPAS_CTRL {
@@ -170,6 +182,22 @@ define CVP_EXP_RPAS_CTRL {
 	case UNEXPECTED {condition always value UE}
 
 }
+
+! SODExp!AU12: CVP SJRIE IOP/ITP. DCR2023 has no valid SJRIECVPExpCutdv (AM);
+! C_DMC000_WHEELJPOD (AG) exists in both cached workbook studies.
+! Default: UE means not evaluated, NOT zero cut and NOT non-controlling.
+define CVP_EXP_SJRIE_ITP_CTRL {value UE}
+! OPTIONAL: enable the two commented Input_CS3 inputs and aliases only if all studies have valid DSS records;
+! comment out the UE definition and uncomment the alternative block below.
+! define CVP_EXP_SJRIE_ITP_CTRL {
+!     case unavailable {condition SJRIECVPEXPCUTDV == -902 * CFS_TAF value UE}
+!     case notAPPLICABLE {condition SOD_EXP_APR_MAY == 0 .or. SJRIECVPEXPCUTDV <= 0 value NA}
+!     case atSTANDARD {condition ABS(JONES_EXP + SJRIECVPEXPCUTDV - JONES_WHEELJPOD) < SOD_EXP_ABS_TOL value EQ}
+!     case aboveSTANDARD {condition JONES_EXP + SJRIECVPEXPCUTDV - JONES_WHEELJPOD >= SOD_EXP_ABS_TOL value GT}
+!     case belowSTANDARD {condition JONES_EXP + SJRIECVPEXPCUTDV - JONES_WHEELJPOD <= -1 * SOD_EXP_ABS_TOL value LT}
+!     case UNEXPECTED {condition always value UE}
+! }
+
 
 /************************************ SWP EXPORT**************************************/
 ! Zero flow condition 
@@ -249,4 +277,7 @@ define SOD_EXP_Vern_CTRL_ {alias SOD_EXP_Vern_CTRL kind 'DTS-DELTA-EXP-CTRL-STAT
 define SOD_EXP_EI_CTRL_ {alias SOD_EXP_EI_CTRL kind 'DTS-DELTA-EXP-CTRL-STATUS' units 'NONE'} 
 define SOD_EXP_HandS_CTRL_ {alias SOD_EXP_HandS_CTRL kind 'DTS-DELTA-EXP-CTRL-STATUS' units 'NONE'} 
 define SOD_EXP_ZERO_CTRL_ {alias SOD_EXP_ZERO_CTRL kind 'DTS-DELTA-EXP-CTRL-STATUS' units 'NONE'} 
-define SOD_EXP_CAP_CTRL_ {alias SOD_EXP_CAP_CTRL kind 'DTS-DELTA-EXP-CTRL-STATUS' units 'NONE'} 
+define SOD_EXP_CAP_CTRL_ {alias SOD_EXP_CAP_CTRL kind 'DTS-DELTA-EXP-CTRL-STATUS' units 'NONE'}
+
+! Additional SODExp control outputs (same status codes and kind as original EPPT).
+define CVP_EXP_SJRIE_ITP_CTRL_ {alias CVP_EXP_SJRIE_ITP_CTRL kind 'DTS-DELTA-EXP-CTRL-STATUS' units 'NONE'}
