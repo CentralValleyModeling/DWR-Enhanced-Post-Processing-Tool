@@ -14,6 +14,21 @@ Ahmed Ali			 	 | DWR	|	01/13/2020	|	Compiling with other files/debugging
 ****************************************************************/
 
 
+define SOD_EXP_ABS_TOL {value 0.1 * CFS_TAF}
+define SOD_EXP_DCC_TOL {value 0.01 * CFS_TAF}
+define SOD_EXP_APR_MAY {
+    case inSeason {condition (MONTH == APR .or. MONTH == MAY) value 1}
+    case outSeason {condition always value 0}
+}
+define SOD_EXP_OMR_SEASON {
+    case inSeason {condition (MONTH == DEC .or. MONTH == JAN .or. MONTH == FEB .or. MONTH == MAR .or. MONTH == APR .or. MONTH == MAY .or. MONTH == JUN) value 1}
+    case outSeason {condition always value 0}
+}
+define SOD_EXP_DCC_MATCH {
+    case limitsMatch {condition NMFS_MAXEXPDCC < 999999 * CFS_TAF .and. ABS(MAXEXP_RPA - NMFS_MAXEXPDCC) < SOD_EXP_DCC_TOL value 1}
+    case limitsDiffer {condition always value 0}
+}
+
 /************************************ TOTAL SOD EXPORT**************************************/
 define SOD_EXP {value BANKS_EXP + JONES_EXP}
 define SOD_EXP_ { alias  SOD_EXP  kind 'DTS-DELTA-EXP-CTRL-INPUT' units 'TAF' }
@@ -32,30 +47,33 @@ define SOD_EXP_CAP_CTRL {
 }
 
 ! Control by H&S requirement(1,100 CFS)? 
+! SODExp!X12; H&S reference: ReferenceData!B11
 define SOD_EXP_HANDS_CTRL {
-	case atSTANDARD {condition ABS(SOD_EXP - SOD_HS_Limit ) < abs_threshold value EQ}
-	case aboveSTANDARD {condition SOD_EXP - SOD_HS_Limit > abs_threshold  value GT}
-	case belowSTANDARD {condition SOD_EXP - SOD_HS_Limit  < -1*abs_threshold  value LT}
-	case UNEXPECTED {condition always value UE}
+    case atSTANDARD {condition ABS(TOTAL_EXP_A - SOD_HS_Limit) < SOD_EXP_ABS_TOL value EQ}
+    case aboveSTANDARD {condition (TOTAL_EXP_A - SOD_HS_Limit) >= SOD_EXP_ABS_TOL value GT}
+    case belowSTANDARD {condition (TOTAL_EXP_A - SOD_HS_Limit) <= -1 * SOD_EXP_ABS_TOL value LT}
+    case UNEXPECTED {condition always value UE}
 }
 
 ! Control by EI Ratio?
+! SODExp!Y12; EI uses TOTAL_EXP_A, not physical pumping sum
 define SOD_EXP_EI_CTRL {
-	case atSTANDARD {condition ABS(SOD_EXP - EIEXPCTRL) < abs_threshold value EQ}
-	case aboveSTANDARD {condition SOD_EXP - EIEXPCTRL > abs_threshold	value GT}
-	case belowSTANDARD {condition SOD_EXP - EIEXPCTRL < -1*abs_threshold	value LT}
-	case UNEXPECTED {condition always value UE}
+    case atSTANDARD {condition ABS(TOTAL_EXP_A - EIEXPCTRL) < SOD_EXP_ABS_TOL value EQ}
+    case aboveSTANDARD {condition (TOTAL_EXP_A - EIEXPCTRL) >= SOD_EXP_ABS_TOL value GT}
+    case belowSTANDARD {condition (TOTAL_EXP_A - EIEXPCTRL) <= -1 * SOD_EXP_ABS_TOL value LT}
+    case UNEXPECTED {condition always value UE}
 }
 
 ! Control by Vernalis 1:1 ?
+! SODExp!Z12; Vern 1:1; Excel has no separate month test here
 define SOD_EXP_VERN_CTRL {
-	case notAPPLICABLE {condition (MONTH <= MAR .OR. MONTH >= JUN) VALUE NA}
-	case atSTANDARD {condition (MONTH==APR .or. MONTH==MAY) .and. ABS(TOT_EXP - APRMAYEXPCTRL)    < abs_threshold  	value EQ}
-	case aboveSTANDARD {condition (MONTH==APR .or. MONTH==MAY) .and. 	TOT_EXP - APRMAYEXPCTRL > abs_threshold 	value GT}
-	case belowSTANDARD {condition (MONTH==APR .or. MONTH==MAY) .and. 	TOT_EXP - APRMAYEXPCTRL < -1*abs_threshold 	value LT}
-	case UNEXPECTED {condition always value UE}
+    case atSTANDARD {condition ABS(TOT_EXP - APRMAYEXPCTRL) < SOD_EXP_ABS_TOL value EQ}
+    case aboveSTANDARD {condition (TOT_EXP - APRMAYEXPCTRL) >= SOD_EXP_ABS_TOL value GT}
+    case belowSTANDARD {condition (TOT_EXP - APRMAYEXPCTRL) <= -1 * SOD_EXP_ABS_TOL value LT}
+    case UNEXPECTED {condition always value UE}
 }
 
+! Legacy aggregate RPA status: original formula retained; not a separate SODExp flag.
 ! Control by RPAs ?
 define SOD_EXP_RPA_CTRL {
 	case notAPPLICABLE {condition MAXEXP_RPA > BANKSALLOWOUT + JONESALLOWOUT VALUE NA}
@@ -66,6 +84,7 @@ define SOD_EXP_RPA_CTRL {
 
 }
 
+! Legacy Fall X2 status: original formula retained; not equivalent to Master Control MRDO.
 ! FX2 Control 
 define SOD_EXP_FX2_CTRL {
 	case notAPPLICABLE {condition (MONTH <= AUG .AND. MONTH>=NOV) VALUE NA}
@@ -76,34 +95,35 @@ define SOD_EXP_FX2_CTRL {
 }
 
 ! Control by DCC 
+! SODExp!AB12; DXC; W12 tests RPA/DCC agreement and 999999 sentinel
 define SOD_EXP_DCC_CTRL {
-	case notAPPLICABLE    {condition NMFS_MAXEXPDCC > BANKSALLOWOUT + JONESALLOWOUT value NA}
-	case atSTANDARD {condition BANKS_UPSTREAM-TOT_EXP>0 .and. ABS(SOD_EXP-NMFS_MAXEXPDCC) < abs_threshold value EQ}
-	case aboveSTANDARD {condition SOD_EXP-NMFS_MAXEXPDCC > abs_threshold value GT}
-	case belowSTANDARD {condition SOD_EXP-NMFS_MAXEXPDCC < -1 * abs_threshold value LT}
-	case UNEXPECTED {condition always value UE}
-
+    case notAPPLICABLE {condition SOD_EXP_DCC_MATCH == 0 value NA}
+    case atSTANDARD {condition ABS(D409_Delta - NMFS_MAXEXPDCC) < SOD_EXP_ABS_TOL value EQ}
+    case aboveSTANDARD {condition (D409_Delta - NMFS_MAXEXPDCC) >= SOD_EXP_ABS_TOL value GT}
+    case belowSTANDARD {condition (D409_Delta - NMFS_MAXEXPDCC) <= -1 * SOD_EXP_ABS_TOL value LT}
+    case UNEXPECTED {condition always value UE}
 }
 
 /********************* OMR control *****************/
-! Control by OMR ALWAYS condition cant capture all as there are more than 3 possible outcomes due to 2 "AND" statements
+! OMR control compares OMR flow with its lower bound.
+! SODExp!AC12; OMR flow vs lower bound; Dec-Jun (GT/LT describe flow, not exports)
 define SOD_EXP_OMR_CTRL {
-	case notAPPLICABLE  {condition month <= NOV .or. month >=JUL value NA}
-	case atSTANDARD {condition BANKS_UPSTREAM-TOT_EXP>0 .and. EXPORT_DEC>0 .and. ABS(BANKS_UPSTREAM-TOT_EXP-EXPORT_DEC) < abs_threshold value EQ}
-	case aboveSTANDARD {condition BANKS_UPSTREAM-TOT_EXP>0 .and. EXPORT_DEC>0 .and. BANKS_UPSTREAM-TOT_EXP-EXPORT_DEC  > abs_threshold value GT}
-	case belowSTANDARD {condition BANKS_UPSTREAM-TOT_EXP>0 .and. EXPORT_DEC>0 .and. BANKS_UPSTREAM-TOT_EXP-EXPORT_DEC < -1 * abs_threshold  value LT}
-	case UNEXPECTED {condition always value UE}
+    case notAPPLICABLE {condition SOD_EXP_OMR_SEASON == 0 value NA}
+    case atSTANDARD {condition ABS(OMR - OMR_LBOUND) < SOD_EXP_ABS_TOL value EQ}
+    case aboveSTANDARD {condition (OMR - OMR_LBOUND) >= SOD_EXP_ABS_TOL value GT}
+    case belowSTANDARD {condition (OMR - OMR_LBOUND) <= -1 * SOD_EXP_ABS_TOL value LT}
+    case UNEXPECTED {condition always value UE}
 }
 
 /********************* SJR EI control *****************/
 ! Control by SJR EI 
+! SODExp!AA12; legacy SJRIE: Apr-May, Delta-stage exports
 define SOD_EXP_SJREI_CTRL {
-	case notAPPLICABLE {condition (MONTH <= MAR .OR. MONTH>=JUN) .and. NMFS_MAXEXP == 999999 VALUE NA}
-	case atSTANDARD {condition (MONTH == APR .OR. MONTH == MAY) .and. ABS(SOD_EXP-NMFS_MAXEXP) < abs_threshold value EQ}
-	case aboveSTANDARD {condition (MONTH == APR .OR. MONTH == MAY) .and. SOD_EXP-NMFS_MAXEXP > abs_threshold  value GT}
-	case belowSTANDARD {condition  (MONTH == APR .OR. MONTH == MAY) .and. SOD_EXP-NMFS_MAXEXP < -1 * abs_threshold value LT}	
-	case UNEXPECTED {condition always value UE}
-
+    case notAPPLICABLE {condition SOD_EXP_APR_MAY == 0 value NA}
+    case atSTANDARD {condition ABS(D409_Delta - MAXEXP_RPA) < SOD_EXP_ABS_TOL value EQ}
+    case aboveSTANDARD {condition (D409_Delta - MAXEXP_RPA) >= SOD_EXP_ABS_TOL value GT}
+    case belowSTANDARD {condition (D409_Delta - MAXEXP_RPA) <= -1 * SOD_EXP_ABS_TOL value LT}
+    case UNEXPECTED {condition always value UE}
 }
 
 /************************************ CVP EXPORT**************************************/
