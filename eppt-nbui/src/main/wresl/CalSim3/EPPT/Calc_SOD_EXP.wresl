@@ -281,9 +281,9 @@ define SWP_EXP_SJREI_CTRL {
 
 ! Banks Control by RPAs ?
 define SWP_EXP_RPAS_CTRL {
-	case aboveSTANDARD {condition BANKS_EXP - MAXEXP_RPA_SWP   < -1 * abs_threshold value LT}
+	case aboveSTANDARD {condition BANKS_EXP - MAXEXP_RPA_SWP   > abs_threshold value GT}
 	case atSTANDARD {condition ABS(BANKS_EXP - MAXEXP_RPA_SWP) < abs_threshold value EQ}
-	case belowSTANDARD {condition BANKS_EXP - MAXEXP_RPA_SWP   > abs_threshold  value GT}
+	case belowSTANDARD {condition BANKS_EXP - MAXEXP_RPA_SWP   < -1 * abs_threshold value LT}
 	case UNEXPECTED {condition always value UE }
 }
 
