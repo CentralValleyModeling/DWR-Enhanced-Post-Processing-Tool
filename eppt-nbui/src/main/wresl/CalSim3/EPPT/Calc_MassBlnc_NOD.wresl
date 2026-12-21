@@ -47,7 +47,7 @@ define I_NFA022 {timeseries kind 'INFLOW' units 'TAF'}! convert 'CFS'}
 define I_MFA023 {timeseries kind 'INFLOW' units 'TAF'}! convert 'CFS'}
 define I_MFA001 {timeseries kind 'INFLOW' units 'TAF'}! convert 'CFS'}
 define I_SFA030 {timeseries kind 'INFLOW' units 'TAF'}! convert 'CFS'}
-define CT_FairOaks {timeseries kind 'CLOSURE-TERM' units 'CFS'}
+define CT_FairOaks {timeseries kind 'CLOSURE-TERM' units 'CFS'  convert 'TAF'}
 /*
 define C_LKVLY  {timeseries ' kind 'CHANNEL' units 'CFS'}
 define C_FOLSM  {timeseries ' kind 'CHANNEL' units 'CFS'}    
