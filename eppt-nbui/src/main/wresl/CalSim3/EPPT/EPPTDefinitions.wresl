@@ -10,7 +10,7 @@ Yuxian (Sean) Feng	| DWR	|	02/02/2019	|	Setup initial file
 Karandev Singh		| DWR	|	12/03/2019	|	Reformatted; added new definitions
 
 ****************************************************************/
-
+define EndWY {value 2021} ! As of 2026 CalSim 3, NOsorio
 /********************* SUMMARY THRESHOLDS **********************/
 !Out of range value for continuous variables
 !Used to identify periods of non-applicability
