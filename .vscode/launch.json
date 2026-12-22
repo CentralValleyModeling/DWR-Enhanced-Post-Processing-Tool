@@ -1,0 +1,23 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      // Builds, then starts EPPT via nbm:run-platform. The JVM is configured in
+      // application/pom.xml to accept a debugger on port 5164 (suspend=n).
+      "type": "java",
+      "name": "EPPT: Run (nbm:run-platform) + attach",
+      "request": "attach",
+      "hostName": "localhost",
+      "port": 5164,
+      "preLaunchTask": "eppt: run (nbm:run-platform)"
+    },
+    {
+      // Use after starting the "eppt: run (nbm:run-platform)" task manually.
+      "type": "java",
+      "name": "EPPT: Attach to running instance",
+      "request": "attach",
+      "hostName": "localhost",
+      "port": 5164
+    }
+  ]
+}

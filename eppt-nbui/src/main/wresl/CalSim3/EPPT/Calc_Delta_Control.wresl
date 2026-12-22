@@ -72,28 +72,33 @@ define CO_CHECK {
 
 /********************** EC Standards Check ******************/
 ! SP MBK. Some months (Rarely), D407 may equal salinity requirement at any of the stations below and in those months, it is captured as UE 
+! Need to compare current month standard with one month ahead due to the one month offset in salinity. Same thing for X2, Nosorio 12/21/2026
 define 	RS_EC_CHECK {
-	case atSTANDARD		{condition ABS(RS_EC_MONTH - RS_EC_STD) <= abs_threshold .and. C407_ANN > abs_threshold	value EQ}
-	case aboveSTANDARD	{condition RS_EC_MONTH - RS_EC_STD > abs_threshold	value GT}
-	case belowSTANDARD	{condition RS_EC_MONTH - RS_EC_STD < -1*abs_threshold	value LT}
+	case lastmonth {condition month == Sep .and. wateryear == EndWY value UE}
+	case atSTANDARD		{condition ABS(RS_EC_MONTH(1) - RS_EC_STD) <= abs_threshold .and. C407_ANN > abs_threshold	value EQ}
+	case aboveSTANDARD	{condition RS_EC_MONTH(1) - RS_EC_STD > abs_threshold	value GT}
+	case belowSTANDARD	{condition RS_EC_MONTH(1) - RS_EC_STD < -1*abs_threshold	value LT}
 	case UNEXPECTED		{condition always														value UE}
 }
 define 	EM_EC_CHECK {
-	case atSTANDARD		{condition ABS(EM_EC_MONTH - EM_EC_STD) <= abs_threshold .and. C407_ANN > abs_threshold	value EQ}
-	case aboveSTANDARD	{condition EM_EC_MONTH - EM_EC_STD > abs_threshold	value GT}
-	case belowSTANDARD	{condition EM_EC_MONTH - EM_EC_STD < -1*abs_threshold	value LT}
+	case lastmonth {condition month == Sep .and. wateryear == EndWY value UE}
+	case atSTANDARD		{condition ABS(EM_EC_MONTH(1) - EM_EC_STD) <= abs_threshold .and. C407_ANN > abs_threshold	value EQ}
+	case aboveSTANDARD	{condition EM_EC_MONTH(1) - EM_EC_STD > abs_threshold	value GT}
+	case belowSTANDARD	{condition EM_EC_MONTH(1) - EM_EC_STD < -1*abs_threshold	value LT}
 	case UNEXPECTED		{condition always														value UE}
 }
 define 	JP_EC_CHECK {
-	case atSTANDARD		{condition ABS(JP_EC_MONTH - JP_EC_STD) <= abs_threshold .and. C407_ANN > abs_threshold	value EQ}
-	case aboveSTANDARD	{condition JP_EC_MONTH - JP_EC_STD > abs_threshold	value GT}
-	case belowSTANDARD	{condition JP_EC_MONTH - JP_EC_STD < -1*abs_threshold	value LT}
+	case lastmonth {condition month == Sep .and. wateryear == EndWY value UE}
+	case atSTANDARD		{condition ABS(JP_EC_MONTH(1) - JP_EC_STD) <= abs_threshold .and. C407_ANN > abs_threshold	value EQ}
+	case aboveSTANDARD	{condition JP_EC_MONTH(1) - JP_EC_STD > abs_threshold	value GT}
+	case belowSTANDARD	{condition JP_EC_MONTH(1) - JP_EC_STD < -1*abs_threshold	value LT}
 	case UNEXPECTED		{condition always														value UE}
 }
 define 	CO_EC_CHECK {
-	case atSTANDARD		{condition ABS(CO_EC_MONTH - CO_EC_STD) <= abs_threshold .and. C407_ANN > abs_threshold	value EQ}
-	case aboveSTANDARD	{condition CO_EC_MONTH - CO_EC_STD > abs_threshold	value GT}
-	case belowSTANDARD	{condition CO_EC_MONTH - CO_EC_STD < -1*abs_threshold	value LT}
+	case lastmonth {condition month == Sep .and. wateryear == EndWY value UE}
+	case atSTANDARD		{condition ABS(CO_EC_MONTH(1) - CO_EC_STD) <= abs_threshold .and. C407_ANN > abs_threshold	value EQ}
+	case aboveSTANDARD	{condition CO_EC_MONTH(1) - CO_EC_STD > abs_threshold	value GT}
+	case belowSTANDARD	{condition CO_EC_MONTH(1) - CO_EC_STD < -1*abs_threshold	value LT}
 	case UNEXPECTED		{condition always														value UE}
 }
 
@@ -106,8 +111,8 @@ define DO_Needed_X2 {
 ! Check if Fall X2 is in control of DO
 define FX2_Check {
 	case notAPPLICABLE      {condition (month <= AUG .AND. month >= DEC) value NA}
-	case atSTANDARD		{condition (month >= SEP .OR. month <= NOV) .and. TOT_DO_ - DO_Needed_X2 <= abs_threshold	value EQ}
-	case aboveSTANDARD	{condition (month >= SEP .OR. month <= NOV) .and. TOT_DO_ - DO_Needed_X2 > abs_threshold	value GT}
+	case atSTANDARD		{condition (WYT_SAC_ == 2 .OR. WYT_SAC_ == 1) .and. (month >= SEP .OR. month <= NOV) .and. TOT_DO_ - DO_Needed_X2 <= abs_threshold	value EQ}
+	case aboveSTANDARD	{condition (WYT_SAC_ == 2 .OR. WYT_SAC_ == 1) .and. (month >= SEP .OR. month <= NOV) .and. TOT_DO_ - DO_Needed_X2 > abs_threshold	value GT}
 	case UNEXPECTED		{condition always														value UE}
 }
 
@@ -182,9 +187,9 @@ define OMR_Check14D {
 !Check if SJR I/E is in control 
 define SJRIE_CHECK {
 	case notAPPLICABLE  {condition month <= MAR .or. month >= JUN value NA}
-	case atSTANDARD		{condition abs(NMFS_MaxExpdv - (D418_TD + D419_TD)) < abs_threshold	value EQ}
-	case aboveSTANDARD	{condition D418_TD + D419_TD - NMFS_MaxExpdv > abs_threshold	        value GT}
-	case belowSTANDARD	{condition D418_TD + D419_TD - NMFS_MaxExpdv < -1*abs_threshold	        value LT}
+	case atSTANDARD		{condition abs(NMFS_MAXEXP - (EXP_TD_DELTA)) < abs_threshold	value EQ}
+	case aboveSTANDARD	{condition EXP_TD_DELTA - NMFS_MAXEXP > abs_threshold	        value GT}
+	case belowSTANDARD	{condition EXP_TD_DELTA - NMFS_MAXEXP < -1*abs_threshold	        value LT}
 	case UNEXPECTED		{condition always														value UE}
 }
 
@@ -192,9 +197,9 @@ define SJRIE_CHECK {
 /*************************** DCC MAX EXP ****************************/
 define DCC_EXP_CHECK {
 	case notAPPLICABLE  {condition NMFS_MaxExpDCCdv == 999999 value NA}
-	case atSTANDARD		{condition abs(NMFS_MaxExpDCCdv - (D418_TD + D419_TD)) < abs_threshold	value EQ}
-	case aboveSTANDARD	{condition D418_TD + D419_TD - NMFS_MaxExpDCCdv > abs_threshold	        value GT}
-	case belowSTANDARD	{condition D418_TD + D419_TD - NMFS_MaxExpDCCdv < abs_threshold	        value LT}
+	case atSTANDARD		{condition abs(NMFS_MaxExpDCCdv - (EXP_TD_DELTA)) < abs_threshold	value EQ}
+	case aboveSTANDARD	{condition EXP_TD_DELTA - NMFS_MaxExpDCCdv > abs_threshold	        value GT}
+	case belowSTANDARD	{condition EXP_TD_DELTA - NMFS_MaxExpDCCdv < abs_threshold	        value LT}
 	case UNEXPECTED		{condition always														value UE}
 }
 
@@ -216,7 +221,7 @@ define MRDO_ANN_ {value max(JP_MRDO,EM_MRDO,RS_MRDO_1,RS_MRDO_2,RS_MRDO_3,CO_MRD
 define MRDO_X2_ {value REQ_DO - DO_req_flow_out}! kind 'FLOW-REQ-X2' units 'CFS'}
 
 define MRDO_FX2_ {
-	case InFall {condition month >= SEP .OR. month <= NOV value MRDO_X2_}
+	case InFall {condition (WYT_SAC_ == 2 .OR. WYT_SAC_ == 1) .and. (month >= SEP .OR. month <= NOV) value MRDO_X2_}
 	case NotInFall {condition always value 0}
 }
 define MRDO_SX2_ {
@@ -244,8 +249,8 @@ define DO_Surplus_TRUE_ {value DO_Surplus_MIN_ - MRDO_Increase_ /*+ D168C_EXC_NT
 /* 100 - Balance; 200 - Excess with restrictions; 300 - Excess*/
 ! DELTA_CONDTN
 define Delta_Cndtn {
-	case Balanced {condition C407-C407_whlcv-C407_whljp-C407_WTS-C407_ANN < abs_threshold value 100}
-	case Excess_Restriction {condition (C407-C407_whlcv-C407_whljp-C407_WTS-C407_ANN > abs_threshold) .and. (SJRIE_CHECK == 200 .or. SOD_EXP_OMR_ctrl == 200 .or. EI_CHECK== 200 .or. SOD_EXP_Vern_ctrl == 200) value EQ}
+	case Balanced {condition C407-C407_ANN < abs_threshold value 100}
+	case Excess_Restriction {condition (C407-C407_ANN > abs_threshold) .and. (SJRIE_CHECK == 200 .or. SOD_EXP_OMR_ctrl == 200 .or. EI_CHECK== 200 .or. SOD_EXP_Vern_ctrl == 200) value EQ}
 	case Excess {condition always value 300}
 	
 }
