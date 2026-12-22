@@ -495,8 +495,8 @@ define SOD_EXP_MAXCAP_ 		{ alias  SOD_EXP_MAXCAP 	kind 'DTS-DELTA-EXP-CTRL-INPUT
 
 
 !***************************** Delta Control ********************************
-define REQ_DO { timeseries 'NDOI_MIN' kind 'FLOW' units 'CFS' convert 'TAF' }
-define C407 { timeseries 'NDOI_ADD' kind 'FLOW' units 'CFS' convert 'TAF' }
+define REQ_DO { timeseries 'NDOI_MIN_DELTA' kind 'FLOW-CHANNEL' units 'CFS' convert 'TAF' }
+define C407 { timeseries 'NDOI_ADD_DELTA' kind 'FLOW-CHANNEL' units 'CFS' convert 'TAF' }
 define RIOVISTA { timeseries 'C_SAC017' kind 'CHANNEL' units 'CFS' convert 'TAF' }
 define RIOVISTA_MIF { timeseries 'C_SAC017_MIF' kind 'FLOW-MIN-INSTREAM' units 'CFS' convert 'TAF' }
 define QWEST { timeseries 'C_SJR013' kind 'CHANNEL' units 'CFS' convert 'TAF' }
@@ -508,13 +508,13 @@ define C406_Delta { timeseries 'NDOI_DELTA' kind 'FLOW-CHANNEL' units 'CFS' conv
 define C406_Upstream { timeseries 'NDOI_UPSTREAM' kind 'FLOW-CHANNEL' units 'CFS' convert 'TAF' }
 define OMR_INCREASE_ { timeseries 'OMR_INCREASE_' kind 'TEMP' units 'CFS' convert 'TAF' }
 define EXPORT_DEC_RPA_ { timeseries 'EXPORT_DEC_RPA_' kind 'TEMP' units 'CFS' convert 'TAF' }
-define JP_MRDO { timeseries 'JP_MRDO' kind 'FLOW' units 'CFS' convert 'TAF' }
-define EM_MRDO { timeseries 'EM_MRDO' kind 'FLOW' units 'CFS' convert 'TAF' }
-define RS_MRDO_1 { timeseries 'RS_MRDO_1' kind 'FLOW' units 'CFS' convert 'TAF' }
-define RS_MRDO_2 { timeseries 'RS_MRDO_2' kind 'FLOW' units 'CFS' convert 'TAF' }
-define RS_MRDO_3 { timeseries 'RS_MRDO_3' kind 'FLOW' units 'CFS' convert 'TAF' }
-define CO_MRDO { timeseries 'CO_MRDO' kind 'FLOW' units 'CFS' convert 'TAF' }
-define C407_ANN { timeseries 'NDOI_ADD_ANN' kind 'FLOW-CHANNEL' units 'CFS' convert 'TAF' }
+define JP_MRDO { timeseries 'JP_MRDO_DELTA' kind 'FLOW' units 'CFS' convert 'TAF' }
+define EM_MRDO { timeseries 'EM_MRDO_DELTA' kind 'FLOW' units 'CFS' convert 'TAF' }
+define RS_MRDO_1 { timeseries 'RS_MRDO_1_DELTA' kind 'FLOW' units 'CFS' convert 'TAF' }
+define RS_MRDO_2 { timeseries 'RS_MRDO_2_DELTA' kind 'FLOW' units 'CFS' convert 'TAF' }
+define RS_MRDO_3 { timeseries 'RS_MRDO_3_DELTA' kind 'FLOW' units 'CFS' convert 'TAF' }
+define CO_MRDO { timeseries 'CO_MRDO_DELTA' kind 'FLOW' units 'CFS' convert 'TAF' }
+define C407_ANN { timeseries 'NDOI_ADD_ANN_DELTA' kind 'FLOW-CHANNEL' units 'CFS' convert 'TAF' }
 define C514 {timeseries 'C_SJR028' kind 'channel' units 'CFS' convert 'TAF'}
 define C417A {timeseries 'C_SJR053A' kind 'channel' units 'CFS' convert 'TAF'}
 define DO_REQ_FLOW_OUT { timeseries 'DO_req_flow_out' kind 'FLOW-REQ-NDOI' units 'CFS' convert 'TAF' }
@@ -529,9 +529,9 @@ define C400_EXC { timeseries 'C_SAC041_ADD' kind 'flow-additional-instream' unit
 define C157_EXC { timeseries 'C_CSL005_ADD' kind 'flow-additional-instream' units 'CFS' convert 'TAF' }
 define X2_PRV { timeseries 'x2_prv' kind 'x2-position-prev' units 'km'}
 define OMR_RPA14d { timeseries 'OMR_RPA14d' kind 'flow-reg' units 'CFS' convert 'TAF'}
-define RS_EC_MONTH { timeseries 'rs_ec_month' kind 'salinity' units 'umhos/cm'}
-define EM_EC_MONTH { timeseries 'em_ec_month' kind 'salinity' units 'umhos/cm'}
-define JP_EC_MONTH { timeseries 'jp_ec_month' kind 'salinity' units 'umhos/cm'}
+define RS_EC_MONTH { timeseries 'rs_ec_month_DELTA' kind 'salinity' units 'umhos/cm'}
+define EM_EC_MONTH { timeseries 'em_ec_month_DELTA' kind 'salinity' units 'umhos/cm'}
+define JP_EC_MONTH { timeseries 'jp_ec_month_DELTA' kind 'salinity' units 'umhos/cm'}
 define CO_EC_MONTH { timeseries 'co_ec_month' kind 'salinity' units 'umhos/cm'}
 define RS_EC_STD { timeseries 'rs_ec_std' kind 'salinity' units 'umhos/cm'}
 define EM_EC_STD { timeseries 'em_ec_std' kind 'salinity' units 'umhos/cm'}
@@ -546,6 +546,7 @@ define C407_WTS { timeseries 'NDOI_ADD_WTS' kind 'FLOW-CHANNEL' units 'CFS' conv
 !!!!!!!!!!!define D168C_EXC_NTDEP { timeseries 'D168C_EXC_NTDEP' kind 'FLOW' units 'CFS' convert 'TAF' }
 define D418_TD { timeseries 'C_DMC000_TD' kind 'FLOW-DELIVERY' units 'CFS' convert 'TAF' }
 define D419_TD { timeseries 'C_CAA003_TD' kind 'FLOW-DELIVERY' units 'CFS' convert 'TAF' }
+define EXP_TD_DELTA {timeseries 'EXP_TD_DELTA' kind 'FLOW-DELIVERY' units 'CFS' convert 'TAF' }
 
 define Rio_req_lookup {  ! Minimum Flow required @ Rio Vista
        select       river_q
@@ -681,7 +682,7 @@ define SWP_PERDELDV_NAPA   {timeseries 'SWP_PERDELDV_NAPA'   kind 'SWP-DELIVERY'
 define PERDV_CVPAG_SYS 	   {timeseries 'PERDV_CVPAG_SYS' 	 kind 'PERCENT-DELIVERY' units 'NONE'}
 define PERDV_CVPMI_S 	   {timeseries 'PERDV_CVPMI_S' 		 kind 'PERCENT-DELIVERY' units 'NONE'}
 
-
+define WYT_SAC_ {timeseries kind 'wateryeartype' units 'NONE'}
 
 !define SHORT_CVP_TOT_ 	{alias SHORT_CVP_TOT kind 'DTS-ALLOC-VALUE' units 'TAF'}
 DEFINE PERDV_CVPAG_SYS_ 	{alias PERDV_CVPAG_SYS kind 'DTS-ALLOC-STATUS' units 'NONE'}
