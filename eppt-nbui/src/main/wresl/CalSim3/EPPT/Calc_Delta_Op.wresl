@@ -4,46 +4,47 @@
 ********************* REVIEW HISTORY****************************
 Yuxiang Feng	| DWR	|	02/09/2019	|	Setup initial file
 Shankar 	    | MBK	|	01/13/2020	|	Reformatted/ standardized logic statements
+Jamel Lehyan	| DWR	|	12/18/2026	|	v2: CS3 terms and Master Control equations: negative carriage water tested on export control by the salinity stations
+                                        (SalinityControl sheet cols BM-BR); TOTAL_EXP -> TOTAL_EXP_A; removed CALAVERAS_FLOW and the Collinsville test;
+                                        output aliases moved here from the input file; SMSCG placeholder (commented out)
 
 /***************************************************************
 **************************************/
 ! Exports
-define TOTAL_EXP {timeseries 'TOTAL_EXP' kind 'FLOW-DELIVERY' units 'CFS' convert 'TAF'} !Total Export (D418+D419)
+define TOTAL_EXP {timeseries 'TOTAL_EXP_A' kind 'FLOW-DELIVERY' units 'CFS' convert 'TAF'} !Total Export (C_CAA003 + C_DMC000); name kept because Calc_COA uses TOTAL_EXP
 
 
 /****************************** INPUTS FOR **********************************/
 
 
 /***********************Negative Carriage Water **********************/
-! Negative Carriage water occurs when a Salinity standard is controling and the slope (m) of this salinity standard is geater than 1
-! Negative Carriage Water for JP 
+! Negative Carriage water occurs when a salinity standard is controlling exports and the slope (m) of that standard is greater than 1.
+! CS3 Master Control (SalinityControl sheet): a station controls exports when total delta exports (EXP_TD_DELTA) equal the station's
+! maximum export (X_MAXEXPORT_DELTA) and its ANN slope/intercept are non-zero; carriage water = (1-m)/m, negative when m > 1.
+! The sheet only tests Jersey Point, Emmaton and Rock Slough (cols BM-BQ); Collinsville is not part of the sheet's negative carriage water test.
+! Negative Carriage Water for JP
 define NegativeCW_JP_CHECK {
-	case yes {condition JP_CHECK == 200 .and. JP_SLOPE > 1 + none_zero_threshold value EQ}
+	case yes {condition abs(EXP_TD_DELTA - JP_MAXEXPORT_DELTA) < abs_threshold .and. abs(JP_M) > 0.001 .and. abs(JP_B) > 0 .and. JP_M > 1 value EQ}
 	case no {condition always value GT}
 }
+! Negative Carriage Water for EM
 define NegativeCW_EM_CHECK {
-	case yes {condition EM_CHECK == 200 .and. EM_SLOPE > 1 + none_zero_threshold value EQ}
+	case yes {condition abs(EXP_TD_DELTA - EM_MAXEXPORT_DELTA) < abs_threshold .and. abs(EM_M) > 0.001 .and. abs(EM_B) > 0 .and. EM_M > 1 value EQ}
 	case no {condition always value GT}
 }
-define NegativeCW_CO_CHECK {
-	case yes {condition CO_CHECK == 200 .and. CO_SLOPE > 1 + none_zero_threshold value EQ}
-	case no {condition always value GT}
-}
+! Negative Carriage Water for RS (three RS standards; sheet tests the minimum of the three maximum exports)
 define NegativeCW_RS_CHECK {
-	case yes1 {condition abs(RS_MRDO_1 - TOT_DO_) < abs_threshold .and. RS_SLOPE_1 > 1 + none_zero_threshold value EQ}
-	case yes2 {condition abs(RS_MRDO_2 - TOT_DO_) < abs_threshold .and. RS_SLOPE_2 > 1 + none_zero_threshold value EQ}	
-	case yes3 {condition abs(RS_MRDO_3 - TOT_DO_) < abs_threshold .and. RS_SLOPE_3 > 1 + none_zero_threshold value EQ}	
+	case yes {
+		condition abs(min(RS_MAXEXPORT_1_DELTA, RS_MAXEXPORT_2_DELTA, RS_MAXEXPORT_3_DELTA) - EXP_TD_DELTA) < abs_threshold .and. ((abs(RS_M_1) > 0.001 .and. abs(RS_B_1) > 0) .or. (abs(RS_M_2) > 0.001 .and. abs(RS_B_2) > 0) .or. (abs(RS_M_3) > 0.001 .and. abs(RS_B_3) > 0)) .and. (RS_M_1 > 1 .or. RS_M_2 > 1 .or. RS_M_3 > 1)
+		value EQ
+	}
 	case no {condition always value GT}
 }
-! chech which timestep have Negative Carriage Water Condition 100 = no Negative Carriage Water, 200 = have Negative Carriage Water
-define NegativeCW_CHECK {value max(NegativeCW_JP_CHECK, NegativeCW_EM_CHECK, NegativeCW_CO_CHECK, NegativeCW_RS_CHECK)}
-! Negative carriage water Q
-/*define NegativeCW {
-	case yes {condition NegativeCW_CHECK == 200 value TOTAL_EXP - C400}
-	case no {condition always value 100}
-}*/
+! check which timestep have Negative Carriage Water Condition 100 = no Negative Carriage Water, 200 = have Negative Carriage Water
+define NegativeCW_CHECK {value max(NegativeCW_JP_CHECK, NegativeCW_EM_CHECK, NegativeCW_RS_CHECK)}
 
 /***********************EXP1 EXP2 **********************/
+! EXP2 = exports of unused stored water (Master Control COAVolume sheet: "Unused FS" / "Unused SS" terms C_CAA003_EXP2, C_DMC000_EXP2)
 ! Check if Banks pumped CVP UWFE water for SWP project
 define BANKS_EXP2_CHECK {
 	case yes {condition BANKS_EXP2 > abs_threshold value EQ}
@@ -56,14 +57,37 @@ define JONES_EXP2_CHECK {
 	case no {condition always value GT}
 }
 
-define CALAVERAS_FLOW {value C514-C417A}
-/************************* DSS OUTPUT **************************/ 
-!Negative Carriage Water
-define CALAVERAS_FLOW_   {alias CALAVERAS_FLOW    kind 'DTS-DELTA-OP-VALUE' units 'TAF'}
-define NegativeCW_CHECK_ { alias NegativeCW_CHECK kind 'DTS-DELTA-OP-STATUS'  units 'NONE' }
+
+/*********************************************************************************************
+ PLACEHOLDER - NOT ACTIVE. Commented out until confirmed with the supervisor.
+ SMSCG operations [CS3 Master Control, sheet 100TAF_SMSCG]. SMSCG is not checked in any other EPPT file.
+*********************************************************************************************/
+! Gate operation type: D1641 (SMSCG_OP1 = 0), PA (SMSCG_OP2 = 0 or 0.5), ITP (SMSCG_OP3 = 0 or 0.5)
+!define SMSCG_D1641 { case yes {condition SMSCG_OP1 == 0 value EQ} case no {condition always value GT} }
+!define SMSCG_PA    { case yes {condition SMSCG_OP2 == 0 .or. SMSCG_OP2 == 0.5 value EQ} case no {condition always value GT} }
+!define SMSCG_ITP   { case yes {condition SMSCG_OP3 == 0 .or. SMSCG_OP3 == 0.5 value EQ} case no {condition always value GT} }
+! SMSCG operated for delta outflow: Oroville release for DO > 0 and WYT flag >= 2
+!define SMSCG_OPERATED { case yes {condition SMSCG_ORO_REL_FOR_DO > 0 .and. SMSCG_WYTFLAG3 >= 2 value EQ} case no {condition always value GT} }
+! 100 TAF carryover use
+!define SPILL_SEPT        { case yes {condition month >= JUL .and. month <= SEP .and. ITP_ORO_SPILL > 0 value EQ} case no {condition always value GT} }
+!define SPILL_NEXT_WY     { case yes {condition (month < JUL .or. month > SEP) .and. ITP_ORO_SPILL > 0 value EQ} case no {condition always value GT} }
+!define CARRYOVER_DO      { case yes {condition RELEASE_ITP_CARRYOVER > 0 value EQ} case no {condition always value GT} }
+!define CARRYOVER_EXTRA   { case yes {condition REMAIN_ITP_CARRYOVER_ORO_REL > 0 value EQ} case no {condition always value GT} }
+! "Revert to SWP" (sheet col S) needs the previous-month ITP_CARRYOVER; define once that lookup is confirmed.
+
+/************************* DSS OUTPUT **************************/
+! One output per check calculated in this file (kind DTS-DELTA-OP-STATUS)
+define NegativeCW_JP_CHECK_ { alias NegativeCW_JP_CHECK kind 'DTS-DELTA-OP-STATUS' units 'NONE' }
+define NegativeCW_EM_CHECK_ { alias NegativeCW_EM_CHECK kind 'DTS-DELTA-OP-STATUS' units 'NONE' }
+define NegativeCW_RS_CHECK_ { alias NegativeCW_RS_CHECK kind 'DTS-DELTA-OP-STATUS' units 'NONE' }
+define NegativeCW_CHECK_ { alias NegativeCW_CHECK kind 'DTS-DELTA-OP-STATUS' units 'NONE' }
 define JONES_EXP2_CHECK_ { alias JONES_EXP2_CHECK kind 'DTS-DELTA-OP-STATUS' units 'NONE' }
 define BANKS_EXP2_CHECK_ { alias BANKS_EXP2_CHECK kind 'DTS-DELTA-OP-STATUS' units 'NONE' }
-
-
-
-
+!define SMSCG_D1641_ { alias SMSCG_D1641 kind 'DTS-DELTA-OP-STATUS' units 'NONE' }
+!define SMSCG_PA_    { alias SMSCG_PA    kind 'DTS-DELTA-OP-STATUS' units 'NONE' }
+!define SMSCG_ITP_   { alias SMSCG_ITP   kind 'DTS-DELTA-OP-STATUS' units 'NONE' }
+!define SMSCG_OPERATED_ { alias SMSCG_OPERATED kind 'DTS-DELTA-OP-STATUS' units 'NONE' }
+!define SPILL_SEPT_      { alias SPILL_SEPT      kind 'DTS-DELTA-OP-STATUS' units 'NONE' }
+!define SPILL_NEXT_WY_   { alias SPILL_NEXT_WY   kind 'DTS-DELTA-OP-STATUS' units 'NONE' }
+!define CARRYOVER_DO_    { alias CARRYOVER_DO    kind 'DTS-DELTA-OP-STATUS' units 'NONE' }
+!define CARRYOVER_EXTRA_ { alias CARRYOVER_EXTRA kind 'DTS-DELTA-OP-STATUS' units 'NONE' }
