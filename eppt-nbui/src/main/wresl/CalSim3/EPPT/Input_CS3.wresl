@@ -546,10 +546,7 @@ define MAXTRACYCALCDV	{timeseries 'MAXTRACYCALCDV' 	kind 'UNDEFINED' 			units 'C
 !   C_CAA003_SWP      SWP share of Banks for SWP health & safety (not all of C_CAA003)
 !   C_DMC000_EXP1_TD, C_CAA003_EXP1_TD   Jones / Banks exports for the Vernalis 1:1 rule
 !   EXP_TD_DELTA      Delta-cycle exports for the SJR I/E (RPA maximum) rule
-define TOTAL_EXP_A		{timeseries 'TOTAL_EXP_A' 		kind 'FLOW-DELIVERY' 		units 'CFS'  convert 'TAF'}
 define BANKS_EXP_SWP	{timeseries 'C_CAA003_SWP' 		kind 'FLOW-DELIVERY' 		units 'CFS'  convert 'TAF'}
-define JONES_EXP1_TD	{timeseries 'C_DMC000_EXP1_TD' 	kind 'FLOW-DELIVERY' 		units 'CFS'  convert 'TAF'}
-define BANKS_EXP1_TD	{timeseries 'C_CAA003_EXP1_TD' 	kind 'FLOW-DELIVERY' 		units 'CFS'  convert 'TAF'}
 define TOT_EXP_DELTA	{timeseries 'EXP_TD_DELTA' 		kind 'FLOW-DELIVERY' 		units 'CFS'  convert 'TAF'}
 
 ! Additional SOD Export Definitions (from Master Control SODExp)
