@@ -182,15 +182,9 @@ define DO_Needed_X2 {
 !OLD	case UNEXPECTED		{condition always														value UE}
 !OLD}
 define FX2_Check {
-<<<<<<< HEAD
-	case notAPPLICABLE      {condition (month <= AUG .AND. month >= DEC) value NA}
-	case atSTANDARD		{condition (WYT_SAC_ == 2 .OR. WYT_SAC_ == 1) .and. (month >= SEP .OR. month <= NOV) .and. TOT_DO_ - DO_Needed_X2 <= abs_threshold	value EQ}
-	case aboveSTANDARD	{condition (WYT_SAC_ == 2 .OR. WYT_SAC_ == 1) .and. (month >= SEP .OR. month <= NOV) .and. TOT_DO_ - DO_Needed_X2 > abs_threshold	value GT}
-=======
 	case notAPPLICABLE      {condition (month >= NOV .AND. month <= JUL) .OR. wyt_SAC > 2 value NA}
 	case atSTANDARD		{condition TOT_DO_DELTA_ - DO_Needed_X2 <= abs_threshold	value EQ}
 	case aboveSTANDARD	{condition TOT_DO_DELTA_ - DO_Needed_X2 > abs_threshold	value GT}
->>>>>>> origin/milestone2/dyates
 	case UNEXPECTED		{condition always														value UE}
 }
 
@@ -299,19 +293,12 @@ define OMR_Check14D {
 !OLD	case UNEXPECTED		{condition always														value UE}
 !OLD}
 define SJRIE_CHECK {
-<<<<<<< HEAD
-	case notAPPLICABLE  {condition month <= MAR .or. month >= JUN value NA}
-	case atSTANDARD		{condition abs(NMFS_MAXEXP - (EXP_TD_DELTA)) < abs_threshold	value EQ}
-	case aboveSTANDARD	{condition EXP_TD_DELTA - NMFS_MAXEXP > abs_threshold	        value GT}
-	case belowSTANDARD	{condition EXP_TD_DELTA - NMFS_MAXEXP < -1*abs_threshold	        value LT}
-=======
 ! Fixed: the 'no limit' flag (999999 cfs in the DV file) arrives as about 61,000 TAF after convert 'TAF'.
 !OLD	case notAPPLICABLE  {condition month <= MAR .or. month >= JUN value NA}
 	case notAPPLICABLE  {condition month <= MAR .or. month >= JUN .or. MAXEXP_RPA > 50000 value NA}
 	case atSTANDARD		{condition abs(MAXEXP_RPA - TOT_EXP_DELTA) < abs_threshold	value EQ}
 	case aboveSTANDARD	{condition TOT_EXP_DELTA - MAXEXP_RPA > abs_threshold	        value GT}
 	case belowSTANDARD	{condition TOT_EXP_DELTA - MAXEXP_RPA < -1*abs_threshold	        value LT}
->>>>>>> origin/milestone2/dyates
 	case UNEXPECTED		{condition always														value UE}
 }
 
@@ -328,18 +315,11 @@ define SJRIE_CHECK {
 ! Fixed: NMFS_MaxExpDCCdv is read with convert 'TAF', so the 999999 cfs "no limit" flag arrives as about 61,000 TAF
 ! and never equalled 999999; real limits are under about 220 TAF.
 define DCC_EXP_CHECK {
-<<<<<<< HEAD
-	case notAPPLICABLE  {condition NMFS_MaxExpDCCdv == 999999 value NA}
-	case atSTANDARD		{condition abs(NMFS_MaxExpDCCdv - (EXP_TD_DELTA)) < abs_threshold	value EQ}
-	case aboveSTANDARD	{condition EXP_TD_DELTA - NMFS_MaxExpDCCdv > abs_threshold	        value GT}
-	case belowSTANDARD	{condition EXP_TD_DELTA - NMFS_MaxExpDCCdv < abs_threshold	        value LT}
-=======
 !OLD	case notAPPLICABLE  {condition NMFS_MaxExpDCCdv == 999999 value NA}
 	case notAPPLICABLE  {condition NMFS_MaxExpDCCdv > 50000 value NA}
 	case atSTANDARD		{condition abs(NMFS_MaxExpDCCdv - (D418_TD + D419_TD)) < abs_threshold	value EQ}
 	case aboveSTANDARD	{condition D418_TD + D419_TD - NMFS_MaxExpDCCdv > abs_threshold	        value GT}
 	case belowSTANDARD	{condition D418_TD + D419_TD - NMFS_MaxExpDCCdv < -1*abs_threshold	        value LT}
->>>>>>> origin/milestone2/dyates
 	case UNEXPECTED		{condition always														value UE}
 }
 
@@ -400,13 +380,8 @@ define DO_Surplus_TRUE_ {value DO_Surplus_MIN_ - MRDO_Increase_ /*+ D168C_EXC_NT
 	
 !OLD}
 define Delta_Cndtn {
-<<<<<<< HEAD
-	case Balanced {condition C407-C407_ANN < abs_threshold value 100}
-	case Excess_Restriction {condition (C407-C407_ANN > abs_threshold) .and. (SJRIE_CHECK == 200 .or. SOD_EXP_OMR_ctrl == 200 .or. EI_CHECK== 200 .or. SOD_EXP_Vern_ctrl == 200) value EQ}
-=======
 	case Balanced {condition abs(C407_ANN_DELTA - C407_DELTA) < abs_threshold value 100}
-	case Excess_Restriction {condition (SJRIE_CHECK == 200 .or. SOD_EXP_OMR_ctrl == 200 .or. EI_CHECK== 200 .or. SOD_EXP_Vern_ctrl == 200) value EQ}
->>>>>>> origin/milestone2/dyates
+	case Excess_Restriction {condition (C407_DELTA - C407_DEC407_ANNLTA) > abs_threshold .and. (SJRIE_CHECK == 200 .or. SOD_EXP_OMR_ctrl == 200 .or. EI_CHECK== 200 .or. SOD_EXP_Vern_ctrl == 200) value EQ}
 	case Excess {condition always value 300}
 	
 }
