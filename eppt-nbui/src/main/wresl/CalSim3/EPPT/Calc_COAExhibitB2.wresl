@@ -163,6 +163,15 @@ define D8_NP8_ {timeseries 'D_WTPFOL_26S_PU1' kind 'DIVERSION' units 'CFS' conve
 ! Danube 9.3.1: diversion moved from STH004 to STH003
 define D8_NP9_ {timeseries 'D_STH003_24_NA3' kind 'DIVERSION' units 'CFS' convert 'TAF'}
 
+define D8_1_ {timeseries 'D_FOLSM_WTPRSV' kind 'DIVERSION' units 'CFS' convert 'TAF'} !Folsom Reservoir diversions
+define D8_2_ {timeseries 'D_FOLSM_WTPSJP' kind 'DIVERSION' units 'CFS' convert 'TAF'} !Folsom Reservoir diversions
+define D8_3_ {timeseries 'D_FOLSM_WTPFOL' kind 'DIVERSION' units 'CFS' convert 'TAF'} !Folsom Reservoir diversions
+define D8_4_ {timeseries 'D_FOLSM_WTPEDH' kind 'DIVERSION' units 'CFS' convert 'TAF'} !Folsom Reservoir diversions
+define D8_5_ {timeseries 'D_FOLSM_26S_PU3' kind 'DIVERSION' units 'CFS' convert 'TAF'} !Folsom Reservoir diversions
+define D8_6_ {timeseries 'D_FOLSM_26S_NU4' kind 'DIVERSION' units 'CFS' convert 'TAF'} !Folsom Reservoir diversions
+define D8_7_ {timeseries 'D_NTOMA_FSC003' kind 'DIVERSION' units 'CFS' convert 'TAF'} !Folsom Reservoir diversions
+
+define D8_NP_test {value D8_1_+D8_2_+D8_3_+D8_4_+D8_5_+D8_6_+D8_7_} !timeseries 'D8_NP' kind 'FLOW-DELIVERY' units 'CFS' convert 'TAF'} !Folsom Reservoir diversions
 define D8_NP_ {value D8_1_+D8_2_+D8_3_+D8_4_+D8_5_+D8_6_+D8_7_} !timeseries 'D8_NP' kind 'FLOW-DELIVERY' units 'CFS' convert 'TAF'} !Folsom Reservoir diversions
 
 define D9_NP1_ {value 0.46*D_WTPCOL_26S_PU2} !timeseries 'D9_NP' kind 'FLOW-DELIVERY' units 'CFS' convert 'TAF'} !Folsom South Canal diverions

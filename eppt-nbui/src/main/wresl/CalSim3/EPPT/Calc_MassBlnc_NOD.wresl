@@ -172,7 +172,7 @@ define D_FOLSM_WTPRSV   {alias D_FOLSM_WTPRSV kind 'DTS-NOD-MB-VALUE' units 'TAF
 define D_FOLSM_WTPSJP   {alias D_FOLSM_WTPSJP kind 'DTS-NOD-MB-VALUE' units 'TAF'}
 define D_FOLSM_WTPFOL   {alias D_FOLSM_WTPFOL kind 'DTS-NOD-MB-VALUE' units 'TAF'}
 define D_FOLSM_WTPEDH   {alias D_FOLSM_WTPEDH kind 'DTS-NOD-MB-VALUE' units 'TAF'}*/
-define D_WTPEDH_ELDID_NU3_   {alias D_WTPEDH_ELDID_NU3 kind 'DTS-NOD-MB-VALUE' units 'TAF'}
+define D_WTPEDH_EIDEH_   {alias D_WTPEDH_EIDEH kind 'DTS-NOD-MB-VALUE' units 'TAF'}
 define D_NTOMA_FSC003_   {alias D_NTOMA_FSC003 kind 'DTS-NOD-MB-VALUE' units 'TAF'}
 /*define D_AMR017_WTPBJM  {alias D_AMR017_WTPBJM kind 'DTS-NOD-MB-VALUE' units 'TAF'}
 define D_AMR007_WTPFBN  {alias D_AMR007_WTPFBN kind 'DTS-NOD-MB-VALUE' units 'TAF'}
@@ -417,7 +417,7 @@ define CT_Nicolaus  {timeseries 'CT_Nicolaus' kind 'CLOSURE-TERM' units 'CFS' co
 !OLD 			CT_Oroville+CT_Nicolaus-C_FTR003}
 ! Danube 9.3.1: matches the boundary of Danube's Oroville, Thermalito and lower Feather nodes. R_MNRRH_FTR072 -> C_KRT000 (Kelly Ridge return into FTR072);
 ! added -D_FTR074_CULOS (FTR074, Oroville inflow node) and -C_YUB002_LYRA (FTR028, Yuba Accord transfer, as in continuityFTR028).
-define Feather_bal {value I_OROVL-D_OROVL_13_NU1-D_THRMF_11_NU1-D_THRMF_12_NU1-D_THRMA_WEC000-D_THRMA_JBC000-D_THRMA_RVC000-
+define Feather_bal {value I_OROVL-D_OROVL_13_NA-D_THRMF_11_NU1-D_THRMF_12_NU1-D_THRMA_WEC000-D_THRMA_JBC000-D_THRMA_RVC000-
 			D_FTR059_12_SA-D_FTR045_15N_SA-D_FTR039_SEC009-D_FTR031_WTPCYC-D_FTR028_15S_SA-D_FTR021_16_PA-
 			D_FTR021_16_SA-D_FTR018_16_SA-D_FTR018_15S_SA-D_FTR014_16_SA-D_FTR008_16_SA-D_FTR003_17S_SA-D_FTR003_22_SA2+
 			C_SFF002+C_NFF008+C_HON004+C_YUB002+C_BRR004+SR_15N_JCK002+SR_15S_FTR012+SR_15N_FTR029+SR_11_FTR059+

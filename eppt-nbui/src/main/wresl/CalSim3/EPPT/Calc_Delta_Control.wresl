@@ -381,7 +381,7 @@ define DO_Surplus_TRUE_ {value DO_Surplus_MIN_ - MRDO_Increase_ /*+ D168C_EXC_NT
 !OLD}
 define Delta_Cndtn {
 	case Balanced {condition abs(C407_ANN_DELTA - C407_DELTA) < abs_threshold value 100}
-	case Excess_Restriction {condition (C407_DELTA - C407_DEC407_ANNLTA) > abs_threshold .and. (SJRIE_CHECK == 200 .or. SOD_EXP_OMR_ctrl == 200 .or. EI_CHECK== 200 .or. SOD_EXP_Vern_ctrl == 200) value EQ}
+	case Excess_Restriction {condition (C407_DELTA - C407_ANN_DELTA) > abs_threshold .and. (SJRIE_CHECK == 200 .or. SOD_EXP_OMR_ctrl == 200 .or. EI_CHECK== 200 .or. SOD_EXP_Vern_ctrl == 200) value EQ}
 	case Excess {condition always value 300}
 	
 }
