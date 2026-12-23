@@ -173,7 +173,10 @@ define SAC_HAMILTONCITY_FLOW_MIN2 { value max (SAC_HAMILTONCITY_FLOW_MIN2_1 , SA
 !OLD define SAC_HAMILTONCITY_FLOW_MIN1_DAILY { timeseries 'C_SAC201_MIF_DAILY' kind 'FLOW-MIN-INSTREAM' units 'CFS' convert 'TAF' }
 !OLD define SAC_HAMILTONCITY_FLOW_MIN2_DAILY { timeseries 'flow_adj_hc' kind 'FLOW' units 'CFS' convert 'TAF' }
 !OLD define SAC_HAMILTONCITY_FLOW_MIN { value max(SAC_HAMILTONCITY_FLOW_MIN1, SAC_HAMILTONCITY_FLOW_MIN2) + max(SAC_HAMILTONCITY_FLOW_MIN1_DAILY, SAC_HAMILTONCITY_FLOW_MIN2_DAILY) }
-define SAC_HAMILTONCITY_FLOW_MIN { value max(SAC_HAMILTONCITY_FLOW_MIN1, SAC_HAMILTONCITY_FLOW_MIN2) }
+! Step 9 (1.5.3 Yukon): the model sets the Hamilton City minimum to zero (setnodminflows.wresl); taken from Nicole's milestone2/nosorio.
+! The previous line gave a minimum of up to about 246 TAF and flagged 31 months in CC95.
+!OLD define SAC_HAMILTONCITY_FLOW_MIN { value max(SAC_HAMILTONCITY_FLOW_MIN1, SAC_HAMILTONCITY_FLOW_MIN2) }
+define SAC_HAMILTONCITY_FLOW_MIN { value 0. } ! Defined zero in setnodminflows.wresl NSO 12/8/2026
 
 ! Wilkins Slough compliance moved from C_SAC097 to C_SAC120 in CalSim3 (model change 5/6/2021).
 !OLD define SAC_WILKINSSLOUGH_FLOW { timeseries 'C_SAC097' kind 'CHANNEL' units 'CFS' convert 'TAF' }
