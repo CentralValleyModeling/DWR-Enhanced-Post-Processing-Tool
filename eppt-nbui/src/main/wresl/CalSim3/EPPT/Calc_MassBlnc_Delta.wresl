@@ -77,7 +77,9 @@ define STREAM_GAIN {value SG417_SAC000_71+SG415_SAC007_71+SG414_SAC011_71+SG413_
 define FRENCH_CMP_SL {timeseries 'C_FCS006' kind 'CHANNEL' units 'CFS' convert 'TAF'}
 define DELTA_OUT {value NDOI_ADD+NDOI_MIN}
 define CITY_STOCK { timeseries 'D_SJR028_WTPDWS' kind 'DIVERSION' units 'CFS' convert 'TAF'}
-define CCWD { timeseries 'D_CCC019_CCWD' kind 'diversion' units 'CFS' convert 'TAF'}
+!OLD define CCWD { timeseries 'C_CCC007' kind 'CHANNEL' units 'CFS' convert 'TAF'}
+! Danube 9.3.1: all CCWD Delta intakes: D408 = D408_OR + D408_VC + D408_RS
+define CCWD {timeseries 'D408' kind 'FLOW-DELIVERY' units 'CFS' convert 'TAF'}
 define NET_DICU { timeseries 'NET_DICU' kind 'DICU_FLOW' units 'CFS' convert 'TAF'}
 define ANTIOCH { timeseries 'D_SJR006_ANTOC' kind 'DIVERSION' units 'CFS' convert 'TAF'}
 define MINFLOW_BYPASS {timeseries 'C_CSL005_MIF' kind 'FLOW-MIN-INSTREAM' units 'CFS' convert 'TAF'}  
@@ -141,15 +143,55 @@ define ANTIOCH_ { alias ANTIOCH kind 'DTS-DELTA-MB-VALUE' units 'TAF'}
 define MINFLOW_BYPASS_ {alias MINFLOW_BYPASS kind 'DTS-NODMIF-VALUE' units 'TAF'}  
 define MINFLOW_SAC_RVR_HOOD_ {alias MINFLOW_SAC_RVR_HOOD kind 'DTS-NODMIF-VALUE' units 'TAF'}
 
+! Danube 9.3.1: in-Delta accretions and depletions (Danube's own arcs, in place of the single NET_DICU series),
+! plus Delta inflows and outflows that Danube has at its Delta nodes and the old balance did not.
+define DA_MOK_MOK004_DV {timeseries 'DA_MOK_MOK004_DV' kind 'DELTA-ACCRETION' units 'CFS' convert 'TAF'}
+define DA_OMR_OMR027_DV {timeseries 'DA_OMR_OMR027_DV' kind 'DELTA-ACCRETION' units 'CFS' convert 'TAF'}
+define DA_SACS_SAC017_DV {timeseries 'DA_SACS_SAC017_DV' kind 'DELTA-ACCRETION' units 'CFS' convert 'TAF'}
+define DA_SACW_SAC000_DV {timeseries 'DA_SACW_SAC000_DV' kind 'DELTA-ACCRETION' units 'CFS' convert 'TAF'}
+define DA_SJRE_SJR026_DV {timeseries 'DA_SJRE_SJR026_DV' kind 'DELTA-ACCRETION' units 'CFS' convert 'TAF'}
+define DA_SJRW_SJR013_DV {timeseries 'DA_SJRW_SJR013_DV' kind 'DELTA-ACCRETION' units 'CFS' convert 'TAF'}
+define DD_MOK004_MOK {timeseries 'DD_MOK004_MOK' kind 'DIVERSION' units 'CFS' convert 'TAF'}
+define DD_OMR027_OMR {timeseries 'DD_OMR027_OMR' kind 'DIVERSION' units 'CFS' convert 'TAF'}
+define DD_SJR013_SJRW {timeseries 'DD_SJR013_SJRW' kind 'DIVERSION' units 'CFS' convert 'TAF'}
+define DD_SJR026_SJRE {timeseries 'DD_SJR026_SJRE' kind 'DIVERSION' units 'CFS' convert 'TAF'}
+define R_50_PA2_OMR027 {timeseries 'R_50_PA2_OMR027' kind 'RETURN-FLOW' units 'CFS' convert 'TAF'}
+define C_ISF001_OMR027 {timeseries 'C_ISF001_OMR027' kind 'CHANNEL' units 'CFS' convert 'TAF'}
+define D_ISF001_OMR024 {timeseries 'D_ISF001_OMR024' kind 'DIVERSION' units 'CFS' convert 'TAF'}
+define TD_MOK014_197 {timeseries 'TD_MOK014_197' kind 'DRAIN-GW' units 'CFS' convert 'TAF'}
+define TD_OMR039_202 {timeseries 'TD_OMR039_202' kind 'DRAIN-GW' units 'CFS' convert 'TAF'}
+define TD_SJR038_167 {timeseries 'TD_SJR038_167' kind 'DRAIN-GW' units 'CFS' convert 'TAF'}
+define TD_SJR043_159 {timeseries 'TD_SJR043_159' kind 'DRAIN-GW' units 'CFS' convert 'TAF'}
+define TD_SJR043_168 {timeseries 'TD_SJR043_168' kind 'DRAIN-GW' units 'CFS' convert 'TAF'}
+define TD_SJR053_157 {timeseries 'TD_SJR053_157' kind 'DRAIN-GW' units 'CFS' convert 'TAF'}
+define D_OMR027_SJRRRECAP {timeseries 'D_OMR027_SJRRRECAP' kind 'DIVERSION' units 'CFS' convert 'TAF'}
+define D_CAA002_50_PA2 {timeseries 'D_CAA002_50_PA2' kind 'DIVERSION' units 'CFS' convert 'TAF'}
+define D_SJR022_SJRRNORECAP {timeseries 'D_SJR022_SJRRNORECAP' kind 'DIVERSION' units 'CFS' convert 'TAF'}
+define D_OMR028_SRSC {timeseries 'D_OMR028_SRSC' kind 'DIVERSION' units 'CFS' convert 'TAF'}
+define SG201_SJR013_31_DB {timeseries 'SG201_SJR013_31' kind 'RIVER-SEEPAGE' units 'CFS' convert 'TAF'}
+define DELTA_ACCR {value DA_MOK_MOK004_DV+DA_OMR_OMR027_DV+DA_SACS_SAC017_DV+DA_SACW_SAC000_DV+DA_SJRE_SJR026_DV+DA_SJRW_SJR013_DV}
+define DELTA_DEPL {value DD_MOK004_MOK+DD_OMR027_OMR+DD_SJR013_SJRW+DD_SJR026_SJRE+DD_SAC017_SACS+DD_SAC000_SACW}
+define DELTA_OTHER_IN {value R_50_PA2_OMR027+C_ISF001_OMR027+D_ISF001_OMR024+TD_MOK014_197+TD_OMR039_202+TD_SJR038_167+TD_SJR043_159+TD_SJR043_168+TD_SJR053_157+SG201_SJR013_31_DB}
+define DELTA_OTHER_OUT {value D_OMR027_SJRRRECAP+D_CAA002_50_PA2+D_SJR022_SJRRNORECAP+D_OMR028_SRSC}
+define DELTA_ACCR_ {alias DELTA_ACCR kind 'DTS-DELTA-MB-VALUE' units 'TAF'}
+define DELTA_DEPL_ {alias DELTA_DEPL kind 'DTS-DELTA-MB-VALUE' units 'TAF'}
+define DELTA_OTHER_IN_ {alias DELTA_OTHER_IN kind 'DTS-DELTA-MB-VALUE' units 'TAF'}
+define DELTA_OTHER_OUT_ {alias DELTA_OTHER_OUT kind 'DTS-DELTA-MB-VALUE' units 'TAF'}
+
 !************************************** Delta Inflow **************************************
 							
+!OLD define DELTA_INFLOW {value SAC_RVR_HOOD+CACHE_SL/*+YOLO_BYPASS*/+MOKELUM_RVR+SAN_JOAQ_RVR+MARS_CRK+CALAVERAS_RVR+
+!OLD 		     DELTA_RTRN_FLOW+SURF_RO+LV_REL+LV_TRSF+RVR_SEEP+STREAM_GAIN+FRENCH_CMP_SL}
+! Danube 9.3.1: LV_TRSF (D_LOSVQ_TRNSF) removed, it is not a Delta inflow in Danube; added Delta accretions and other inflows.
 define DELTA_INFLOW {value SAC_RVR_HOOD+CACHE_SL/*+YOLO_BYPASS*/+MOKELUM_RVR+SAN_JOAQ_RVR+MARS_CRK+CALAVERAS_RVR+
-		     DELTA_RTRN_FLOW+SURF_RO+LV_REL+LV_TRSF+RVR_SEEP+STREAM_GAIN+FRENCH_CMP_SL}
+		     DELTA_RTRN_FLOW+SURF_RO+LV_REL+RVR_SEEP+STREAM_GAIN+FRENCH_CMP_SL+DELTA_ACCR+DELTA_OTHER_IN}
 
 define DELTA_INFLOW_ {alias DELTA_INFLOW kind 'DTS-DELTA-MB-VALUE' units 'TAF'}
 
 !************************************** Delta Outflow **************************************		
-define DELTA_OUTFLOW {value DELTA_OUT + BANKS_EXP+JONES_EXP+CITY_STOCK+CCWD+NET_DICU+ANTIOCH}
+!OLD define DELTA_OUTFLOW {value DELTA_OUT + BANKS_EXP+JONES_EXP+CITY_STOCK+CCWD+NET_DICU+ANTIOCH}
+! Danube 9.3.1: NET_DICU replaced by Danube's in-Delta depletion arcs; added SJR Restoration recapture, Byron-Bethany (50_PA2) and other Delta outflows.
+define DELTA_OUTFLOW {value DELTA_OUT + BANKS_EXP+JONES_EXP+CITY_STOCK+CCWD+DELTA_DEPL+ANTIOCH+DELTA_OTHER_OUT}
 
 define DELTA_OUTFLOW_ {alias DELTA_OUTFLOW kind 'DTS-DELTA-MB-VALUE' units 'TAF'}
 

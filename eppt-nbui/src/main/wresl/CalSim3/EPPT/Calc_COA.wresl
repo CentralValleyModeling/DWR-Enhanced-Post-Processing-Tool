@@ -561,66 +561,92 @@ define exc_res_swp_share_2018 {
 /********************* COA SHARING RATIOS **********************/
 define BAL_CVP_IBU_SHARE_CHECK {
 	case notAPPLICABLE	{condition IBU_TOT_CHECK_PP == NA										value NA}
-	case atSTANDARD		{condition abs(IBU_Ratio_CVP - IBU_Ratio_CVP_2018)	<= abs_threshold	value EQ}
-	case aboveSTANDARD	{condition (IBU_Ratio_CVP - IBU_Ratio_CVP_2018)	> abs_threshold			value GT}
-	case belowSTANDARD	{condition (IBU_Ratio_CVP - IBU_Ratio_CVP_2018)	< -1*abs_threshold		value LT}
+!OLD	case atSTANDARD		{condition abs(IBU_Ratio_CVP - IBU_Ratio_CVP_2018)	<= abs_threshold	value EQ}
+	case atSTANDARD		{condition abs(IBU_Ratio_CVP - IBU_Ratio_CVP_2018)	<= percentage_threshold	value EQ}
+!OLD	case aboveSTANDARD	{condition (IBU_Ratio_CVP - IBU_Ratio_CVP_2018)	> abs_threshold			value GT}
+	case aboveSTANDARD	{condition (IBU_Ratio_CVP - IBU_Ratio_CVP_2018)	> percentage_threshold			value GT}
+!OLD	case belowSTANDARD	{condition (IBU_Ratio_CVP - IBU_Ratio_CVP_2018)	< -1*abs_threshold		value LT}
+	case belowSTANDARD	{condition (IBU_Ratio_CVP - IBU_Ratio_CVP_2018)	< -1*percentage_threshold		value LT}
 	case UNEXPECTED    	{condition always														value UE}
 }
 
 define BAL_SWP_IBU_SHARE_CHECK {
-	case notAPPLICABLE	{condition IBU_TOT_CHECK_PP == EQ										value NA}
-	case atSTANDARD		{condition abs(IBU_Ratio_SWP - IBU_Ratio_SWP_2018)	<= abs_threshold	value EQ}
-	case aboveSTANDARD	{condition (IBU_Ratio_SWP - IBU_Ratio_SWP_2018)	> abs_threshold			value GT}
-	case belowSTANDARD	{condition (IBU_Ratio_SWP - IBU_Ratio_SWP_2018)	< -1*abs_threshold		value LT}
+!OLD	case notAPPLICABLE	{condition IBU_TOT_CHECK_PP == EQ										value NA}
+	case notAPPLICABLE	{condition IBU_TOT_CHECK_PP == NA										value NA}
+!OLD	case atSTANDARD		{condition abs(IBU_Ratio_SWP - IBU_Ratio_SWP_2018)	<= abs_threshold	value EQ}
+	case atSTANDARD		{condition abs(IBU_Ratio_SWP - IBU_Ratio_SWP_2018)	<= percentage_threshold	value EQ}
+!OLD	case aboveSTANDARD	{condition (IBU_Ratio_SWP - IBU_Ratio_SWP_2018)	> abs_threshold			value GT}
+	case aboveSTANDARD	{condition (IBU_Ratio_SWP - IBU_Ratio_SWP_2018)	> percentage_threshold			value GT}
+!OLD	case belowSTANDARD	{condition (IBU_Ratio_SWP - IBU_Ratio_SWP_2018)	< -1*abs_threshold		value LT}
+	case belowSTANDARD	{condition (IBU_Ratio_SWP - IBU_Ratio_SWP_2018)	< -1*percentage_threshold		value LT}
 	case UNEXPECTED    	{condition always														value UE}
 }
 
 define BAL_CVP_UWFE_SHARE_CHECK {
 	case notAPPLICABLE	{condition UWFE_TOT_CHECK_PP == NA											value NA}
-	case atSTANDARD		{condition abs(UWFE_Ratio_CVP - UWFE_Ratio_CVP_2018)	<= abs_threshold	value EQ}
-	case aboveSTANDARD	{condition (UWFE_Ratio_CVP - UWFE_Ratio_CVP_2018)	> abs_threshold			value GT}
-	case belowSTANDARD	{condition (UWFE_Ratio_CVP - UWFE_Ratio_CVP_2018)	< -1*abs_threshold		value LT}
+!OLD	case atSTANDARD		{condition abs(UWFE_Ratio_CVP - UWFE_Ratio_CVP_2018)	<= abs_threshold	value EQ}
+	case atSTANDARD		{condition abs(UWFE_Ratio_CVP - UWFE_Ratio_CVP_2018)	<= percentage_threshold	value EQ}
+!OLD	case aboveSTANDARD	{condition (UWFE_Ratio_CVP - UWFE_Ratio_CVP_2018)	> abs_threshold			value GT}
+	case aboveSTANDARD	{condition (UWFE_Ratio_CVP - UWFE_Ratio_CVP_2018)	> percentage_threshold			value GT}
+!OLD	case belowSTANDARD	{condition (UWFE_Ratio_CVP - UWFE_Ratio_CVP_2018)	< -1*abs_threshold		value LT}
+	case belowSTANDARD	{condition (UWFE_Ratio_CVP - UWFE_Ratio_CVP_2018)	< -1*percentage_threshold		value LT}
 	case UNEXPECTED    	{condition always															value UE}
 }
 
 define BAL_SWP_UWFE_SHARE_CHECK {
-	case notAPPLICABLE	{condition UWFE_TOT_CHECK_PP == EQ											value NA}
-	case atSTANDARD		{condition abs(UWFE_Ratio_SWP - UWFE_Ratio_SWP_2018)	<= abs_threshold	value EQ}
-	case aboveSTANDARD	{condition (UWFE_Ratio_SWP - UWFE_Ratio_SWP_2018)	> abs_threshold			value GT}
-	case belowSTANDARD	{condition (UWFE_Ratio_SWP - UWFE_Ratio_SWP_2018)	< -1*abs_threshold		value LT}
+!OLD	case notAPPLICABLE	{condition UWFE_TOT_CHECK_PP == EQ											value NA}
+	case notAPPLICABLE	{condition UWFE_TOT_CHECK_PP == NA											value NA}
+!OLD	case atSTANDARD		{condition abs(UWFE_Ratio_SWP - UWFE_Ratio_SWP_2018)	<= abs_threshold	value EQ}
+	case atSTANDARD		{condition abs(UWFE_Ratio_SWP - UWFE_Ratio_SWP_2018)	<= percentage_threshold	value EQ}
+!OLD	case aboveSTANDARD	{condition (UWFE_Ratio_SWP - UWFE_Ratio_SWP_2018)	> abs_threshold			value GT}
+	case aboveSTANDARD	{condition (UWFE_Ratio_SWP - UWFE_Ratio_SWP_2018)	> percentage_threshold			value GT}
+!OLD	case belowSTANDARD	{condition (UWFE_Ratio_SWP - UWFE_Ratio_SWP_2018)	< -1*abs_threshold		value LT}
+	case belowSTANDARD	{condition (UWFE_Ratio_SWP - UWFE_Ratio_SWP_2018)	< -1*percentage_threshold		value LT}
 	case UNEXPECTED    	{condition always															value UE}
 }
 
 /*************** EXPORT CAPACITY SHARING RATIOS ****************/
 define BAL_CVP_EXP_SHARE_CHECK {
 	case notAPPLICABLE	{condition delta_cndtn_bal == NA .or. Exp_Res_Month == NA .or. Exp_Cap_HandS_Res_Month == EQ	value NA}
-	case atSTANDARD		{condition abs(bal_res_cvp_share - bal_res_cvp_share_2018)	<= abs_threshold					value EQ}
-	case aboveSTANDARD	{condition (bal_res_cvp_share - bal_res_cvp_share_2018)	> abs_threshold							value GT}
-	case belowSTANDARD	{condition (bal_res_cvp_share - bal_res_cvp_share_2018)	< -1*abs_threshold						value LT}
+!OLD	case atSTANDARD		{condition abs(bal_res_cvp_share - bal_res_cvp_share_2018)	<= abs_threshold					value EQ}
+	case atSTANDARD		{condition abs(bal_res_cvp_share - bal_res_cvp_share_2018)	<= percentage_threshold					value EQ}
+!OLD	case aboveSTANDARD	{condition (bal_res_cvp_share - bal_res_cvp_share_2018)	> abs_threshold							value GT}
+	case aboveSTANDARD	{condition (bal_res_cvp_share - bal_res_cvp_share_2018)	> percentage_threshold							value GT}
+!OLD	case belowSTANDARD	{condition (bal_res_cvp_share - bal_res_cvp_share_2018)	< -1*abs_threshold						value LT}
+	case belowSTANDARD	{condition (bal_res_cvp_share - bal_res_cvp_share_2018)	< -1*percentage_threshold						value LT}
 	case UNEXPECTED    	{condition always																				value UE}
 }
 
 define BAL_SWP_EXP_SHARE_CHECK {
 	case notAPPLICABLE	{condition delta_cndtn_bal == NA .or. Exp_Res_Month == NA .or. Exp_Cap_HandS_Res_Month == EQ	value NA}
-	case atSTANDARD		{condition abs(bal_res_swp_share - bal_res_swp_share_2018)	<= abs_threshold					value EQ}
-	case aboveSTANDARD	{condition (bal_res_swp_share - bal_res_swp_share_2018)	> abs_threshold							value GT}
-	case belowSTANDARD	{condition (bal_res_swp_share - bal_res_swp_share_2018)	< -1*abs_threshold						value LT}
+!OLD	case atSTANDARD		{condition abs(bal_res_swp_share - bal_res_swp_share_2018)	<= abs_threshold					value EQ}
+	case atSTANDARD		{condition abs(bal_res_swp_share - bal_res_swp_share_2018)	<= percentage_threshold					value EQ}
+!OLD	case aboveSTANDARD	{condition (bal_res_swp_share - bal_res_swp_share_2018)	> abs_threshold							value GT}
+	case aboveSTANDARD	{condition (bal_res_swp_share - bal_res_swp_share_2018)	> percentage_threshold							value GT}
+!OLD	case belowSTANDARD	{condition (bal_res_swp_share - bal_res_swp_share_2018)	< -1*abs_threshold						value LT}
+	case belowSTANDARD	{condition (bal_res_swp_share - bal_res_swp_share_2018)	< -1*percentage_threshold						value LT}
 	case UNEXPECTED    	{condition always																				value UE}
 }
 
 define EXC_CVP_EXP_SHARE_CHECK {
 	case notAPPLICABLE	{condition delta_cndtn_bal == EQ .or. Exp_Res_Month == NA .or. Exp_Cap_HandS_Res_Month == EQ	value NA}
-	case atSTANDARD		{condition abs(exc_res_cvp_share - exc_res_cvp_share_2018)	<= abs_threshold					value EQ}
-	case aboveSTANDARD	{condition (exc_res_cvp_share - exc_res_cvp_share_2018)	> abs_threshold							value GT}
-	case belowSTANDARD	{condition (exc_res_cvp_share - exc_res_cvp_share_2018)	< -1*abs_threshold						value LT}
+!OLD	case atSTANDARD		{condition abs(exc_res_cvp_share - exc_res_cvp_share_2018)	<= abs_threshold					value EQ}
+	case atSTANDARD		{condition abs(exc_res_cvp_share - exc_res_cvp_share_2018)	<= percentage_threshold					value EQ}
+!OLD	case aboveSTANDARD	{condition (exc_res_cvp_share - exc_res_cvp_share_2018)	> abs_threshold							value GT}
+	case aboveSTANDARD	{condition (exc_res_cvp_share - exc_res_cvp_share_2018)	> percentage_threshold							value GT}
+!OLD	case belowSTANDARD	{condition (exc_res_cvp_share - exc_res_cvp_share_2018)	< -1*abs_threshold						value LT}
+	case belowSTANDARD	{condition (exc_res_cvp_share - exc_res_cvp_share_2018)	< -1*percentage_threshold						value LT}
 	case UNEXPECTED    	{condition always																				value UE}
 }
 
 define EXC_SWP_EXP_SHARE_CHECK {
 	case notAPPLICABLE	{condition delta_cndtn_bal == EQ .or. Exp_Res_Month == NA .or. Exp_Cap_HandS_Res_Month == EQ	value NA}
-	case atSTANDARD		{condition abs(exc_res_swp_share - exc_res_swp_share_2018)	<= abs_threshold					value EQ}
-	case aboveSTANDARD	{condition (exc_res_swp_share - exc_res_swp_share_2018)	> abs_threshold							value GT}
-	case belowSTANDARD	{condition (exc_res_swp_share - exc_res_swp_share_2018)	< -1*abs_threshold						value LT}
+!OLD	case atSTANDARD		{condition abs(exc_res_swp_share - exc_res_swp_share_2018)	<= abs_threshold					value EQ}
+	case atSTANDARD		{condition abs(exc_res_swp_share - exc_res_swp_share_2018)	<= percentage_threshold					value EQ}
+!OLD	case aboveSTANDARD	{condition (exc_res_swp_share - exc_res_swp_share_2018)	> abs_threshold							value GT}
+	case aboveSTANDARD	{condition (exc_res_swp_share - exc_res_swp_share_2018)	> percentage_threshold							value GT}
+!OLD	case belowSTANDARD	{condition (exc_res_swp_share - exc_res_swp_share_2018)	< -1*abs_threshold						value LT}
+	case belowSTANDARD	{condition (exc_res_swp_share - exc_res_swp_share_2018)	< -1*percentage_threshold						value LT}
 	case UNEXPECTED    	{condition always																				value UE}
 }
 
