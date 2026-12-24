@@ -45,7 +45,7 @@ define MRDO_WQ_ {value max(JP_MRDO_DELTA, EM_MRDO_DELTA, RS_MRDO_1_DELTA, RS_MRD
 
 ! check if WQ (Salinity ANN) is in control
 define JP_CHECK {
-    case atSTANDARD     {condition abs(JP_MRDO_DELTA - TOT_DO_) < abs_threshold .and. abs(JP_M) > 0.001 .and. abs(JP_B) > 0 value EQ}
+    case atSTANDARD     {condition abs(JP_MRDO_DELTA - TOT_DO_) < abs_threshold .and. (abs(JP_M) > 0.001 .and. abs(JP_B) > 0) value EQ}
     case aboveSTANDARD  {condition TOT_DO_ - JP_MRDO_DELTA > abs_threshold                                                 value GT}
     case belowSTANDARD  {condition TOT_DO_ - JP_MRDO_DELTA < -1*abs_threshold                                              value LT}
     case UNEXPECTED     {condition always                                                                                  value UE}
@@ -54,7 +54,7 @@ define JP_CHECK {
 ! Changed for CalSim3 (9.3.1 Danube) to match the Master Control Spreadsheet (MRDO sheet, EM column).
 ! Two-sided test on Delta-cycle values; not applicable when the station's ANN relationship is off.
 define EM_CHECK {
-    case atSTANDARD     {condition abs(EM_MRDO_DELTA - TOT_DO_) < abs_threshold .and. abs(EM_M) > 0.001 .and. abs(EM_B) > 0 value EQ}
+    case atSTANDARD     {condition abs(EM_MRDO_DELTA - TOT_DO_) < abs_threshold .and. (abs(EM_M) > 0.001 .and. abs(EM_B) > 0) value EQ}
     case aboveSTANDARD  {condition TOT_DO_ - EM_MRDO_DELTA > abs_threshold                                                 value GT}
     case belowSTANDARD  {condition TOT_DO_ - EM_MRDO_DELTA < -1*abs_threshold                                              value LT}
     case UNEXPECTED     {condition always                                                                                  value UE}
@@ -72,7 +72,7 @@ define RS_CHECK {
 ! Changed for CalSim3 (9.3.1 Danube) to match the Master Control Spreadsheet (MRDO sheet, CO column).
 ! Two-sided test on Delta-cycle values; not applicable when the station's ANN relationship is off.
 define CO_CHECK {
-    case atSTANDARD     {condition abs(CO_MRDO_DELTA - TOT_DO_) < abs_threshold .and. abs(CO_M) > 0.001 .and. abs(CO_B) > 0 value EQ}
+    case atSTANDARD     {condition abs(CO_MRDO_DELTA - TOT_DO_) < abs_threshold .and. (abs(CO_M) > 0.001 .and. abs(CO_B) > 0) value EQ}
     case aboveSTANDARD  {condition TOT_DO_ - CO_MRDO_DELTA > abs_threshold                                                 value GT}
     case belowSTANDARD  {condition TOT_DO_ - CO_MRDO_DELTA < -1*abs_threshold                                              value LT}
     case UNEXPECTED     {condition always                                                                                  value UE}

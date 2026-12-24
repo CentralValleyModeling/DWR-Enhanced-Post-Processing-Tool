@@ -20,10 +20,12 @@ define Neg_FLT {alias Neg_Flt_Max kind 'DTS-EPPT-DEF' units 'NONE'}
 
 /******************** CONTROLS THRESHOLDS **********************/
 !Threshold value for comparing TAF values
-define abs_threshold {
+define abs_threshold_cfs {
 	select IValue
 	from UserInit
 	where index=2.1}
+
+define abs_threshold {value abs_threshold_cfs * CFS_TAF}
 
 !Threshold value for comparing ???????????
 define none_zero_threshold {
