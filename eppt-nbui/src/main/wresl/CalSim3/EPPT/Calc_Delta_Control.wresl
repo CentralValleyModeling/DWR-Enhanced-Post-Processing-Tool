@@ -5,7 +5,9 @@
 ********************* REVIEW HISTORY****************************
 Yuxiang Feng	| DWR	|	02/09/2019	|	Setup initial file
 Shankar 	    | MBK	|	01/13/2020	|	Reformatted/ standardized logic statements
-
+Jamel Lehyan	| DWR	|   12/18/2026  |   v2: restored QWEST, DCC days, OMR_ALLOWED_ and OMR_Check14D with CS3 terms; true delta surplus rebuilt from the Master Control
+                                        TrueDeltaSurplus sheet (DO_Surplus_* terms on the WHEELJPOD cycle); output aliases moved here from the input file;
+                                        X2 location kept commented out as in the original
 /***************************************************************
 
 /****************************** INPUTS FOR **********************************/
@@ -187,8 +189,8 @@ define QWEST_Check {
 !OLD define DO_Surplus_EI_ {value (EIEXPCTRL - JONES - BANKS)/(EXPRATIO+0.0001)} !SURPLUS WITH RESPECT TO EI RATIO
 ! Changed for CalSim3 (9.3.1 Danube) to match the Master Control Spreadsheet (SODExp sheet, E/I).
 ! Total exports TOTAL_EXP_A, as in Calc_SOD_EXP.wresl.
-define DO_Surplus_EI_ {value EXPRATIO*DELTAINFLOW_NDOI_JPOD - (EXPORTACTUALIF_JPOD + EXPORTACTUALTD_JPOD)}
-define EI_Check_DO_Method {
+define DO_Surplus_EI_ {value EXPRATIO*DELTAINFLOW_NDOI_JPOD - (EXPORTACTUALIF_JPOD + EXPORTACTUALTD_JPOD)} ! Moved further up, NOsorio 12/24/2026
+define EI_Check_DO_Method { ! Compare with Export check method. Two ways to determine EI, Export method more common. NOsorio 12/24/2026
 	case atSTANDARD		{condition DO_Surplus_EI_ <= abs_threshold	value EQ}
 	case aboveSTANDARD	{condition DO_Surplus_EI_ >  abs_threshold	value GT}
 	case UNEXPECTED		{condition always														value UE}
@@ -199,14 +201,6 @@ define EI_Check {
     case UNEXPECTED     {condition always                                       value UE}
 }
 /*************************** OMR ***************************/
-! Allowed Export Due to OMR
-define OMR_ALLOWED_ {
-! Fixed: the 'no limit' flag (-99999 cfs in the DV file) arrives as about -6,000 TAF after convert 'TAF'.
-!OLD	case notApplied {condition OMR_LBOUND == 99999	value Neg_Flt_Max} ! Shankar. To be checked the format. 
-	case notApplied {condition OMR_LBOUND < -5000	value Neg_Flt_Max}
-	case atSTANDARD {condition always	value OMR_NoEXP1 - OMR_LBOUND}
-}
-
 ! Check if OMR is in control
 define OMR_Check {
     case notAPPLICABLE {condition month >= JUL .and. month <= NOV                                                        value NA}
@@ -215,6 +209,15 @@ define OMR_Check {
     case belowSTANDARD {condition (month == DEC .or. month <= JUN) .and. C_OMR014 - C_OMR014_LBOUND <= -1*abs_threshold  value LT}
     case UNEXPECTED    {condition always                                                                                 value UE}
 }
+
+! Allowed export due to OMR: kept from the old EPPT. C_OMR014_NoEXP1 (OMR flow without EXP1 exports) is a CS3 model term
+! (Run\Delta\Export_Ops\OMR\OMR_constraint.wresl). CS3 writes -99999 when no OMR limit applies (CS2 used 99999).
+define OMR_ALLOWED_ {
+    case notApplied {condition C_OMR014_LBOUND <= -99999 * cfs_taf + abs_threshold value Neg_Flt_Max}
+    case atSTANDARD {condition always                                              value OMR_NoEXP1 - C_OMR014_LBOUND}
+}
+
+! Check if the OMR 14-day RPA flow is in control (OMR_RPA14d is a CS3 DV output, Run\Delta\Export_Ops\OMR\OMR_PA.wresl)
 define OMR_Check14D {
     case notAPPLICABLE {condition month >= JUL .and. month <= NOV                                                     value NA}
     case atSTANDARD    {condition (month == DEC .or. month <= JUN) .and. abs(C_OMR014 - OMR_RPA14d) <= abs_threshold value EQ}
@@ -268,8 +271,8 @@ define MRDO_ANN_ {value max(JP_MRDO_DELTA, EM_MRDO_DELTA, RS_MRDO_1_DELTA, RS_MR
 ! MRDO due to X2 
 define MRDO_X2_ {value NDOI_MIN_DELTA - DO_req_flow_out}
 
-define MRDO_FX2_ {
-	case InFall {condition (WYT_SAC_ == 2 .OR. WYT_SAC_ == 1) .and. (month >= SEP .OR. month <= NOV) value MRDO_X2_}
+define MRDO_FX2_ { ! FX2 period is W, AN years from Aug to Oct
+	case InFall {condition (WYT_SAC_ == 2 .OR. WYT_SAC_ == 1) .and. (month >= AUG .OR. month <= OCT) value MRDO_X2_}
     case NotInFall {condition always                                           value 0}
 }
 define MRDO_SX2_ {
