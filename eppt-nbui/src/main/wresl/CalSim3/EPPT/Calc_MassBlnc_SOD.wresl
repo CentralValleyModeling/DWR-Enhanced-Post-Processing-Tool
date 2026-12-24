@@ -39,11 +39,11 @@ define SG62_SJR205_7 { timeseries 'SG62_SJR205_7' kind 'RIVER-SEEPAGE' units 'CF
 define SG63_SJR205_8 { timeseries 'SG63_SJR205_8' kind 'RIVER-SEEPAGE' units 'CFS' convert 'TAF'}
 define D_CAA046_71_PA7 {timeseries 'D_CAA046_71_PA7' kind 'DIVERSION' units 'CFS' convert 'TAF'}
 define SG_R1R2_SWP {timeseries 'SG_R1R2_SWP' kind 'CANAL-LOSS' units 'TAF' convert 'TAF'}
-define SG_R3_SWP {timeseries 'SG_R3_SWP' kind 'CANAL-LOSS' units 'TAF'}
-define SG_R4_SWP {timeseries 'SG_R4_SWP' kind 'CANAL-LOSS' units 'TAF'}
-define SG_R5_SWP {timeseries 'SG_R5_SWP' kind 'CANAL-LOSS' units 'TAF'}
-define SG_R6_SWP {timeseries 'SG_R6_SWP' kind 'CANAL-LOSS' units 'TAF'}
-define SG_R7_SWP {timeseries 'SG_R7_SWP' kind 'CANAL-LOSS' units 'TAF'}
+define SG_R3_SWP {timeseries 'SG_R3_SWP' kind 'CANAL-LOSS' units 'TAF' convert 'TAF'}
+define SG_R4_SWP {timeseries 'SG_R4_SWP' kind 'CANAL-LOSS' units 'TAF' convert 'TAF'}
+define SG_R5_SWP {timeseries 'SG_R5_SWP' kind 'CANAL-LOSS' units 'TAF' convert 'TAF'}
+define SG_R6_SWP {timeseries 'SG_R6_SWP' kind 'CANAL-LOSS' units 'TAF' convert 'TAF'}
+define SG_R7_SWP {timeseries 'SG_R7_SWP' kind 'CANAL-LOSS' units 'TAF' convert 'TAF'}
 
 /******************** Mapping *********************/
 !define MNDTA_PL_AG { timeseries 'D607A' kind 'FLOW-DELIVERY' units 'CFS' convert 'TAF' }
@@ -156,6 +156,7 @@ define C_QNT005_ { alias C_QNT005 kind 'DTS-SOD-MB-VALUE' units 'TAF'}
 define C_LBN025_ { alias C_LBN025 kind 'DTS-SOD-MB-VALUE' units 'TAF'}
 define R_72_PR1_LBN012_ { alias R_72_PR1_LBN012 kind 'DTS-SOD-MB-VALUE' units 'TAF'}
 define D_DMC076_XCC043_ { alias D_DMC076_XCC043 kind 'DTS-SOD-MB-VALUE' units 'TAF'}
+define R_RFS71C_XCC054_ { alias R_RFS71C_XCC054 kind 'DTS-SOD-MB-VALUE' units 'TAF'}
 define SR_64_SJR180_ { alias SR_64_SJR180 kind 'DTS-SOD-MB-VALUE' units 'TAF'}
 define R_64_XA_SJR185_ { alias R_64_XA_SJR185 kind 'DTS-SOD-MB-VALUE' units 'TAF'}
 define C_SJR213_ { alias C_SJR213 kind 'DTS-SOD-MB-VALUE' units 'TAF'}
