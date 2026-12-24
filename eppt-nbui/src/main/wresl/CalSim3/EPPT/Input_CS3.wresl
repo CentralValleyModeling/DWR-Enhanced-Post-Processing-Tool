@@ -530,6 +530,7 @@ define MAXTRACYCALCDV	{timeseries 'MAXTRACYCALCDV' 	kind 'UNDEFINED' 			units 'C
 !   EXP_TD_DELTA      Delta-cycle exports for the SJR I/E (RPA maximum) rule
 define BANKS_EXP_SWP	{timeseries 'C_CAA003_SWP' 		kind 'FLOW-DELIVERY' 		units 'CFS'  convert 'TAF'}
 define TOT_EXP_DELTA	{timeseries 'EXP_TD_DELTA' 		kind 'FLOW-DELIVERY' 		units 'CFS'  convert 'TAF'}
+define BANKS_SWP {value BANKS_EXP_SWP}
 
 ! Additional SOD Export Definitions (from Master Control SODExp)
 ! define TOTAL_EXP_PRE {timeseries 'TOTAL_TD_PRE' kind 'FLOW-DELIVERY' units 'CFS' convert 'TAF'} ! SODExp J; Group_DV row 79
@@ -601,15 +602,9 @@ define MAXTRACYCALCDV_ {alias MAXTRACYCALCDV kind 'DTS-DELTA-EXP-CTRL-INPUT' uni
 !***************************** Delta Control ********************************
 define NDOI_ADD_DELTA { timeseries 'NDOI_ADD_DELTA' kind 'FLOW-CHANNEL' units 'CFS' convert 'TAF' }
 define NDOI_MIN_DELTA { timeseries 'NDOI_MIN_DELTA' kind 'FLOW-CHANNEL' units 'CFS' convert 'TAF' }
-define REQ_DO { timeseries 'NDOI_MIN' kind 'FLOW' units 'CFS' convert 'TAF' }
-define C407 { timeseries 'NDOI_ADD' kind 'FLOW' units 'CFS' convert 'TAF' }
-define RIOVISTA { timeseries 'C_SAC017' kind 'CHANNEL' units 'CFS' convert 'TAF' }
-define RIOVISTA_MIF { timeseries 'C_SAC017_MIF' kind 'FLOW-MIN-INSTREAM' units 'CFS' convert 'TAF' }
-define QWEST { timeseries 'C_SJR013' kind 'CHANNEL' units 'CFS' convert 'TAF' }
-define EXPRATIO { timeseries 'EXPRATIO_' kind 'EI-RATIO-STD' units 'NONE'}
+!define REQ_DO { timeseries 'NDOI_MIN_DELTA' kind 'FLOW-CHANNEL' units 'CFS' convert 'TAF' }
 define D409_Delta { timeseries 'EXP_TD_Delta' kind 'FLOW-DELIVERY' units 'CFS' convert 'TAF' }
 define D409_Upstream { timeseries 'EXP_TD_Upstream' kind 'FLOW-DELIVERY' units 'CFS' convert 'TAF' }
-define DO { VALUE REQ_DO+C407 }!timeseries 'C406' kind 'FLOW-CHANNEL' units 'CFS' convert 'TAF' }
 define C406_Delta { timeseries 'NDOI_DELTA' kind 'FLOW-CHANNEL' units 'CFS' convert 'TAF' }
 define C406_Upstream { timeseries 'NDOI_UPSTREAM' kind 'FLOW-CHANNEL' units 'CFS' convert 'TAF' }
 define OMR_INCREASE_ { timeseries 'OMR_INCREASE_' kind 'TEMP' units 'CFS' convert 'TAF' }
@@ -620,7 +615,7 @@ define RS_MRDO_1 { timeseries 'RS_MRDO_1' kind 'FLOW' units 'CFS' convert 'TAF' 
 define RS_MRDO_2 { timeseries 'RS_MRDO_2' kind 'FLOW' units 'CFS' convert 'TAF' }
 define RS_MRDO_3 { timeseries 'RS_MRDO_3' kind 'FLOW' units 'CFS' convert 'TAF' }
 define CO_MRDO { timeseries 'CO_MRDO' kind 'FLOW' units 'CFS' convert 'TAF' }
-define C407_ANN { timeseries 'NDOI_ADD_ANN' kind 'FLOW-CHANNEL' units 'CFS' convert 'TAF' }
+!define C407_ANN { timeseries 'NDOI_ADD_ANN' kind 'FLOW-CHANNEL' units 'CFS' convert 'TAF' }
 define C514 {timeseries 'C_SJR028' kind 'channel' units 'CFS' convert 'TAF'}
 define C417A {timeseries 'C_SJR053A' kind 'channel' units 'CFS' convert 'TAF'}
 define DO_REQ_FLOW_OUT { timeseries 'DO_req_flow_out' kind 'FLOW-REQ-NDOI' units 'CFS' convert 'TAF' }
@@ -656,13 +651,12 @@ define MRDO_X2NOCAPDV     { timeseries 'MRDO_X2NOCAPDV'     kind 'FLOW-REQ-MRDO'
 define NDOI_MON           { timeseries 'NDOI_MON'           kind 'FLOW-CHANNEL'  units 'CFS' convert 'TAF' }
 define C_SAC017_ADD { timeseries 'C_SAC017_ADD' kind 'FLOW-ADDITIONAL-INSTREAM' units 'CFS' convert 'TAF' }
 define EIEXPCTRL   { timeseries 'EIEXPCTRL'   kind 'EXPORT-CTRL-EI' units 'CFS' convert 'TAF' }
-define TOTAL_EXP_A { timeseries 'TOTAL_EXP_A' kind 'FLOW-DELIVERY'  units 'CFS' convert 'TAF' }
 define C_OMR014_LBOUND { timeseries 'C_OMR014_LBOUND' kind 'FLOW-LBOUND' units 'CFS' convert 'TAF' }
 define C_OMR014        { timeseries 'C_OMR014'        kind 'CHANNEL'     units 'CFS' convert 'TAF' }
 define MAXEXP_RPA_DV { timeseries 'MAXEXP_RPA_DV' kind 'EXPORT-LIMIT'  units 'CFS' convert 'TAF' }
 define EXP_TD_DELTA  { timeseries 'EXP_TD_DELTA'  kind 'FLOW-DELIVERY' units 'CFS' convert 'TAF' }
 define NMFS_MAXEXPDCCDV { timeseries 'NMFS_MAXEXPDCCDV' kind 'EXPORT-LIMIT' units 'CFS' convert 'TAF' }
-!define NDOI_ADD       { timeseries 'NDOI_ADD'       kind 'FLOW'         units 'CFS' convert 'TAF' }
+define NDOI_ADD       { timeseries 'NDOI_ADD'       kind 'FLOW'         units 'CFS' convert 'TAF' }
 define NDOI_ADD_WHLCV { timeseries 'NDOI_ADD_WHLCV' kind 'FLOW-CHANNEL' units 'CFS' convert 'TAF' }
 define NDOI_ADD_WHLJP { timeseries 'NDOI_ADD_WHLJP' kind 'FLOW-CHANNEL' units 'CFS' convert 'TAF' }
 define NDOI_ADD_WTS   { timeseries 'NDOI_ADD_WTS'   kind 'FLOW-CHANNEL' units 'CFS' convert 'TAF' }
@@ -707,7 +701,8 @@ define NDOI_CYCUP  { timeseries 'NDOI_CYCUP'  kind 'NDD-QAQC' units 'CFS' conver
 ! OMR terms kept from the old EPPT (both exist in the CS3 model, Run\Delta\Export_Ops\OMR)
 define OMR_NoEXP1 { timeseries 'C_OMR014_NoEXP1' kind 'FLOW-CHANNEL' units 'CFS' convert 'TAF' }
 define OMR_RPA14d { timeseries 'OMR_RPA14d' kind 'FLOW-REG' units 'CFS' convert 'TAF' }
-
+define OMR {VALUE C_OMR014}
+define OMR_LBOUND {VALUE C_OMR014_LBOUND}
 /******************** PLACEHOLDER INPUTS (not active; go with the placeholders / inactive blocks in Calc_Delta_Control) *********************/
 !define X2_PRV { timeseries 'x2_prv' kind 'X2-POSITION-PREV' units 'KM' }
 !define ALT2B_EXPCUT_SJRIE { timeseries 'Alt2BSWPExpCut_SJRIEdv' kind 'FLOW-DELIVERY' units 'CFS' convert 'TAF' }
@@ -787,8 +782,6 @@ define SWP_PERDELDV_NAPA   {timeseries 'SWP_PERDELDV_NAPA'   kind 'SWP-DELIVERY'
 define PERDV_CVPAG_SYS 	   {timeseries 'PERDV_CVPAG_SYS' 	 kind 'PERCENT-DELIVERY' units 'NONE'}
 define PERDV_CVPMI_S 	   {timeseries 'PERDV_CVPMI_S' 		 kind 'PERCENT-DELIVERY' units 'NONE'}
 
-define WYT_SAC_ {timeseries kind 'wateryeartype' units 'NONE'}
-
 !define SHORT_CVP_TOT_ 	{alias SHORT_CVP_TOT kind 'DTS-ALLOC-VALUE' units 'TAF'}
 DEFINE PERDV_CVPAG_SYS_ 	{alias PERDV_CVPAG_SYS kind 'DTS-ALLOC-STATUS' units 'NONE'}
 DEFINE PERDV_CVPMI_SYS_ 	{alias PERDV_CVPMI_SYS kind 'DTS-ALLOC-STATUS' units 'NONE'}
@@ -858,3 +851,5 @@ define RIOVISTA     { timeseries 'C_SAC017'     kind 'CHANNEL'            units 
 define RIOVISTA_MIF { timeseries 'C_SAC017_MIF' kind 'FLOW-MIN-INSTREAM'  units 'CFS' convert 'TAF' }
 define BANKS_WTS    { timeseries 'C_CAA003_WTS' kind 'FLOW-DELIVERY'      units 'CFS' convert 'TAF' }
 define JONES_WTS    { timeseries 'C_DMC000_WTS' kind 'FLOW-DELIVERY'      units 'CFS' convert 'TAF' }
+
+!define DO { VALUE REQ_DO+C407 }!timeseries 'C406' kind 'FLOW-CHANNEL' units 'CFS' convert 'TAF' }
