@@ -817,7 +817,7 @@ define  SG418_SAC000_72 {timeseries 'SG418_SAC000_72' kind 'STREAM-GAIN' units '
 define C_SJR006 {timeseries 'C_SJR006' kind 'CHANNEL' units 'CFS' convert 'TAF'}
 !define DA_SACW_SAC000   {timeseries 'DA_SACW_SAC000' kind 'DELTA-ACCRETION' units 'TAF' convert 'CFS'}
 define NDOI_MIN {timeseries 'NDOI_MIN' kind 'FLOW' units 'CFS' convert 'TAF'}
-define NDOI_ADD {timeseries 'NDOI_ADD' kind 'FLOW' units 'CFS' convert 'TAF'}
+!define NDOI_ADD {timeseries 'NDOI_ADD' kind 'FLOW' units 'CFS' convert 'TAF'}
 define DD_SAC000_SACW   {timeseries 'DD_SAC000_SACW' kind 'DIVERSION' units 'CFS' convert 'TAF'}
 
 define C_SHSTA {timeseries 'C_SHSTA' kind 'CHANNEL' units 'CFS' convert 'TAF'}   
