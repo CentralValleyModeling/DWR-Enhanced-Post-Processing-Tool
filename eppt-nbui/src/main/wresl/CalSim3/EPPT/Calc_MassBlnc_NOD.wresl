@@ -44,14 +44,14 @@ define D_FSC003_WTPCOL   {timeseries 'D_FSC003_WTPCOL' kind 'DIVERSION' units 'C
 define D_FOLSM_26S_PU3   {timeseries 'D_FOLSM_26S_PU3' kind 'DIVERSION' units 'CFS' convert 'TAF'}
 define D_FOLSM_26S_NU4   {timeseries 'D_FOLSM_26S_NU4' kind 'DIVERSION' units 'CFS' convert 'TAF'}
 
-define I_FOLSM  {timeseries kind 'INFLOW' units 'TAF'}! convert 'CFS'}
-define I_LKVLY  {timeseries kind 'INFLOW' units 'TAF'}! convert 'CFS'}
-define I_NFA054 {timeseries kind 'INFLOW' units 'TAF'}! convert 'CFS'}
-define I_NFA022 {timeseries kind 'INFLOW' units 'TAF'}! convert 'CFS'}
-define I_MFA023 {timeseries kind 'INFLOW' units 'TAF'}! convert 'CFS'}
-define I_MFA001 {timeseries kind 'INFLOW' units 'TAF'}! convert 'CFS'}
-define I_SFA030 {timeseries kind 'INFLOW' units 'TAF'}! convert 'CFS'}
-define CT_FairOaks {timeseries kind 'CLOSURE-TERM' units 'CFS'  convert 'TAF'}
+define I_FOLSM  {timeseries 'I_FOLSM' kind 'INFLOW' units 'TAF'}! convert 'CFS'}
+define I_LKVLY  {timeseries 'I_LKVLY' kind 'INFLOW' units 'TAF'}! convert 'CFS'}
+define I_NFA054 {timeseries 'I_NFA054' kind 'INFLOW' units 'TAF'}! convert 'CFS'}
+define I_NFA022 {timeseries 'I_NFA022' kind 'INFLOW' units 'TAF'}! convert 'CFS'}
+define I_MFA023 {timeseries 'I_MFA023' kind 'INFLOW' units 'TAF'}! convert 'CFS'}
+define I_MFA001 {timeseries 'I_MFA001' kind 'INFLOW' units 'TAF'}! convert 'CFS'}
+define I_SFA030 {timeseries 'I_SFA030' kind 'INFLOW' units 'TAF'}! convert 'CFS'}
+define CT_FairOaks {timeseries 'CT_FairOaks' kind 'CLOSURE-TERM' units 'CFS' convert 'TAF'}
 /*
 define C_LKVLY  {timeseries ' kind 'CHANNEL' units 'CFS'}
 define C_FOLSM  {timeseries ' kind 'CHANNEL' units 'CFS'}    
@@ -268,6 +268,7 @@ define R_PGWWTP_CRC002_  {alias R_PGWWTP_CRC002 kind 'DTS-NOD-MB-VALUE' units 'T
 define R_DCWWTP_DCK012_  {alias R_DCWWTP_DCK012 kind 'DTS-NOD-MB-VALUE' units 'TAF'} !American and Miners and Secret ravines
 define R_26N_NA_EMD007_  {alias R_26N_NA_EMD007 kind 'DTS-NOD-MB-VALUE' units 'TAF'}
 define R_EIDEH_EDWWTP_   {alias R_EIDEH_EDWWTP kind 'DTS-NOD-MB-VALUE' units 'TAF'}
+define R_EIDWE_EDWWTP_   {alias R_EIDWE_EDWWTP kind 'DTS-NOD-MB-VALUE' units 'TAF'}
 define R_RFS26S_AMR020_  {alias R_RFS26S_AMR020 kind 'DTS-NOD-MB-VALUE' units 'TAF'}
 define R_EDWWTP_DEE020_  {alias R_EDWWTP_DEE020 kind 'DTS-NOD-MB-VALUE' units 'TAF'} !defined in Cosumnes River
 
@@ -848,7 +849,7 @@ define contSHSTA {value I_SHSTA*taf_cfs-C_SHSTA-D_SHSTA_WTPJMS-E_SHSTA*taf_cfs -
 define contSHSTAdv {alias contSHSTA kind 'debug' units 'cfs'}
 define sac_bal {value I_SHSTA-E_SHSTA-S_SHSTA+S_SHSTA(-1)+D_WKYTN_SPT003-D_WTPJMS_03_PU1+SR_02_KSWCK+SR_03_KSWCK+R_03_PU1_KSWCK-E_KSWCK-S_KSWCK+S_KSWCK(-1)+
 			SG205_SAC296_32-D_SAC296_02_SA+SG206_SAC294_32-D_SAC294_03_PA-D_WTPBLV_03_PU2+SG207_SAC289_32-D_SAC289_03_SA-D_WTPFTH_03_SU-
-			D_WTPFTH_02_SU+R_03_SU_SWWWTP+R_03_PU2_SWWWTP+SG208_SAC287_32+C_CLR009+R_03_PA_SAC287+
+			D_WTPFTH_02_SU+R_03_SU_SWWWTP+R_03_PU2_SWWWTP+R_03_PU3_SWWWTP+SG208_SAC287_32+C_CLR009+R_03_PA_SAC287+
 			R_CCWWTP_SAC287+SG209_SAC281_32+R_02_NU_SAC281+R_03_SA_SAC281-D_SAC281_02_NA+SG210_SAC277_32+SG215_SAC277_34+SR_03_SAC277+
 			C_COW003+SG216_SAC275_34+C_BCN005+R_02_SA_SAC273+R_02_PA_SAC273-D_SAC273_03_NA+C_CWD003+SR_02_SAC271+SG217_SAC269_34+
 			SG222_SAC269_37+C_BTL006+R_03_NA_SAC269+SG223_SAC265_37+SR_03_SAC265+SG224_SAC259_37+SG227_SAC259_39+SR_02_SAC257+
@@ -865,8 +866,8 @@ define sac_bal {value I_SHSTA-E_SHSTA-S_SHSTA+S_SHSTA(-1)+D_WKYTN_SPT003-D_WTPJM
 			D_SAC121_08S_SA3+CT_WilkinsSl+SG298_SAC115_53-D_SAC115_19_SA-D_SAC109_08S_SA3-D_SAC109_19_SA+SG299_SAC106_53-D_SAC099_19_SA+
 			SG300_SAC097_53+R_RFS8S_SAC097+C_CBD000+R_RFS8S_SAC093+SG301_SAC092_53+SG330_SAC092_57-D_SAC091_19_SA+SG331_SAC085_57+C_SSL001+
 			R_17S_SA_SAC085+CT_Verona+SG332_SAC083_57+SG367_SAC083_65+C_FTR003+R_22_SA2_SAC083-D_SAC083_21_SA-SP_SAC083_YBP037+SG368_SAC082_65+
-			C_CRC002-D_SAC082_22_SA1+SG369_SAC081_65-D_SAC081_21_NA+SG370_SAC078_65-D_SAC078_22_SA1
-			+SG371_SAC075_65-D_SAC075_22_NA-D_SAC074_21_SA-D_WTPDWP_20_NU1+SG372_SAC066_65+SR_22_SAC066+R_RFS22_SAC066-SP_SAC066_YBP020-
+			C_CRC002-D_SAC082_22_SA1+SG369_SAC081_65-D_SAC081_21_NA+SG370_SAC078_65-D_SAC078_22_SA1-D_WTPSRW_24_NU2-D_WTPSRW_26N_NU1-D_WTPSRW_26N_PU1-
+			D_WTPSRW_26N_NU3+SG371_SAC075_65-D_SAC075_22_NA-D_SAC074_21_SA-D_WTPDWP_20_NU1+SG372_SAC066_65+SR_22_SAC066+R_RFS22_SAC066-SP_SAC066_YBP020-
 			D_WTPBTB_21_PU+C_EMD001+C_AMR004+SG373_SAC063_65+SG381_SAC063_67-D_WTPSAC_26S_NU1-D_WTPSAC_26S_PU4-D_WTPSAC_26N_NU3+SG382_SAC057_67+
 			SG383_SAC053_67+R_26N_PU2_SRWWTP+R_26N_PU3_SRWWTP+R_26N_NU1_SRWWTP+R_26N_NU2_SRWWTP+R_26N_NU3_SRWWTP+R_26N_NU4_SRWWTP+R_26N_NU5_SRWWTP+
 			R_26S_PU1_SRWWTP+R_26S_PU2_SRWWTP+R_26S_NU1_SRWWTP+R_26S_PU4_SRWWTP+R_26S_NU2_SRWWTP+R_26S_PU5_SRWWTP+R_26S_PU6_SRWWTP+R_26S_NU3_SRWWTP+
@@ -899,6 +900,7 @@ define D_WTPFTH_03_SU_   {alias D_WTPFTH_03_SU kind 'DTS-NOD-MB-VALUE' units 'TA
 define D_WTPFTH_02_SU_   {alias D_WTPFTH_02_SU kind 'DTS-NOD-MB-VALUE' units 'TAF'}
 define R_03_SU_SWWWTP_   {alias R_03_SU_SWWWTP kind 'DTS-NOD-MB-VALUE' units 'TAF'}
 define R_03_PU2_SWWWTP_  {alias R_03_PU2_SWWWTP kind 'DTS-NOD-MB-VALUE' units 'TAF'}
+define R_03_PU3_SWWWTP_  {alias R_03_PU3_SWWWTP kind 'DTS-NOD-MB-VALUE' units 'TAF'}
 define R_SWWWTP_SAC281_  {alias R_SWWWTP_SAC281 kind 'DTS-NOD-MB-VALUE' units 'TAF'}
 define  SG208_SAC287_32_ {alias SG208_SAC287_32 kind 'DTS-NOD-MB-VALUE' units 'TAF'}
 define C_CLR009_ {alias C_CLR009 kind 'DTS-NOD-MB-VALUE' units 'TAF'}    
@@ -1046,6 +1048,10 @@ define  SG369_SAC081_65_ {alias SG369_SAC081_65 kind 'DTS-NOD-MB-VALUE' units 'T
 define D_SAC081_21_NA_   {alias D_SAC081_21_NA kind 'DTS-NOD-MB-VALUE' units 'TAF'}
 define  SG370_SAC078_65_ {alias SG370_SAC078_65 kind 'DTS-NOD-MB-VALUE' units 'TAF'}
 define D_SAC078_22_SA1_  {alias D_SAC078_22_SA1 kind 'DTS-NOD-MB-VALUE' units 'TAF'}
+define D_WTPSRW_24_NU2_  {alias D_WTPSRW_24_NU2 kind 'DTS-NOD-MB-VALUE' units 'TAF'}
+define D_WTPSRW_26N_NU1_     {alias D_WTPSRW_26N_NU1 kind 'DTS-NOD-MB-VALUE' units 'TAF'}
+define D_WTPSRW_26N_PU1_     {alias D_WTPSRW_26N_PU1 kind 'DTS-NOD-MB-VALUE' units 'TAF'}
+define D_WTPSRW_26N_NU3_     {alias D_WTPSRW_26N_NU3 kind 'DTS-NOD-MB-VALUE' units 'TAF'}
 define  SG371_SAC075_65_ {alias SG371_SAC075_65 kind 'DTS-NOD-MB-VALUE' units 'TAF'}
 define D_SAC075_22_NA_   {alias D_SAC075_22_NA kind 'DTS-NOD-MB-VALUE' units 'TAF'}
 define D_SAC074_21_SA_   {alias D_SAC074_21_SA kind 'DTS-NOD-MB-VALUE' units 'TAF'}
@@ -1090,6 +1096,8 @@ define  SG385_SAC041_67_ {alias SG385_SAC041_67 kind 'DTS-NOD-MB-VALUE' units 'T
 !define DA_SACN_SAC041   {alias DA_SACN_SAC041 kind 'DTS-NOD-MB-VALUE' units TAF convert CFS}
 define D_SAC041_ISF001_  {alias D_SAC041_ISF001 kind 'DTS-NOD-MB-VALUE' units 'TAF'}
 define DD_SAC041_SACN_   {alias DD_SAC041_SACN kind 'DTS-NOD-MB-VALUE' units 'TAF'}
+define DD_21_PU_adj_ {alias DD_21_PU_adj kind 'DTS-NOD-MB-VALUE' units 'TAF'}  
+define DD_26S_NU1_adj_ {alias DD_26S_NU1_adj kind 'DTS-NOD-MB-VALUE' units 'TAF'}       	  
 define  SG386_SAC036_67_ {alias SG386_SAC036_67 kind 'DTS-NOD-MB-VALUE' units 'TAF'}
 define  SG387_SAC030_67_ {alias SG387_SAC030_67 kind 'DTS-NOD-MB-VALUE' units 'TAF'}
 define D_SAC030_MOK014_      {alias D_SAC030_MOK014 kind 'DTS-NOD-MB-VALUE' units 'TAF'}   ! Cross-'DTS-NOD-MB-VALUE' 'DTS-NOD-MB-VALUE'  !@jmg 2017.06.27 - adding here; doing all MOK in EastsideStreams

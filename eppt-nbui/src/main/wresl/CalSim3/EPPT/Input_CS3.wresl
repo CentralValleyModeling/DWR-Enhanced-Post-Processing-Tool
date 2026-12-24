@@ -603,6 +603,7 @@ define MAXTRACYCALCDV_ {alias MAXTRACYCALCDV kind 'DTS-DELTA-EXP-CTRL-INPUT' uni
 define NDOI_ADD_DELTA { timeseries 'NDOI_ADD_DELTA' kind 'FLOW-CHANNEL' units 'CFS' convert 'TAF' }
 define NDOI_MIN_DELTA { timeseries 'NDOI_MIN_DELTA' kind 'FLOW-CHANNEL' units 'CFS' convert 'TAF' }
 !define REQ_DO { timeseries 'NDOI_MIN_DELTA' kind 'FLOW-CHANNEL' units 'CFS' convert 'TAF' }
+define C_SAC000 {timeseries 'C_SAC000' kind 'CHANNEL' units 'CFS' convert 'TAF' }
 define D409_Delta { timeseries 'EXP_TD_Delta' kind 'FLOW-DELIVERY' units 'CFS' convert 'TAF' }
 define D409_Upstream { timeseries 'EXP_TD_Upstream' kind 'FLOW-DELIVERY' units 'CFS' convert 'TAF' }
 define C406_Delta { timeseries 'NDOI_DELTA' kind 'FLOW-CHANNEL' units 'CFS' convert 'TAF' }

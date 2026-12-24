@@ -12,3 +12,4 @@ eppt-ui/logs/callite-debug.log
 .project
 .classpath
 .settings/
+*.bak
