@@ -1,0 +1,35 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "eppt: build (skip tests)",
+      "type": "shell",
+      "command": ".\\eppt-parent\\mvnw.cmd -f eppt-parent/pom.xml -DskipTests install",
+      "group": "build",
+      "problemMatcher": []
+    },
+    {
+      "label": "eppt: test",
+      "type": "shell",
+      "command": ".\\eppt-parent\\mvnw.cmd -f eppt-parent/pom.xml test",
+      "group": "test",
+      "problemMatcher": []
+    },
+    {
+      "label": "eppt: run (nbm:run-platform)",
+      "type": "shell",
+      "command": ".\\eppt-parent\\mvnw.cmd -f application/pom.xml nbm:run-platform",
+      "dependsOn": "eppt: build (skip tests)",
+      "isBackground": true,
+      "problemMatcher": {
+        "owner": "eppt-run",
+        "pattern": { "regexp": "^$" },
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": "nbm-maven-plugin.*:run-platform",
+          "endsPattern": "Listening for transport dt_socket"
+        }
+      }
+    }
+  ]
+}

@@ -26,6 +26,51 @@ Example settings.xml entries:
   </servers>
 </settings>
 ```
+## Building, Testing, and Running
+
+Prerequisites: JDK 21 (`JAVA_HOME` set) and the Maven `settings.xml` described above. Use the bundled Maven wrapper.
+There is no root `pom.xml`, so all commands point at `eppt-parent/pom.xml` (the reactor for every module). Run them from
+the repository root.
+
+### Build
+
+```./eppt-parent/mvnw.cmd -f eppt-parent/pom.xml -DskipTests install```
+
+`install` is required (rather than `package`) so the `application` module can resolve the other modules from your
+local Maven repository when running.
+
+### Test
+
+```./eppt-parent/mvnw.cmd -f eppt-parent/pom.xml test```
+
+CI runs the full suite, including test groups excluded by default:
+
+```./eppt-parent/mvnw.cmd -f eppt-parent/pom.xml -DexcludedTestGroups=none clean verify```
+
+### Run
+EPPT is a NetBeans Platform application, started with the `nbm-maven-plugin`. After the build above:
+
+```./eppt-parent/mvnw.cmd -f application/pom.xml nbm:run-platform```
+
+The `install` build above already assembles the module clusters (the `application` module's `nbm-application`
+packaging runs `nbm:cluster-app` during `package`), so `nbm:run-platform` only needs to launch the result.
+The JVM is configured in `application/pom.xml` to accept a debugger on port **5164**
+(`-agentlib:jdwp=...suspend=n,address=5164`). It starts without waiting; attach a debugger at any time (see below).
+
+### Running from VS Code
+The repository provides `.vscode/tasks.json` and `.vscode/launch.json`:
+
+- **Tasks** (`Terminal > Run Task`): `eppt: build (skip tests)`, `eppt: test`, `eppt: run (nbm:run-platform)`
+  (builds first, then runs). These only run the Maven wrapper, so no extensions are required.
+- **Run and Debug** (`F5`, requires the *Extension Pack for Java*, which includes Debugger for Java): choose **EPPT: Run (nbm:run-platform) + attach** to build, start the application, and
+  attach the debugger automatically once the JVM is listening on 5164. Choose **EPPT: Attach to running instance** if
+  you already started the application from a terminal.
+
+With the Java extension installed, breakpoints work in any module's sources because it resolves them from the Maven
+projects (it also provides code navigation and IntelliSense while editing). If VS Code
+does not import the modules, open the folder and run `Java: Import Java Projects into Workspace`
+(pointing at `eppt-parent/pom.xml`).
+
 ## Updating to a new Bundled Java Version
 EPPT bundles an included OpenJDK release. Due to the use of JavaFX and Swing components, a JDK release must
 be used, as the JRE does not include the necessary components for JavaFX + Swing interoperability.

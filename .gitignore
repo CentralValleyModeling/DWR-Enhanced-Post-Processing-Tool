@@ -9,3 +9,6 @@ eppt-ui/logs/callite-debug.log
 eppt-ui/logs/callite-debug.log
 *.log
 *.iml
+.project
+.classpath
+.settings/
