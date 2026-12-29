@@ -109,12 +109,17 @@ define CLR_CRK_TGT_IMPORT_ { alias CLR_CRK_TGT_IMPORT kind 'DTS-RESOP-INPUT' uni
 
 
 !******************** Upstream Minimum Flow *********************
-! Updated for CalSim3 (9.3.1 Danube) to be consistent with the Master Control Spreadsheet
-! (CS3_MstrCntrl2Stdy, MIF sheet). The spreadsheet flags a location as "at minimum" when the
-! model's additional-instream arc C_xxx_ADD is ~0. Since C_xxx = C_xxx_MIF + C_xxx_ADD, using
-! the model's C_xxx_MIF arc as the minimum makes (FLOW - FLOW_MIN) = C_xxx_ADD in the checks in
-! Calc_nodMIF.wresl. The C_xxx_MIF arcs already include the model's lookup tables, pulse flows,
-! and Klamath/WFMITRELDV terms, so those are no longer rebuilt here.
+! Updated for CalSim3 1.5.3 (tested on Yukon Adjusted and CC95; first written for 9.3.1 Danube).
+! The model splits each river flow into a minimum part and an extra part:
+!   C_xxx = C_xxx_MIF + C_xxx_ADD   (American River: + C_xxx_MIT)
+! These goals are in the model's Run\System\SystemTables_Sac\constraints-MinFlows.wresl
+! (e.g. goal C_LWSTNtotal {C_LWSTN = C_LWSTN_MIF + C_LWSTN_ADD}).
+! The minimums here therefore read the model's C_xxx_MIF arcs, so (FLOW - FLOW_MIN) = C_xxx_ADD
+! in the checks in Calc_nodMIF.wresl (Calc_nodMIF.wresl itself is unchanged).
+! This matches DWR's Master Control Spreadsheet (CS3_MstrCntrl2Stdy, MIF sheet), which flags a
+! location as "at minimum" when C_xxx_ADD is ~0.
+! The C_xxx_MIF arcs already include the model's lookup tables (Trinitymin, redbluff_base,
+! minflow, HSt_base), pulse flows and Klamath/WFMITRELDV terms, so those are no longer rebuilt here.
 ! Removed (not in the CalSim3 model): KESWICK_MIN, C_SAC240_MIF_DAILY, flow_adj_rb,
 ! C_SAC201_MIF_DAILY, flow_adj_hc, C_SAC097_MIF_DAILY, flow_adj_wlk.
 ! Previous definitions are kept below, commented out with "!OLD ", for reference.
